@@ -76,6 +76,9 @@
 │   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
 │       ├── index.html                 # 「知見・コラム」全記事一覧ページ（LP同レイアウト）
+│       ├── 20261206-gantt-chart-landscape-2026/ # 「2026年現在のガントチャートツール事情と平準化の現在地」個別記事
+│       │   ├── index.html
+│       │   └── images/
 │       ├── 20261122-ipa-req-mgmt-handbook/     # 「IPA「AI 時代の要求管理ハンドブック」から読み解く変化点」個別記事
 │       │   ├── index.html
 │       │   └── images/
