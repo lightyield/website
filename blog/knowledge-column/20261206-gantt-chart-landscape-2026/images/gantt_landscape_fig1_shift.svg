@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-1" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <rect width="880" height="430" fill="#FFFFFF"/>
+
+  <!-- Top Title -->
+  <text x="20" y="34" fill="#1A1A1C" font-size="15" font-weight="bold">図1：2018年と2026年のガントチャートツール構図の変化</text>
+  <rect x="706" y="14" width="154" height="26" rx="4" fill="#0017C1"/>
+  <text x="783" y="32" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">8年間の市場変化</text>
+
+  <!-- Left Panel (2018) -->
+  <rect x="20" y="52" width="290" height="358" rx="12" fill="#F2F2F2" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="36" y="68" width="76" height="28" rx="4" fill="#4D4D4D"/>
+  <text x="74" y="87" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">2018年</text>
+  <text x="124" y="87" fill="#1A1A1C" font-size="14" font-weight="bold">平準化対応ツールは2択</text>
+
+  <rect x="38" y="114" width="254" height="76" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="54" y="140" fill="#1A1A1C" font-size="13.5" font-weight="bold">Microsoft Project</text>
+  <text x="54" y="162" fill="#333333" font-size="11.5">Windows環境の王道。デスクトップ版で</text>
+  <text x="54" y="179" fill="#333333" font-size="11.5">高度な自動平準化が動作</text>
+
+  <rect x="38" y="206" width="254" height="76" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="54" y="232" fill="#1A1A1C" font-size="13.5" font-weight="bold">OmniPlan</text>
+  <text x="54" y="254" fill="#333333" font-size="11.5">Mac環境の代表格。Standard版でも</text>
+  <text x="54" y="271" fill="#333333" font-size="11.5">自動平準化を標準搭載</text>
+
+  <rect x="38" y="302" width="254" height="90" rx="8" fill="#E6E6E6" stroke="#999999" stroke-width="1"/>
+  <text x="54" y="328" fill="#1A1A1C" font-size="12.5" font-weight="bold">当時の記事での整理</text>
+  <text x="54" y="351" fill="#333333" font-size="11.5">・自動平準化対応ツール自体が少数</text>
+  <text x="54" y="372" fill="#333333" font-size="11.5">・利用するOSで実質2択に絞られた</text>
+
+  <!-- Center Arrow -->
+  <line x1="322" y1="230" x2="352" y2="230" stroke="#0017C1" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="348,220 366,230 348,240" fill="#0017C1"/>
+
+  <!-- Right Panel (2026) -->
+  <rect x="376" y="52" width="484" height="358" rx="12" fill="#E8F1FE" stroke="#0017C1" stroke-width="2"/>
+  <rect x="392" y="68" width="96" height="28" rx="4" fill="#0017C1"/>
+  <text x="440" y="87" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">2026年現在</text>
+  <text x="500" y="87" fill="#00118F" font-size="14" font-weight="bold">用途分化とAI台頭（自動平準化は依然少数）</text>
+
+  <!-- Card 1: Deterministic Leveling -->
+  <rect x="392" y="110" width="452" height="82" rx="8" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <rect x="404" y="121" width="146" height="24" rx="4" fill="#0017C1"/>
+  <text x="477" y="137" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">★ 確定的な自動平準化</text>
+  <text x="560" y="137" fill="#00118F" font-size="12" font-weight="bold">デスクトップ中心＋一部クラウドPPM</text>
+  <text x="406" y="162" fill="#1A1A1C" font-size="11.5">MS Project デスクトップ版（存続）／ OmniPlan 4 ／ ProjectLibre</text>
+  <text x="406" y="180" fill="#333333" font-size="11">クラウド対応は Celoxis、Adobe Workfront、Jira向け Structure.Gantt 等に限定的</text>
+
+  <!-- Card 2: Cloud Workload Visualization -->
+  <rect x="392" y="202" width="452" height="74" rx="8" fill="#E6F5EC" stroke="#259D63" stroke-width="1.5" stroke-dasharray="6 3"/>
+  <rect x="404" y="212" width="166" height="24" rx="4" fill="#197A4B"/>
+  <text x="487" y="228" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">◎ 負荷可視化＋手動調整</text>
+  <text x="580" y="228" fill="#14633D" font-size="12" font-weight="bold">クラウド型ワークマネジメントが主流</text>
+  <text x="406" y="253" fill="#1A1A1C" font-size="11.5">Microsoft Planner（Project Online廃止後の統合先）／ Asana ／ Backlog ／</text>
+  <text x="406" y="269" fill="#1A1A1C" font-size="11.5">Notion ／ Lychee Redmine 等（過負荷の可視化と手動ドラッグ調整が中心）</text>
+
+  <!-- Card 3: AI Scheduling -->
+  <rect x="392" y="286" width="452" height="66" rx="8" fill="#FFF8E1" stroke="#B78F00" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="404" y="296" width="146" height="24" rx="4" fill="#805B00"/>
+  <text x="477" y="312" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">◆ AI生成・自律調整</text>
+  <text x="560" y="312" fill="#664800" font-size="12" font-weight="bold">自然言語からの計画生成・調整提案</text>
+  <text x="406" y="337" fill="#1A1A1C" font-size="11.5">ClickUp Brain ／ monday AI ／ GanttPRO AI ／ Motion ／ Planisware 等</text>
+
+  <!-- Footer Summary -->
+  <rect x="392" y="362" width="452" height="36" rx="6" fill="#FFFFFF" stroke="#9DB7F9" stroke-width="1"/>
+  <text x="618" y="385" text-anchor="middle" fill="#00118F" font-size="12" font-weight="bold">クラウド共有とAIが普及した一方、厳密な自動平準化は今もデスクトップ寄り</text>
+</svg>
