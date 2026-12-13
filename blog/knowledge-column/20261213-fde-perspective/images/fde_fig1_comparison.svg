@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-1" viewBox="0 0 880 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svg1-title svg1-desc" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <title id="svg1-title">図1：社内SE・SIer／SES・ITコンサルとFDEの構造比較</title>
+  <desc id="svg1-desc">左側に従来モデルである社内SE、SIer・SES、ITコンサルの3類型を、右側にFDE（Forward Deployed Engineer）を配置し、受け身か能動的か、現場との距離、実装とDevOps、知見の還流の観点で構造を比較した図</desc>
+
+  <rect width="880" height="460" fill="#FFFFFF"/>
+
+  <!-- Top Title -->
+  <text x="20" y="34" fill="#1A1A1C" font-size="15" font-weight="bold">図1：社内SE・SIer／SES・ITコンサルとFDEの構造比較</text>
+  <rect x="706" y="14" width="154" height="26" rx="4" fill="#0017C1"/>
+  <text x="783" y="32" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="bold">動き方と構造の対比</text>
+
+  <!-- Left Panel (Conventional Models) -->
+  <rect x="20" y="52" width="326" height="388" rx="12" fill="#F2F2F2" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="36" y="68" width="96" height="28" rx="4" fill="#4D4D4D"/>
+  <text x="84" y="87" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="bold">従来の3類型</text>
+  <text x="144" y="87" fill="#1A1A1C" font-size="13.5" font-weight="bold">受け身・役割分断の構造</text>
+
+  <!-- Left Card 1: In-house SE -->
+  <rect x="36" y="110" width="294" height="96" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="52" y="135" fill="#1A1A1C" font-size="13.5" font-weight="bold">社内SE（情報子会社含む）</text>
+  <text x="52" y="157" fill="#595959" font-size="11.5">動き方：基本は受け身（依頼がないと動けない）</text>
+  <text x="52" y="175" fill="#333333" font-size="11.5">現場との距離：立ち上げ時などは密着しやすい</text>
+  <text x="52" y="193" fill="#595959" font-size="11.5">知見の還流：自社内にとどまりやすい</text>
+
+  <!-- Left Card 2: SIer / SES -->
+  <rect x="36" y="218" width="294" height="96" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="52" y="243" fill="#1A1A1C" font-size="13.5" font-weight="bold">SIer・SES（受託／常駐支援）</text>
+  <text x="52" y="265" fill="#595959" font-size="11.5">動き方：基本は受け身（契約・仕様ベース）</text>
+  <text x="52" y="283" fill="#595959" font-size="11.5">現場との距離：分業でユーザーと遠くなりやすい</text>
+  <text x="52" y="301" fill="#333333" font-size="11.5">実装・管理：確かな構築・PM力（案件単位）</text>
+
+  <!-- Left Card 3: IT Consulting -->
+  <rect x="36" y="326" width="294" height="96" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="52" y="351" fill="#1A1A1C" font-size="13.5" font-weight="bold">ITコンサルティング（一般的イメージ）</text>
+  <text x="52" y="373" fill="#595959" font-size="11.5">動き方：構想策定・提案・助言が中心</text>
+  <text x="52" y="391" fill="#595959" font-size="11.5">実装・運用：開発や保守とは別体制になりがち</text>
+  <text x="52" y="409" fill="#333333" font-size="11.5">知見の還流：複数業界の事例を横断的に蓄積</text>
+
+  <!-- Center Arrow -->
+  <line x1="358" y1="246" x2="386" y2="246" stroke="#0017C1" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="382,236 400,246 382,256" fill="#0017C1"/>
+
+  <!-- Right Panel (FDE) -->
+  <rect x="410" y="52" width="450" height="388" rx="12" fill="#E8F1FE" stroke="#0017C1" stroke-width="2"/>
+  <rect x="426" y="68" width="68" height="28" rx="4" fill="#0017C1"/>
+  <text x="460" y="87" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="bold">FDE</text>
+  <text x="506" y="87" fill="#00118F" font-size="14" font-weight="bold">Forward Deployed Engineer</text>
+
+  <!-- Right Card 1: Proactive & Field-embedded -->
+  <rect x="426" y="110" width="418" height="84" rx="8" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <rect x="438" y="121" width="144" height="24" rx="4" fill="#0017C1"/>
+  <text x="510" y="137" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">★ 能動的に最前線へ</text>
+  <text x="594" y="137" fill="#00118F" font-size="12.5" font-weight="bold">依頼待ちせず自ら課題を発掘</text>
+  <text x="440" y="163" fill="#1A1A1C" font-size="11.5">顧客の業務現場へ直接赴き、エンドユーザーと同じ目線で</text>
+  <text x="440" y="181" fill="#1A1A1C" font-size="11.5">仕様書には書かれないリアルな詰まりや業務課題を洗い出す</text>
+
+  <!-- Right Card 2: Hands-on DevOps -->
+  <rect x="426" y="206" width="418" height="84" rx="8" fill="#E6F5EC" stroke="#197A4B" stroke-width="1.5"/>
+  <rect x="438" y="217" width="144" height="24" rx="4" fill="#197A4B"/>
+  <text x="510" y="233" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">◎ 実装・DevOps</text>
+  <text x="594" y="233" fill="#14633D" font-size="12.5" font-weight="bold">提案止まりにせず自ら作り切る</text>
+  <text x="440" y="259" fill="#1A1A1C" font-size="11.5">AI活用とDevOpsを前提に、小さく作って本番環境へ投入し、</text>
+  <text x="440" y="277" fill="#1A1A1C" font-size="11.5">現場の反応を見ながら高速度で検証と改善のサイクルを回す</text>
+
+  <!-- Right Card 3: Knowledge Loop -->
+  <rect x="426" y="302" width="418" height="76" rx="8" fill="#FFF8E1" stroke="#805B00" stroke-width="1.5"/>
+  <rect x="438" y="313" width="144" height="24" rx="4" fill="#805B00"/>
+  <text x="510" y="329" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">◆ 知見の還流</text>
+  <text x="594" y="329" fill="#664800" font-size="12.5" font-weight="bold">現場の学びを標準基盤へ還元</text>
+  <text x="440" y="355" fill="#1A1A1C" font-size="11.5">個別現場で解いた汎用要件を自社プロダクトや標準アセットに還流し、</text>
+  <text x="440" y="371" fill="#1A1A1C" font-size="11.5">次の現場での導入コストを下げていく</text>
+
+  <!-- Footer Summary -->
+  <rect x="426" y="390" width="418" height="36" rx="6" fill="#FFFFFF" stroke="#9DB7F9" stroke-width="1"/>
+  <text x="635" y="413" text-anchor="middle" fill="#00118F" font-size="12" font-weight="bold">従来の「受け身」を越え、能動的な現場解決と知見還流を正面から担う</text>
+</svg>
