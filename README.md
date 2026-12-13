@@ -26,6 +26,9 @@
 │   ├── index.html                     # 旧URL（/blog/）からのリダイレクト用フォールバック
 │   ├── peek-into-wbs/                 # 「WBSで覗いてみた」カテゴリディレクトリ
 │   │   ├── index.html                 # 「WBSで覗いてみた」全記事一覧ページ（LP同レイアウト）
+│   │   ├── 20261213-benimadonna-wbs/  # 「愛媛の高級柑橘「紅まどんな」を栽培・出荷するWBSを作ってみた」個別記事
+│   │   │   ├── index.html
+│   │   │   └── images/
 │   │   ├── 20261108-pmark-wbs/        # 「「プライバシーマーク（Pマーク）」を新規取得するWBSを作ってみた」個別記事
 │   │   │   ├── index.html
 │   │   │   └── images/
