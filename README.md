@@ -79,6 +79,9 @@
 │   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
 │       ├── index.html                 # 「知見・コラム」全記事一覧ページ（LP同レイアウト）
+│       ├── 20261213-fde-perspective/  # 「「FDE（Forward Deployed Engineer）」という新しいエンジニアの働き方」個別記事
+│       │   ├── index.html
+│       │   └── images/
 │       ├── 20261206-gantt-chart-landscape-2026/ # 「2026年現在のガントチャートツール事情と平準化の現在地」個別記事
 │       │   ├── index.html
 │       │   └── images/
