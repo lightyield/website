@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-8" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-8" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図9：担い手・体制の変化</title>
+  <desc id="svg-desc">従来の属人型体制から多部門連携と共有知識基盤を軸とした組織能力への転換を示す比較図</desc>
             <rect width="880" height="396" fill="#FFFFFF"/>
 
             <text x="20" y="34" fill="#1A1A1C" font-size="15" font-weight="bold">図9：要求管理の担い手と組織体制の変化</text>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-6" viewBox="0 0 880 370" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-6" viewBox="0 0 880 370" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図7：AIと人間の役割分担</title>
+  <desc id="svg-desc">AIが担うマスの意見の整理と人間が担う光る原石の発掘および最終承認の役割分担を示す図</desc>
             <rect width="880" height="370" fill="#FFFFFF"/>
 
             <!-- Header + Pillar Badge -->

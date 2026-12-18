@@ -4,8 +4,26 @@
  * 2. Category Tabs Controller with URL Hash & WAI-ARIA support (DADS / WCAG 2.1 AA).
  */
 (() => {
-  // --- 1. Image Modal for Article Figures ---
+  // --- 1. Image Modal for Article Figures (DADS / WCAG 2.1 AA Keyboard Accessible) ---
   const initImageModal = () => {
+    // 記事内図表をキーボード操作可能にする
+    const figureImgs = document.querySelectorAll('.article_figure img');
+    figureImgs.forEach((img) => {
+      if (!img.hasAttribute('tabindex')) {
+        img.setAttribute('tabindex', '0');
+      }
+      if (!img.hasAttribute('role')) {
+        img.setAttribute('role', 'button');
+      }
+      img.setAttribute('aria-haspopup', 'dialog');
+      if (!img.hasAttribute('aria-label')) {
+        const figure = img.closest('.article_figure');
+        const figcaption = figure ? figure.querySelector('figcaption') : null;
+        const desc = (img.alt || (figcaption ? figcaption.textContent.trim() : '') || '図表').trim();
+        img.setAttribute('aria-label', `画像を拡大表示: ${desc}`);
+      }
+    });
+
     // 既存モーダルの多重生成防止
     let modal = document.querySelector('.image_modal');
     if (!modal) {
@@ -13,6 +31,7 @@
       modal.className = 'image_modal';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-label', '画像の拡大表示');
       modal.setAttribute('aria-hidden', 'true');
 
       modal.innerHTML = `
@@ -27,8 +46,10 @@
       const modalImg = modal.querySelector('.image_modal_img');
       const modalCaption = modal.querySelector('.image_modal_caption');
       const closeBtn = modal.querySelector('.image_modal_close');
+      let lastFocusedElement = null;
 
-      const openModal = (src, alt, captionText) => {
+      const openModal = (src, alt, captionText, triggerEl) => {
+        lastFocusedElement = triggerEl || document.activeElement;
         modalImg.src = src;
         modalImg.alt = alt || '';
         modalCaption.textContent = captionText || '';
@@ -36,12 +57,25 @@
         modal.classList.add('is_active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
+        closeBtn.focus();
       };
 
       const closeModal = () => {
+        if (!modal.classList.contains('is_active')) return;
         modal.classList.remove('is_active');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function' && document.contains(lastFocusedElement)) {
+          lastFocusedElement.focus();
+        }
+        lastFocusedElement = null;
+      };
+
+      const openFromImg = (img) => {
+        const figure = img.closest('.article_figure');
+        const figcaption = figure ? figure.querySelector('figcaption') : null;
+        const captionText = figcaption ? figcaption.textContent.trim() : (img.alt || '');
+        openModal(img.src, img.alt, captionText, img);
       };
 
       // 閉じる操作
@@ -56,21 +90,34 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('is_active')) {
+        if (!modal.classList.contains('is_active')) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
           closeModal();
+        } else if (e.key === 'Tab') {
+          // モーダル内のフォーカストラップ（操作可能要素は閉じるボタンのみ）
+          e.preventDefault();
+          closeBtn.focus();
         }
       });
 
-      // イベントデリゲーションで確実にクリックを補足
+      // イベントデリゲーションでクリック・キーボード起動を確実に捕捉
       document.addEventListener('click', (e) => {
         const img = e.target.closest('.article_figure img');
         if (img) {
           e.preventDefault();
           e.stopPropagation();
-          const figure = img.closest('.article_figure');
-          const figcaption = figure ? figure.querySelector('figcaption') : null;
-          const captionText = figcaption ? figcaption.textContent.trim() : (img.alt || '');
-          openModal(img.src, img.alt, captionText);
+          openFromImg(img);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const img = e.target.closest ? e.target.closest('.article_figure img') : null;
+        if (img) {
+          e.preventDefault();
+          e.stopPropagation();
+          openFromImg(img);
         }
       });
     }

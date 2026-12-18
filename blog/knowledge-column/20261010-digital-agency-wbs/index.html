@@ -12,17 +12,20 @@
   <meta property="og:url" content="https://lightyield.co.jp/blog/knowledge-column/20261010-digital-agency-wbs/" />
   <meta property="og:site_name" content="株式会社ライトイールド"/>
   
-  <link rel="stylesheet" href="../../../css/base.css">
-  <link rel="stylesheet" href="../../../css/blog.css?v=3">
+  <link rel="stylesheet" href="../../../css/base.css?v=9">
+  <link rel="stylesheet" href="../../../css/blog.css?v=5">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
+  <!-- Accessibility: Skip Link (DADS / WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip_link">本文へスキップ</a>
+
   <!-- Header / Nav -->
   <header class="site_header">
     <div class="header_inner">
       <a href="../../../" class="header_brand" aria-label="トップページへ戻る">
-        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="456.5 0 87 97" class="main_svg_logo">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="456.5 0 87 97" class="main_svg_logo" aria-hidden="true" focusable="false">
           <g>
             <path class="logo_path" d="M458.3,33.2v-33l48.3,16.5L458.3,33.2z M462.1,5.6V28l32.8-11.2L462.1,5.6z"/>
             <path class="logo_path" d="M543.5,33.2l-48.3-16.5l48.3-16.5V33.2z M506.9,16.8l32.8,11.2V5.6L506.9,16.8z"/>
@@ -46,19 +49,17 @@
     </div>
   </header>
 
-  <!-- Breadcrumb -->
-  <div class="breadcrumb_container">
-    <div class="breadcrumb_inner">
-      <a href="../../../">ホーム</a>
-      <span class="breadcrumb_separator">&gt;</span>
-      <a href="../">知見・コラム</a>
-      <span class="breadcrumb_separator">&gt;</span>
-      <span>デジタル庁の研修資料から見たWBSの要点</span>
-    </div>
-  </div>
+  <!-- Breadcrumb (DADS Semantic Nav) -->
+  <nav class="breadcrumb_container" aria-label="現在位置">
+    <ol class="breadcrumb_list">
+      <li class="breadcrumb_item"><a href="../../../">ホーム</a></li>
+      <li class="breadcrumb_item"><a href="../">知見・コラム</a></li>
+      <li class="breadcrumb_item" aria-current="page">デジタル庁の研修資料から見たWBSの要点</li>
+    </ol>
+  </nav>
 
   <!-- Article Main -->
-  <main class="blog_main">
+  <main id="main-content" class="blog_main">
     <article class="article_container">
       <header class="article_header">
         <div class="article_meta">
@@ -68,7 +69,7 @@
       </header>
 
       <!-- Table of Contents -->
-      <nav class="article_toc">
+      <nav class="article_toc" aria-label="目次">
         <div class="toc_title">
           <span>INDEX</span> 目次
         </div>
@@ -84,7 +85,7 @@
       <!-- Article Body -->
       <div class="article_body">
         <h2 id="section-1">1. はじめに</h2>
-        <p>デジタル庁では、政府情報システムの整備および管理に関する共通ルールとして「<a href="https://www.digital.go.jp/resources/standard_guidelines" target="_blank" rel="noopener noreferrer">デジタル社会推進標準ガイドライン群</a>」を公開しています。本編や実践ガイドブックなど膨大な文書群で構成されていますが、その要点を現場の職員向けにスライド形式で分かりやすく解説した公式教材が『<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/67d846da/20220509_resources_standard_guidelines_guideline_07.pdf" target="_blank" rel="noopener noreferrer">（参考）標準ガイドライン研修資料</a>』です。</p>
+        <p>デジタル庁では、政府情報システムの整備および管理に関する共通ルールとして「<a href="https://www.digital.go.jp/resources/standard_guidelines" target="_blank" rel="noopener noreferrer">デジタル社会推進標準ガイドライン群<span class="sr_only">（新しいタブで開く）</span></a>」を公開しています。本編や実践ガイドブックなど膨大な文書群で構成されていますが、その要点を現場の職員向けにスライド形式で分かりやすく解説した公式教材が『<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/67d846da/20220509_resources_standard_guidelines_guideline_07.pdf" target="_blank" rel="noopener noreferrer">（参考）標準ガイドライン研修資料<span class="sr_only">（新しいタブで開く）</span></a>』です。</p>
         <p>本記事では、この研修資料で示されている作業計画（WBS）のポイントについて、実際のガントチャート図を交えて要約してご紹介します。</p>
 
         <hr>
@@ -172,6 +173,6 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="../../../js/blog.js?v=2"></script>
+  <script src="../../../js/blog.js?v=3"></script>
 </body>
 </html>

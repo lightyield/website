@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-4" viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-4" viewBox="0 0 880 380" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図5：表現形式の進化（Human Readable → Machine Understandable）</title>
+  <desc id="svg-desc">人間向けの自然言語文書から機械が理解可能な構造化表現への4段階の進化を示す図</desc>
             <rect width="880" height="380" fill="#FFFFFF"/>
 
             <text x="24" y="36" fill="#1A1A1C" font-size="15" font-weight="bold">図5：人間が読む文書から、AI・ツールも意味を扱える構造化基盤へ</text>

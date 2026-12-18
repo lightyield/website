@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-1" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-1" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図1：2018年と2026年のガントチャートツール構図の変化</title>
+  <desc id="svg-desc">2018年当時のガントチャートツール環境と2026年現在のクラウド可視化・デスクトップ自動平準化・AIスケジューリングの構図を比較した図</desc>
   <rect width="880" height="430" fill="#FFFFFF"/>
 
   <!-- Top Title -->

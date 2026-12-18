@@ -64,6 +64,28 @@ body {
   outline-offset: 2px;
 }
 
+/* ダーク背景上の高視認性フォーカス表示（コントラスト比 6.69:1 以上を確保） */
+.site_header :focus-visible,
+#hero :focus-visible,
+.image_modal :focus-visible,
+footer :focus-visible {
+  outline: 3px solid var(--color-focus-outline);
+  outline-offset: 2px;
+}
+
+/* --- Accessibility: Visually Hidden (Screen Reader Only) --- */
+.sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* --- Accessibility: Skip Link --- */
 .skip_link {
   position: absolute;
@@ -365,8 +387,12 @@ body {
 }
 
 .info_value { width: 75%; font-size: 1.05rem; }
-.info_value a { color: var(--accent-color); text-decoration: none; }
-.info_value a:hover { text-decoration: underline; }
+.info_value a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.info_value a:hover { color: var(--color-accent-hover); }
 
 .service_list { list-style: none; }
 .service_list li {

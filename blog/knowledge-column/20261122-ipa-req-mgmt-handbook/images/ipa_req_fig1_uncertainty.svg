@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-1" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-1" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図2：システムの前提・要件の書き方の変化</title>
+  <desc id="svg-desc">従来の決定論的モデルとAI時代の不確実性・フェイルセーフ前提モデルを対比した構造図</desc>
             <rect width="880" height="396" fill="#FFFFFF"/>
 
             <!-- Top Title + Pillar Badge -->

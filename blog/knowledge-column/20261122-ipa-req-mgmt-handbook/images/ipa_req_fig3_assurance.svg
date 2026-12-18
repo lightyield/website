@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-3" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-3" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図4：品質保証・安全性の変化（継続的アシュアランス）</title>
+  <desc id="svg-desc">従来のリリース前テスト中心の品質保証とAI時代の運用中を含む継続的アシュアランスを対比した図</desc>
             <rect width="880" height="396" fill="#FFFFFF"/>
 
             <text x="20" y="34" fill="#1A1A1C" font-size="15" font-weight="bold">図4：品質保証と安全性の担保方法の変化</text>

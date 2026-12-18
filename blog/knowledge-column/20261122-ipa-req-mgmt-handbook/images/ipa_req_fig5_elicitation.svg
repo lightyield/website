@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-5" viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-5" viewBox="0 0 880 390" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図6：要求の集め方の変化</title>
+  <desc id="svg-desc">従来の人手ヒアリング中心の要求獲得とAI時代の大量データ＋AI候補抽出を対比した図</desc>
             <rect width="880" height="390" fill="#FFFFFF"/>
 
             <!-- Header + Pillar Badge -->

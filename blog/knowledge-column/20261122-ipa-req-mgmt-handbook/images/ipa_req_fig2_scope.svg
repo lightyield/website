@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-2" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-2" viewBox="0 0 880 396" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図3：管理対象の広がり（6領域統合スコープ）</title>
+  <desc id="svg-desc">従来のソフトウェア中心スコープからデータ・ルール・倫理まで6領域統合スコープへの拡張を示す比較図</desc>
             <rect width="880" height="396" fill="#FFFFFF"/>
 
             <text x="20" y="34" fill="#1A1A1C" font-size="15" font-weight="bold">図3：要求管理の対象スコープの拡大</text>
