@@ -7,7 +7,7 @@ body.page_top,
 body.page_series {
   --top-ink: #141920;
   --top-ink-sub: #4c5664;
-  --top-ink-muted: #6e7885;
+  --top-ink-muted: #596370; /* WCAG 2.1 AA コントラスト比 6.10:1 (白背景) */
   --top-border: #dfe4ea;
 
   /* Series Accents (WCAG 2.1 AA Compliant) */
@@ -530,6 +530,10 @@ body.page_series {
 
 .top_info_v {
   flex: 1;
+}
+
+.top_info_v address {
+  font-style: normal;
 }
 
 /* --- Responsive Adjustments --- */

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" role="img" aria-labelledby="usecase-title usecase-desc" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <title id="usecase-title">図1：ライトイールド向けローカルLLM ユースケース図</title>
+  <desc id="usecase-desc">開発者（VS Code利用）が、ローカルLLM・社内RAG・Web検索統合システムを通じてアプリケーション開発、ブログ・記事執筆、技術・情報調査、社内ドキュメント管理・活用の4つの主要ユースケースを実行し、内部処理としてローカルLLM推論、外部Web検索、社内ナレッジのベクトル検索（RAG）を連携させる構造図</desc>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0017C1"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#197A4B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#805B00"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="880" height="420" fill="#FFFFFF"/>
+
+  <!-- Header Title & Legend -->
+  <text x="20" y="30" fill="#1A1A1C" font-size="15" font-weight="bold">図1：ライトイールド向けローカルLLM ユースケース図</text>
+  <rect x="520" y="10" width="340" height="28" rx="4" fill="#F2F2F2" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="532" y1="24" x2="558" y2="24" stroke="#0017C1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="565" y="28" fill="#1A1A1C" font-size="11" font-weight="bold">利用・外部連携</text>
+  <line x1="668" y1="24" x2="694" y2="24" stroke="#197A4B" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <text x="701" y="28" fill="#1A1A1C" font-size="11" font-weight="bold">内部処理の呼び出し</text>
+
+  <!-- System Boundary -->
+  <rect x="136" y="48" width="540" height="354" rx="12" fill="#F2F2F2" stroke="#4D4D4D" stroke-width="1.5"/>
+  <text x="156" y="74" fill="#1A1A1C" font-size="13.5" font-weight="bold">ローカルLLM ＋ 社内RAG ＋ Web検索統合システム</text>
+
+  <!-- Column Headers inside System -->
+  <rect x="156" y="86" width="132" height="22" rx="4" fill="#0017C1"/>
+  <text x="222" y="101" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">主要ユースケース</text>
+
+  <rect x="444" y="86" width="128" height="22" rx="4" fill="#197A4B"/>
+  <text x="508" y="101" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">共通内部処理</text>
+
+  <!-- Actor: Developer (Left) -->
+  <g stroke="#0017C1" stroke-width="2.2" fill="none">
+    <circle cx="64" cy="182" r="14" fill="#E8F1FE"/>
+    <line x1="64" y1="196" x2="64" y2="240"/>
+    <line x1="42" y1="210" x2="86" y2="210"/>
+    <line x1="64" y1="240" x2="46" y2="270"/>
+    <line x1="64" y1="240" x2="82" y2="270"/>
+  </g>
+  <text x="64" y="294" text-anchor="middle" fill="#1A1A1C" font-size="13.5" font-weight="bold">開発者</text>
+  <text x="64" y="312" text-anchor="middle" fill="#00118F" font-size="11.5" font-weight="bold">VS Code 利用</text>
+
+  <!-- Use Cases (Left Column inside System) -->
+  <!-- UC 1 -->
+  <rect x="156" y="122" width="204" height="54" rx="27" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <text x="258" y="154" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">アプリケーション開発</text>
+
+  <!-- UC 2 -->
+  <rect x="156" y="192" width="204" height="54" rx="27" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <text x="258" y="224" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">ブログ・記事執筆</text>
+
+  <!-- UC 3 -->
+  <rect x="156" y="262" width="204" height="54" rx="27" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <text x="258" y="294" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">技術・情報調査</text>
+
+  <!-- UC 4 -->
+  <rect x="156" y="332" width="204" height="54" rx="27" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <text x="258" y="356" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">社内ドキュメント</text>
+  <text x="258" y="374" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">管理・活用</text>
+
+  <!-- Internal Shared Processes (Right Column inside System) -->
+  <!-- Proc 1: Local LLM Inference -->
+  <rect x="444" y="132" width="212" height="64" rx="32" fill="#E6F5EC" stroke="#197A4B" stroke-width="2"/>
+  <text x="550" y="159" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">ローカルLLM 推論</text>
+  <text x="550" y="178" text-anchor="middle" fill="#14633D" font-size="11" font-weight="bold">（ローカル完結）</text>
+
+  <!-- Proc 2: External Web Search -->
+  <rect x="444" y="224" width="212" height="64" rx="32" fill="#FFF8E1" stroke="#805B00" stroke-width="2"/>
+  <text x="550" y="251" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">外部Web検索</text>
+  <text x="550" y="270" text-anchor="middle" fill="#664800" font-size="11" font-weight="bold">（公開情報のみ取得）</text>
+
+  <!-- Proc 3: Internal RAG -->
+  <rect x="444" y="316" width="212" height="64" rx="32" fill="#E6F5EC" stroke="#197A4B" stroke-width="2"/>
+  <text x="550" y="341" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">社内ナレッジの</text>
+  <text x="550" y="359" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">ベクトル検索（RAG）</text>
+
+  <!-- External System (Right) -->
+  <rect x="708" y="220" width="152" height="72" rx="8" fill="#FFFFFF" stroke="#805B00" stroke-width="2" stroke-dasharray="6 3"/>
+  <text x="784" y="252" text-anchor="middle" fill="#1A1A1C" font-size="13" font-weight="bold">外部検索エンジン</text>
+  <text x="784" y="272" text-anchor="middle" fill="#664800" font-size="11">公開Web情報</text>
+
+  <!-- Actor -> Use Cases (Solid Blue) -->
+  <line x1="90" y1="200" x2="152" y2="152" stroke="#0017C1" stroke-width="1.8"/>
+  <line x1="90" y1="216" x2="152" y2="219" stroke="#0017C1" stroke-width="1.8"/>
+  <line x1="90" y1="232" x2="152" y2="286" stroke="#0017C1" stroke-width="1.8"/>
+  <line x1="90" y1="248" x2="152" y2="356" stroke="#0017C1" stroke-width="1.8"/>
+
+  <!-- Use Cases -> Internal Processes (Dashed with Markers) -->
+  <!-- App Dev -> Local LLM -->
+  <line x1="360" y1="149" x2="438" y2="156" stroke="#197A4B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <!-- Blog -> Local LLM & External Web Search -->
+  <line x1="360" y1="212" x2="438" y2="174" stroke="#197A4B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <line x1="360" y1="224" x2="438" y2="246" stroke="#805B00" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-amber)"/>
+  <!-- Tech Research -> External Web Search & RAG -->
+  <line x1="360" y1="284" x2="438" y2="266" stroke="#805B00" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-amber)"/>
+  <line x1="360" y1="296" x2="438" y2="338" stroke="#197A4B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+  <!-- Internal Docs -> RAG -->
+  <line x1="360" y1="359" x2="438" y2="354" stroke="#197A4B" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-green)"/>
+
+  <!-- External Web Search -> External Search Engine (Solid Amber) -->
+  <line x1="656" y1="256" x2="702" y2="256" stroke="#805B00" stroke-width="2" marker-end="url(#arrow-amber)"/>
+</svg>

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="svg-0" viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<svg id="svg-0" viewBox="0 0 880 410" xmlns="http://www.w3.org/2000/svg" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">図1：AI時代の要求管理「2つの側面」と8つの変更点マップ</title>
+  <desc id="svg-desc">AIシステムを創る要求管理とAIを活用した要求管理の2つの側面に整理した8つの変化点の全体マップ</desc>
             <rect width="880" height="410" fill="#FFFFFF"/>
 
             <!-- Header -->

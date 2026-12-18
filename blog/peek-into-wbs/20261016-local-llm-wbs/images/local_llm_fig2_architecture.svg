@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 510" role="img" aria-labelledby="arch-title arch-desc" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+  <title id="arch-title">図2：ライトイールド向けローカルLLM システム構成図</title>
+  <desc id="arch-desc">社内LAN・オンプレミス環境内の開発端末（VS Codeと社内文書）から、ローカルAIホスト上のDockerコンテナ群（Open WebUI、SearXNG、Ollama、Chroma）およびNVMe SSDストレージへ接続し、外部Web検索のみSearXNG経由でPublic Internetの検索エンジンへ問い合わせ、社内文書データは外部送信しないシステム構成図</desc>
+
+  <defs>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0017C1"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#197A4B"/>
+    </marker>
+    <marker id="a-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#805B00"/>
+    </marker>
+    <marker id="a-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#333333"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="880" height="510" fill="#FFFFFF"/>
+
+  <!-- Top Header & Legend -->
+  <text x="20" y="30" fill="#1A1A1C" font-size="15" font-weight="bold">図2：ライトイールド向けローカルLLM ＋ 社内RAG ＋ Web検索連携 システム構成図</text>
+  <rect x="614" y="10" width="246" height="26" rx="4" fill="#F2F2F2" stroke="#CCCCCC" stroke-width="1"/>
+  <line x1="626" y1="23" x2="648" y2="23" stroke="#0017C1" stroke-width="2" marker-end="url(#a-blue)"/>
+  <text x="655" y="27" fill="#1A1A1C" font-size="10.5" font-weight="bold">API・データ連携</text>
+  <line x1="744" y1="23" x2="766" y2="23" stroke="#197A4B" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a-green)"/>
+  <text x="773" y="27" fill="#1A1A1C" font-size="10.5" font-weight="bold">文書同期</text>
+
+  <!-- ================= CORPORATE LOCAL NETWORK ================= -->
+  <rect x="16" y="48" width="644" height="446" rx="10" fill="#F8F9FA" stroke="#4D4D4D" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="28" y="58" width="332" height="24" rx="4" fill="#4D4D4D"/>
+  <text x="194" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">Corporate Local Network（社内LAN・オンプレミス）</text>
+
+  <!-- Developer Client Panel -->
+  <rect x="28" y="94" width="166" height="386" rx="8" fill="#FFFFFF" stroke="#666666" stroke-width="1.5"/>
+  <text x="111" y="116" text-anchor="middle" fill="#1A1A1C" font-size="12" font-weight="bold">Developer Client</text>
+  <text x="111" y="132" text-anchor="middle" fill="#595959" font-size="10.5">開発端末・社内PC</text>
+
+  <!-- VS Code Box -->
+  <rect x="42" y="154" width="138" height="96" rx="8" fill="#E8F1FE" stroke="#0017C1" stroke-width="1.8"/>
+  <rect x="52" y="164" width="118" height="22" rx="4" fill="#0017C1"/>
+  <text x="111" y="179" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">VS Code</text>
+  <text x="111" y="206" text-anchor="middle" fill="#1A1A1C" font-size="11" font-weight="bold">Roo Code / Continue</text>
+  <text x="111" y="226" text-anchor="middle" fill="#00118F" font-size="10.5">Vibe Coding &amp; Agent</text>
+
+  <!-- Internal Documents Box -->
+  <rect x="42" y="302" width="138" height="106" rx="8" fill="#E6F5EC" stroke="#197A4B" stroke-width="1.8"/>
+  <rect x="52" y="312" width="118" height="22" rx="4" fill="#197A4B"/>
+  <text x="111" y="327" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="bold">Internal Docs</text>
+  <text x="111" y="354" text-anchor="middle" fill="#14633D" font-size="11" font-weight="bold">社内文書・リポジトリ</text>
+  <text x="111" y="374" text-anchor="middle" fill="#333333" font-size="10.5">(PDF / MD / Code)</text>
+  <text x="111" y="394" text-anchor="middle" fill="#14633D" font-size="10" font-weight="bold">※ 社内完結</text>
+
+  <!-- ================= LOCAL AI HOST ================= -->
+  <rect x="234" y="94" width="414" height="386" rx="10" fill="#FFFFFF" stroke="#0017C1" stroke-width="2"/>
+  <rect x="246" y="104" width="124" height="24" rx="4" fill="#0017C1"/>
+  <text x="308" y="120" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">Local AI Host</text>
+  <text x="380" y="120" fill="#00118F" font-size="11.5" font-weight="bold">Apple Silicon Mac / GPU Server</text>
+
+  <!-- Container Runtime (Docker) -->
+  <rect x="246" y="138" width="390" height="220" rx="8" fill="#E6F5EC" stroke="#197A4B" stroke-width="1.8"/>
+  <text x="260" y="158" fill="#14633D" font-size="11.5" font-weight="bold">Container Runtime (Docker)</text>
+  <rect x="454" y="144" width="118" height="19" rx="4" fill="#197A4B"/>
+  <text x="513" y="157" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">Isolated Sandbox</text>
+
+  <!-- Open WebUI Card -->
+  <rect x="258" y="176" width="134" height="90" rx="8" fill="#FFFFFF" stroke="#0017C1" stroke-width="1.8"/>
+  <text x="325" y="198" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">Open WebUI</text>
+  <text x="325" y="218" text-anchor="middle" fill="#333333" font-size="10.5">API Gateway &amp; Hub</text>
+  <rect x="266" y="232" width="118" height="22" rx="4" fill="#E8F1FE"/>
+  <text x="325" y="247" text-anchor="middle" fill="#00118F" font-size="9.2" font-weight="bold">OpenAI-Compatible API</text>
+
+  <!-- SearXNG Card -->
+  <rect x="470" y="172" width="152" height="62" rx="8" fill="#FFF8E1" stroke="#805B00" stroke-width="1.8"/>
+  <text x="546" y="196" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">SearXNG</text>
+  <text x="546" y="216" text-anchor="middle" fill="#664800" font-size="10.5" font-weight="bold">Privacy Meta Search</text>
+
+  <!-- Ollama Card -->
+  <rect x="336" y="286" width="128" height="58" rx="8" fill="#FFFFFF" stroke="#1A1A1C" stroke-width="1.8"/>
+  <text x="400" y="310" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">Ollama</text>
+  <text x="400" y="328" text-anchor="middle" fill="#333333" font-size="10.5">Local LLM &amp; Embed</text>
+
+  <!-- Chroma Card -->
+  <rect x="490" y="286" width="132" height="58" rx="8" fill="#FFFFFF" stroke="#0017C1" stroke-width="1.8"/>
+  <text x="556" y="310" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">Chroma</text>
+  <text x="556" y="328" text-anchor="middle" fill="#00118F" font-size="10.5">Vector Database</text>
+
+  <!-- Host Persistent Storage -->
+  <rect x="246" y="398" width="390" height="70" rx="8" fill="#E8F1FE" stroke="#0017C1" stroke-width="1.5"/>
+  <text x="260" y="418" fill="#00118F" font-size="11.5" font-weight="bold">Host Persistent Storage</text>
+  <rect x="424" y="405" width="72" height="18" rx="4" fill="#0017C1"/>
+  <text x="460" y="418" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">Local SSD</text>
+  <text x="260" y="440" fill="#1A1A1C" font-size="12" font-weight="bold">Local NVMe SSD Storage</text>
+  <text x="260" y="457" fill="#333333" font-size="10.5">Model Weights (Llama 3 / bge-m3) &amp; Chroma Vector Store</text>
+
+  <!-- ================= PUBLIC INTERNET ================= -->
+  <rect x="678" y="48" width="186" height="446" rx="10" fill="#FFF8E1" stroke="#805B00" stroke-width="1.8"/>
+  <rect x="690" y="58" width="162" height="24" rx="4" fill="#805B00"/>
+  <text x="771" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="bold">Public Internet（外部）</text>
+
+  <!-- Search Engines Box -->
+  <rect x="692" y="164" width="158" height="78" rx="8" fill="#FFFFFF" stroke="#805B00" stroke-width="1.8"/>
+  <text x="771" y="192" text-anchor="middle" fill="#1A1A1C" font-size="12.5" font-weight="bold">Search Engines</text>
+  <text x="771" y="212" text-anchor="middle" fill="#664800" font-size="10.5">Google / Bing /</text>
+  <text x="771" y="228" text-anchor="middle" fill="#664800" font-size="10.5">DuckDuckGo</text>
+
+  <!-- Policy Box -->
+  <rect x="692" y="270" width="158" height="128" rx="8" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1.2"/>
+  <text x="704" y="292" fill="#1A1A1C" font-size="11.5" font-weight="bold">最新情報の取得のみ</text>
+  <text x="704" y="314" fill="#333333" font-size="10.5">・市場動向・ニュース</text>
+  <text x="704" y="332" fill="#333333" font-size="10.5">・公式技術仕様書</text>
+  <text x="704" y="350" fill="#333333" font-size="10.5">・最新法令・公的情報</text>
+  <rect x="700" y="362" width="142" height="26" rx="4" fill="#E6F5EC" stroke="#197A4B" stroke-width="1"/>
+  <text x="771" y="379" text-anchor="middle" fill="#14633D" font-size="10" font-weight="bold">※ 社内文書は送信除外</text>
+
+  <!-- ================= ARROWS & LABELS (NON-OVERLAPPING) ================= -->
+  <!-- VS Code <-> Open WebUI -->
+  <line x1="184" y1="202" x2="252" y2="202" stroke="#0017C1" stroke-width="2" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+  <rect x="186" y="177" width="60" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="216" y="189" text-anchor="middle" fill="#00118F" font-size="9" font-weight="bold">OpenAI API</text>
+  <rect x="187" y="208" width="58" height="15" rx="3" fill="#FFFFFF"/>
+  <text x="216" y="219" text-anchor="middle" fill="#00118F" font-size="8.8" font-weight="bold">(:3000/v1)</text>
+
+  <!-- Internal Docs -> Open WebUI (Dashed Green) -->
+  <path d="M 180 350 L 214 350 L 214 246 L 252 246" fill="none" stroke="#197A4B" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a-green)"/>
+  <rect x="176" y="354" width="76" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="214" y="366" text-anchor="middle" fill="#14633D" font-size="9.5" font-weight="bold">Upload / Sync</text>
+
+  <!-- Open WebUI <-> SearXNG -->
+  <line x1="398" y1="202" x2="464" y2="202" stroke="#805B00" stroke-width="2" marker-start="url(#a-amber)" marker-end="url(#a-amber)"/>
+  <text x="431" y="191" text-anchor="middle" fill="#664800" font-size="9.2" font-weight="bold">Web Search</text>
+  <text x="431" y="217" text-anchor="middle" fill="#664800" font-size="9.2" font-weight="bold">(:8080)</text>
+
+  <!-- Open WebUI <-> Ollama -->
+  <path d="M 312 270 L 312 314 L 330 314" fill="none" stroke="#333333" stroke-width="2" marker-start="url(#a-dark)" marker-end="url(#a-dark)"/>
+  <text x="256" y="302" fill="#1A1A1C" font-size="9" font-weight="bold">Inference</text>
+  <text x="256" y="314" fill="#1A1A1C" font-size="9" font-weight="bold">&amp; Embed</text>
+  <text x="256" y="326" fill="#333333" font-size="9">(:11434)</text>
+
+  <!-- Open WebUI <-> Chroma -->
+  <path d="M 398 250 L 556 250 L 556 280" fill="none" stroke="#0017C1" stroke-width="2" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+  <rect x="422" y="238" width="120" height="18" rx="3" fill="#E6F5EC"/>
+  <text x="482" y="250" text-anchor="middle" fill="#00118F" font-size="9.5" font-weight="bold">Vector Search (:8000)</text>
+
+  <!-- Ollama -> SSD (Clean channel between y=358 and y=398) -->
+  <line x1="400" y1="344" x2="400" y2="392" stroke="#333333" stroke-width="2" marker-end="url(#a-dark)"/>
+  <rect x="308" y="368" width="84" height="18" rx="3" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.8"/>
+  <text x="350" y="381" text-anchor="middle" fill="#1A1A1C" font-size="9.5" font-weight="bold">Model Weights</text>
+
+  <!-- Chroma -> SSD -->
+  <line x1="556" y1="344" x2="556" y2="392" stroke="#0017C1" stroke-width="2" marker-end="url(#a-blue)"/>
+  <rect x="468" y="368" width="80" height="18" rx="3" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="0.8"/>
+  <text x="508" y="381" text-anchor="middle" fill="#00118F" font-size="9.5" font-weight="bold">Vector Store</text>
+
+  <!-- SearXNG <-> Search Engines -->
+  <line x1="628" y1="202" x2="686" y2="202" stroke="#805B00" stroke-width="2.2" marker-start="url(#a-amber)" marker-end="url(#a-amber)"/>
+  <rect x="626" y="176" width="60" height="18" rx="3" fill="#FFFFFF"/>
+  <text x="656" y="189" text-anchor="middle" fill="#664800" font-size="9.5" font-weight="bold">HTTPS</text>
+  <rect x="630" y="209" width="52" height="16" rx="3" fill="#FFFFFF"/>
+  <text x="656" y="220" text-anchor="middle" fill="#664800" font-size="9.5" font-weight="bold">(:443)</text>
+</svg>
