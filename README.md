@@ -81,6 +81,9 @@
 │   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
 │       ├── index.html                 # 「知見・コラム」全記事一覧ページ（LP同レイアウト）
+│       ├── 20261219-digital-agency-ai-dev-guidebook/ # 「デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化」個別記事
+│       │   ├── index.html
+│       │   └── images/
 │       ├── 20261213-fde-perspective/  # 「「FDE（Forward Deployed Engineer）」という新しいエンジニアの働き方」個別記事
 │       │   ├── index.html
 │       │   └── images/

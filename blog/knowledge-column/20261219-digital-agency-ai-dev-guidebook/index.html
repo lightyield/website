@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化 | 株式会社ライトイールド (Light Yield Co., Ltd.)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026年12月17日にデジタル庁から公表された『AI駆動開発実践ガイドブック（DS-930）』をPMO・可視化の目線で読み解きます。1.6.4の継続取得5指標とデジタル庁『ダッシュボードデザインの実践ガイドブック』、さらにPMO一元管理WBSによる未来予測を1画面で統合するダッシュボード構成を解説します。">
+
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化 | 株式会社ライトイールド"/>
+  <meta property="og:description" content="2026年12月17日公表のデジタル庁『AI駆動開発実践ガイドブック（DS-930）』をPMO・可視化の目線で読み解き、過去〜現在の実績5指標とWBS平準化による主要マイルストーン予測を統合したダッシュボード設計を解説します。" />
+  <meta property="og:url" content="https://lightyield.co.jp/blog/knowledge-column/20261219-digital-agency-ai-dev-guidebook/" />
+  <meta property="og:site_name" content="株式会社ライトイールド"/>
+
+  <link rel="stylesheet" href="../../../css/base.css?v=9">
+  <link rel="stylesheet" href="../../../css/blog.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Accessibility: Skip Link (DADS / WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip_link">本文へスキップ</a>
+
+  <!-- Header / Nav -->
+  <header class="site_header">
+    <div class="header_inner">
+      <a href="../../../" class="header_brand" aria-label="トップページへ戻る">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="456.5 0 87 97" class="main_svg_logo" aria-hidden="true" focusable="false">
+          <g>
+            <path class="logo_path" d="M458.3,33.2v-33l48.3,16.5L458.3,33.2z M462.1,5.6V28l32.8-11.2L462.1,5.6z"/>
+            <path class="logo_path" d="M543.5,33.2l-48.3-16.5l48.3-16.5V33.2z M506.9,16.8l32.8,11.2V5.6L506.9,16.8z"/>
+            <g>
+              <path class="logo_path" d="M470.8,63.1h-11.5V37.6h4.1v21.6h7.4V63.1z"/>
+              <path class="logo_path" d="M478.5,63.1h-4.1V37.6h4.1V63.1z"/>
+              <path class="logo_path" d="M493.6,63.6c-3.5,0-6.6-1.3-9.2-3.9c-2.5-2.6-3.8-5.7-3.8-9.3c0-3.7,1.3-6.8,3.9-9.4s5.7-3.9,9.4-3.9c2,0,3.9,0.4,5.6,1.2c1.6,0.8,3.3,2.1,4.9,4 l0.1,0.1l-2.9,2.8l-0.1-0.1c-2-2.7-4.5-4.1-7.4-4.1c-2.6,0-4.8,0.9-6.6,2.7c-1.8,1.8-2.7,4-2.7,6.7c0,2.7,1,5,3,6.8c1.8,1.6,3.9,2.5,6,2.5c1.8,0,3.5-0.6,4.9-1.9c1.4-1.2,2.2-2.6,2.4-4.3h-6.3v-3.9h10.7v1c0,1.9-0.2,3.6-0.7,5.1c-0.4,1.4-1.2,2.7-2.2,3.8C500.3,62.2,497.3,63.6,493.6,63.6z"/>
+              <path class="logo_path" d="M526.4,63.1h-4.1V51.4h-10.5v11.7h-4.1V37.6h4.1v9.8h10.5v-9.8h4.1V63.1z"/>
+              <path class="logo_path" d="M537.7,63.1h-4.1V41.5h-5.8v-3.9h15.7v3.9h-5.8V63.1z"/>
+            </g>
+            <g>
+              <path class="logo_path" d="M469,96.8h-4.2v-11l-8.3-14.5h4.7l5.7,9.9l5.7-9.9h4.7l-8.4,14.5L469,96.8L469,96.8z"/>
+              <path class="logo_path" d="M483.8,96.8h-4.1V71.2h4.1V96.8z"/>
+              <path class="logo_path" d="M503.1,96.8h-14.2V71.2h14.2v3.9H493v5.7h9.8v3.9H493v8.1h10.1V96.8z"/>
+              <path class="logo_path" d="M518.6,96.8h-11.5V71.2h4.1v21.6h7.4V96.8z"/>
+              <path class="logo_path" d="M526.6,96.8h-5.4V71.2h5.4c2.5,0,4.6,0.3,6,0.8c1.6,0.5,3,1.3,4.3,2.5c2.6,2.4,3.9,5.6,3.9,9.5s-1.4,7.1-4.1,9.5c-1.4,1.2-2.8,2.1-4.3,2.5C531.2,96.6,529.2,96.8,526.6,96.8z M525.3,92.9h1.6c1.7,0,3.1-0.2,4.2-0.5c1.1-0.4,2.1-1,3-1.8c1.8-1.7,2.8-3.9,2.8-6.5c0-2.7-0.9-4.9-2.7-6.6c-1.6-1.5-4.1-2.3-7.2-2.3h-1.6L525.3,92.9L525.3,92.9z"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb (DADS Semantic Nav) -->
+  <nav class="breadcrumb_container" aria-label="現在位置">
+    <ol class="breadcrumb_list">
+      <li class="breadcrumb_item"><a href="../../../">ホーム</a></li>
+      <li class="breadcrumb_item"><a href="../">知見・コラム</a></li>
+      <li class="breadcrumb_item" aria-current="page">デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化</li>
+    </ol>
+  </nav>
+
+  <!-- Article Main -->
+  <main id="main-content" class="blog_main">
+    <article class="article_container">
+      <header class="article_header">
+        <div class="article_meta">
+          <time class="article_date" datetime="2026-12-19">2026.12.19</time>
+        </div>
+        <h1 class="article_title">デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化</h1>
+      </header>
+
+      <!-- Table of Contents -->
+      <nav class="article_toc" aria-label="目次">
+        <div class="toc_title">
+          <span>INDEX</span> 目次
+        </div>
+        <ol class="toc_list">
+          <li><a href="#section-1">1. DS-930（1.6.4）が示す「測るべき指標」と「単独で判定してはいけない指標」</a></li>
+          <li><a href="#section-2">2. 過去〜現在の5指標と、現在〜未来の着地予測を1画面に収める</a></li>
+          <li><a href="#section-3">3. 現場の負担を増やさないデータ収集と、PMO一元管理WBSとの役割分担</a></li>
+        </ol>
+      </nav>
+
+      <!-- Article Body -->
+      <div class="article_body">
+        <p>2026年12月17日、デジタル庁からデジタル社会推進標準ガイドライン群の一つとして『<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf" target="_blank" rel="noopener noreferrer">AI駆動開発実践ガイドブック（DS-930）<span class="sr_only">（新しいタブで開く）</span></a>』（全96ページ、<a href="https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79" target="_blank" rel="noopener noreferrer">プレスリリース<span class="sr_only">（新しいタブで開く）</span></a>）が公表されました。AIに開発作業の多くを担わせつつ、判断と責任は人間が負う前提で、行政機関職員と受託事業者が安全かつ効果的にAIを活用するための指針です。</p>
+        <p>全体は「考え方とルール」と「実践のための参考例とチェックリスト」の2部構成になっています。工程別のプロンプト例や権限設定・サンドボックスといった技術面の具体例も豊富ですが、プロジェクト管理に携わる立場として通読してみると、実は「WBS」や「ガントチャート」という言葉は一度も登場しません。その一方で、1.6.4（品質状況の定量的把握）や1.7.5（予算見積）を読み込むと、実装の速さだけで効果を測らず、検証待ちの滞留や手戻り、AIの利用費用と検証にかかる人的工数まで含めてプロジェクト全体を捉える視点が具体的に示されています。</p>
+        <p>本記事では、このガイドブックの1.6.4で示された定量把握の考え方を起点に、デジタル庁が公開している『<a href="https://www.digital.go.jp/resources/dashboard-guidebook" target="_blank" rel="noopener noreferrer">ダッシュボードデザインの実践ガイドブック<span class="sr_only">（新しいタブで開く）</span></a>』の原則も踏まえながら、私自身がプロジェクト管理の肝と位置づけている「WBSを使った未来予測」を今回の話に組み合わせるとダッシュボードはどうなるかを形にしてご紹介します。</p>
+
+        <hr>
+
+        <h2 id="section-1">1. DS-930（1.6.4）が示す「測るべき指標」と「単独で判定してはいけない指標」</h2>
+        <p>DS-930の1.6.4でまず印象に残るのは、「実装速度や生成物の量だけでなく」「生成に要した時間又は生成件数のみで効果を判定しない」と明確に線引きされている点です。AIを使うとコードやプルリクエストが短時間で大量に生まれますが、その下流で「検証待ち」や手戻りが増えているのであれば、開発全体の効率が改善したとは言えません。</p>
+        <p>そこでガイドブックは、AI駆動開発で生じる「作業の滞留状況」を含めて全体を見渡すために、5つの指標を継続的に取得し、導入前の基準値と比較することを求めています。具体的には、開発全体のリードタイム、レビュー・検証に要した工数、手戻り、流出不具合、そしてAIの利用費用です。実装の速さを追うのではなく、品質・検証負荷・費用まで含めたバランスで判断する設計になっています。</p>
+        <p>これらの指標を個別の表で眺めるだけだと変化の因果関係が見えにくいため、特に確認しておきたいのは、各工程のリードタイム内訳や「検証待ち」の滞留状況です。たとえば実装にかかる日数が半分以下になっていても、レビュー・検証を待つ時間と手戻りが膨らんでいれば、開発全体のリードタイムは思ったほど縮まりません。こうした構造の歪みを定例会議の短い時間で直感的に捉えるための器として、ダッシュボードの設計が重要になります。</p>
+
+        <hr>
+
+        <h2 id="section-2">2. 過去〜現在の5指標と、現在〜未来の着地予測を1画面に収める</h2>
+        <p>1.6.4の継続取得5指標は、いずれも過去から現在にかけての実績を測る指標です。実務でPMOが定例会議を運営する場面を思い浮かべると、この「過去〜現在の異常検知」に加えて、「その遅れや滞留が続いたとき、結局いつ完了するのか」という「現在〜未来の着地予測」も同じ画面にあると議論が前に進みやすくなります。ここで注意しておきたいのは、未来予測のパートはDS-930の原文記載そのものではなく、PMO実務としての拡張であるという点です。</p>
+        <p>この考え方を、デジタル庁『ダッシュボードデザインの実践ガイドブック』の原則（16対9の提示型、全体から詳細へのトップダウン配置、青系を基調とした配色、原点0の徹底、過剰な装飾の排除、色だけに頼らない記号併用、データテーブルの併設）に沿って1画面にまとめたのが図1です。掲載している数値はいずれも説明用のサンプル値です。</p>
+
+        <figure class="article_figure figure_wide">
+          <img src="images/ds930_fig1_dashboard.svg" alt="1段目に主要マイルストーン予測のカレンダー形式タイムライン、2段目にDS-930 1.6.4の継続取得5指標と推移グラフ、3段目に案件別状況一覧を配置した提示型ダッシュボードサンプル" loading="lazy">
+          <figcaption>図1: AI駆動開発 PMO ダッシュボードサンプル（主要マイルストーン予測 × DS-930 1.6.4 × 案件別状況）</figcaption>
+        </figure>
+
+        <h3 class="article_subheading">1段目：カレンダー形式の主要マイルストーン予測</h3>
+        <p>画面最上段は高さを抑えた横長の帯とし、横軸を日付としたカレンダー形式で主要な完了マイルストーンを配置しています。左側に最大遅延が見込まれる案件Aの公開日（1月29日、予定1月21日比で6営業日遅れ）を代表KPIとして置き、右側のタイムライン上で「当初予定」と「WBS予測」の位置を菱形の白抜きと塗りつぶしで対比させています。予定通りの案件は緑、遅延見込みは赤や黄の記号と矢印で示すことで、下段の詳細を読む前に納期への影響が把握できます。</p>
+
+        <h3 class="article_subheading">2段目：DS-930 1.6.4 の5指標と原因の近接配置</h3>
+        <p>中段はゆとりある3カラム構成とし、1.6.4の継続取得5指標を左からリードタイム、品質・検証、AI利用費用の順で1対1に対応させました。KPIの数値と、その背景を説明する推移グラフを同じカード内にまとめることで視線の移動を減らしています。左カードでは実装が縮む一方で検証待ちと手戻りが伸びている内訳が見え、中央カードでは週次のPR件数増加に伴って検証待ち時間が上限目安の12時間を超えていく様子が追えます。右カードでは期間予算の消化状況と、警戒ラインの80パーセントを超えた案件Cが即座に判別できます。</p>
+        <p>また、KPIの良し悪しは色だけでなく、下線バーと数値背景、三角・丸・チェックといった記号の組み合わせで表現しています。2軸複合グラフの左軸には「60件」、右軸には「24h」と単位を明記し、文字や記号のコントラスト比も含めてデジタル庁デザインシステムの基準に沿う配色に整えました。</p>
+
+        <h3 class="article_subheading">3段目：実績と着地予測を同じ行に並べた案件別状況</h3>
+        <p>最下段には2段目と同じ列順で4案件の一覧表を併設し、正確な数値を読み取れるようにしています。青い縦線の左側が過去〜現在の実績、右側がWBS平準化による着地予測です。検証待ちが22.1時間・9件と滞留している案件Aが、そのまま右端の「予定1/21 → 1/29 (+6営業日)」という遅延見込みにつながっているため、症状と納期影響を一続きの行で確認できます。</p>
+
+        <hr>
+
+        <h2 id="section-3">3. 現場の負担を増やさないデータ収集と、PMO一元管理WBSとの役割分担</h2>
+        <p>こうしたダッシュボードを継続運用するうえで避けたいのは、現場が毎週手作業で数値を集計し直す状態です。DS-930の1.4.3および1.6.4でも、AI利用記録は既存の開発管理記録で代替でき、品質状況の指標も可能な限りCI等で自動取得する方針が示されています。</p>
+        <p>具体的には、ソースコード管理基盤やCIのAPIからPR件数・検証待ち時間・手戻り・セキュリティ検査結果を、チケット・工数管理からレビュー・検証に要した実績工数や導入前基準値・案件属性を、LLM基盤の課金APIから案件別のトークン量やAI利用費用を自動収集します。なお、1.7.5では月次上限（スペンドリミット）の設定や、AI生成コードの検証にかかる人的工数を予算に含める点も挙げられており、課金データと実績工数を同じモデルで並べておく価値は大きくなります。</p>
+        <p>ここに先ほどの未来予測をどう組み合わせるかが、設計上のポイントです。以前の記事「<a href="../20261206-gantt-chart-landscape-2026/">2026年現在のガントチャートツール事情と平準化の現在地</a>」で整理した通り、自動平準化を伴うWBSは一つの変更が全体の日程へ連鎖的に反映されるため、多人数で同時編集する運用には向いていません。WBSはPMOという単一の計画責任者が一元管理してシミュレーションを行い、その計算結果である「主要完了マイルストーンの着地予測日」と「当初予定とのズレ」だけをダッシュボード側へ出力して、関係者全員に閲覧専用で共有する役割分担が現実的です。この全体の流れをまとめたのが図2です。</p>
+
+        <figure class="article_figure figure_wide">
+          <img src="images/ds930_fig2_dataflow.svg" alt="過去〜現在の実績データの自動収集と、PMOが一元管理するWBSの着地予測出力を共通データモデルで統合し、閲覧専用の共有ダッシュボードへ展開する構成図" loading="lazy">
+          <figcaption>図2: 実績データの自動収集と、PMO一元管理WBSの未来予測を統合する構成</figcaption>
+        </figure>
+
+        <p>図2のように左側のデータソースを「過去〜現在の実績（自動取得）」と「現在〜未来のWBS・ガントチャート（PMO一元管理・編集専用）」に切り分けると、BIツール側で無理にスケジューリング計算を再現する必要がなくなります。共通データモデル（Power BIなどのBIツールや表計算・データベースを問わず、案件ID・日付・工程の共通軸で結合する構成）によって実績と予測を統合し、閲覧専用の共有ダッシュボードとして3ページ構成で提供します。1ページ目が図1の提示型サマリーであり、気になる案件の行を選択すると、変更規模の上限超過PRやセキュリティ検査、ソフトウェアや暗号の部品表（SBOM／CBOM）の状況を掘る2ページ目、単価予測や月次上限・着地予測日の週次ズレ推移を追う3ページ目へとドリルスルーできます。</p>
+        <p>そしてダッシュボード上で「検証待ちの滞留」や「手戻りの増加」を検知したときは、画面を直接書き換えるのではなく、PMOがWBS上で残タスクや人間のレビュー帯域を再平準化してシミュレーションし直し、更新された着地予測日を再びダッシュボードへ反映します。過去〜現在の異常検知と現在〜未来の着地予測が時間軸で分かれながらも一つの循環でつながることで、WBSの一貫性を守りつつ、関係者全員が同じ画面を見ながら過去と未来の認識を揃えることができます。</p>
+
+        <hr>
+
+        <h2 class="article_closing_title">終わりに</h2>
+        <p>デジタル庁の『AI駆動開発実践ガイドブック（DS-930）』をPMOの目線で読んでみると、AIが速く作れるようになるほど、上流の判断・検証・滞留管理という人間側の基礎がプロジェクト全体の成否を左右することが改めて確認できます。1.7.4でも触れられている通り、速く実装できた分だけ検証と可視化に投資する姿勢が、結果的に品質と納期の両立につながります。</p>
+        <p>また、今回のように「DS-930の過去〜現在の実績観測」と「PMOが一元管理するWBSの未来予測」を役割分担して1画面に並べるアプローチであれば、WBSの複数人編集による衝突を避けながら、現場から経営層まで同じ見通しを共有できます。</p>
+        <p>ガイドブックの詳細はデジタル庁公開の原本PDF『<a href="https://www.digital.go.jp/assets/contents/node/basic_page/field_ref_resources/e2a06143-ed29-4f1d-9c31-0f06fca67afc/d6556305/20261217_resources_standard_guidelines_guideline_01.pdf" target="_blank" rel="noopener noreferrer">AI駆動開発実践ガイドブック（DS-930）<span class="sr_only">（新しいタブで開く）</span></a>』、可視化の原則は『<a href="https://www.digital.go.jp/resources/dashboard-guidebook" target="_blank" rel="noopener noreferrer">ダッシュボードデザインの実践ガイドブック<span class="sr_only">（新しいタブで開く）</span></a>』をご覧ください。あわせて、WBS・平準化に関する過去記事「<a href="../20261206-gantt-chart-landscape-2026/">2026年現在のガントチャートツール事情と平準化の現在地</a>」「<a href="../20261122-ai-driven-development-wbs/">AI駆動開発におけるWBSとガントチャートの使い所</a>」「<a href="../20261010-digital-agency-wbs/">デジタル庁の研修資料から見たWBSの要点</a>」「<a href="../20261122-ipa-req-mgmt-handbook/">IPA「AI 時代の要求管理ハンドブック」から読み解く変化点</a>」も参考にしていただければ幸いです。</p>
+
+        <hr>
+
+        <p>最後までお読みいただきありがとうございました。</p>
+
+        <!-- Author -->
+        <div class="article_author">
+          <span class="author_label">この記事の執筆者</span>
+          <span class="author_name">中山 洋一</span>
+        </div>
+      </div>
+
+      <!-- Post Navigation -->
+      <nav class="article_pager" aria-label="前後の記事">
+        <div class="pager_item pager_prev">
+          <a href="../20261213-fde-perspective/" rel="prev">&larr; 前の記事</a>
+        </div>
+        <div class="pager_item pager_next">
+          <!-- 最新記事のため次の記事なし -->
+        </div>
+      </nav>
+
+      <!-- Footer Navigation -->
+      <div class="article_footer_nav">
+        <a href="../" class="btn_back_list">&larr; 知見・コラム一覧へ戻る</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Light Yield Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="../../../js/blog.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dash-title dash-desc" font-family="'BIZ UDPGothic','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<title id="dash-title">図1：AI駆動開発 PMO ダッシュボードサンプル（3段構成：マイルストーン予測 × DS-930 1.6.4 × 案件別一覧）</title>
+<desc id="dash-desc">1段目にWBS平準化による主要完了マイルストーン予測のカレンダー形式タイムライン、2段目にDS-930 1.6.4の継続取得5指標と推移グラフを3カラムで配置し、3段目に過去〜現在の実績とWBS着地予測を並置した案件別一覧を配置した16:9提示型ダッシュボードサンプル。</desc>
+
+<!-- Background & Header (y=0..48) -->
+<rect x="0" y="0" width="1280" height="720" rx="10" fill="#F8F8FB" stroke="#D4D8DD" stroke-width="1.5"/>
+<path d="M10 0 H1270 Q1280 0 1280 10 V48 H0 V10 Q0 0 10 0 Z" fill="#000060"/>
+<text x="24" y="31" font-size="16.5" font-weight="700" fill="#FFFFFF">AI駆動開発 PMO ダッシュボード</text>
+<rect x="782" y="11" width="256" height="26" rx="4" fill="#E8F1FE" stroke="#7096F8" stroke-width="1"/>
+<text x="910" y="28" font-size="11.5" font-weight="700" fill="#000060" text-anchor="middle">対象期間：2026/11/09–12/18（6週）</text>
+<rect x="1048" y="11" width="94" height="26" rx="4" fill="#1A237E" stroke="#7096F8" stroke-width="1"/>
+<text x="1095" y="28" font-size="11.5" fill="#FFFFFF" text-anchor="middle">全4案件</text>
+<rect x="1152" y="11" width="104" height="26" rx="4" fill="#0F1754" stroke="#4D66C4" stroke-width="1"/>
+<text x="1204" y="28" font-size="11" fill="#C5D7FB" text-anchor="middle">更新 12/18</text>
+
+<!-- ================= TIER 1: HORIZONTAL MILESTONE CALENDAR (y=58..146, h=88) ================= -->
+<rect x="24" y="58" width="1232" height="88" rx="8" fill="#FFFFFF"/>
+<!-- Left summary block (x=24..284) -->
+<rect x="24" y="58" width="260" height="88" rx="8" fill="#E8F1FE"/>
+<rect x="272" y="58" width="12" height="88" fill="#E8F1FE"/>
+<!-- Top calendar date header strip (x=284..1256, y=58..78) -->
+<rect x="284" y="58" width="972" height="20" rx="8" fill="#F1F5FF"/>
+<rect x="284" y="58" width="12" height="20" fill="#F1F5FF"/>
+<rect x="284" y="70" width="972" height="8" fill="#F1F5FF"/>
+<!-- Internal dividers -->
+<line x1="284" y1="58" x2="284" y2="146" stroke="#7096F8" stroke-width="1.2"/>
+<line x1="284" y1="78" x2="1256" y2="78" stroke="#D4D8DD" stroke-width="1"/>
+
+<!-- Left summary content -->
+<text x="38" y="76" font-size="11.5" font-weight="700" fill="#00118F">主要マイルストーン予測</text>
+<rect x="204" y="63" width="66" height="17" rx="8.5" fill="#0017C1"/>
+<text x="237" y="75" font-size="9.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">WBS平準化</text>
+<rect x="38" y="85" width="74" height="34" rx="5" fill="#FEE2E2"/>
+<rect x="38" y="116" width="74" height="3" rx="1.5" fill="#DC2626"/>
+<text x="75" y="109" font-size="22" font-weight="700" fill="#B91C1C" text-anchor="middle">1/29</text>
+<text x="120" y="99" font-size="11" font-weight="700" fill="#1A1A1C">案件A 公開（最大遅延）</text>
+<text x="120" y="114" font-size="10" font-weight="700" fill="#B91C1C">▲ 予定1/21比 +6営業日</text>
+<text x="38" y="135" font-size="10" fill="#595959">最終完了予測 2/05（遅延 2/4案件）</text>
+
+<!-- Calendar weekly gridlines (15px/day from 12/18 = x=316) -->
+<line x1="316" y1="78" x2="316" y2="146" stroke="#0017C1" stroke-width="1.3" stroke-dasharray="3,2"/>
+<line x1="421" y1="78" x2="421" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="526" y1="78" x2="526" y2="146" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="631" y1="78" x2="631" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="736" y1="78" x2="736" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="841" y1="78" x2="841" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="946" y1="78" x2="946" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="1051" y1="78" x2="1051" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+<line x1="1156" y1="78" x2="1156" y2="146" stroke="#ECEFF4" stroke-width="1"/>
+
+<!-- Calendar date labels -->
+<text x="316" y="72" font-size="10" font-weight="700" fill="#0017C1" text-anchor="middle">本日 12/18</text>
+<text x="421" y="72" font-size="10" fill="#595959" text-anchor="middle">12/25</text>
+<text x="526" y="72" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">2027/1/1</text>
+<text x="631" y="72" font-size="10" fill="#595959" text-anchor="middle">1/8</text>
+<text x="736" y="72" font-size="10" fill="#595959" text-anchor="middle">1/15</text>
+<text x="841" y="72" font-size="10" fill="#595959" text-anchor="middle">1/22</text>
+<text x="946" y="72" font-size="10" fill="#595959" text-anchor="middle">1/29</text>
+<text x="1051" y="72" font-size="10" fill="#595959" text-anchor="middle">2/5</text>
+<text x="1156" y="72" font-size="10" fill="#595959" text-anchor="middle">2/12</text>
+
+<!-- Track guidelines -->
+<line x1="316" y1="96" x2="1240" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="316" y1="124" x2="1240" y2="124" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Legend in lower-left empty area -->
+<polygon points="334,119 339,124 334,129 329,124" fill="#FFFFFF" stroke="#595959" stroke-width="1.5"/>
+<line x1="342" y1="124" x2="355" y2="124" stroke="#595959" stroke-width="1.4"/>
+<polygon points="353,121 359,124 353,127" fill="#595959"/>
+<polygon points="366,119 371,124 366,129 361,124" fill="#595959"/>
+<text x="377" y="128" font-size="10" fill="#595959">当初予定 → WBS予測</text>
+
+<!-- Track 1 (y=96): On-schedule milestones -->
+<!-- 案件B 1/15 (x=736) -->
+<polygon points="736,89 743,96 736,103 729,96" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="723" y="100" font-size="10.5" font-weight="700" fill="#116136" text-anchor="end">案件B 切替 1/15 ✓</text>
+
+<!-- 案件D 1/22 (x=841) -->
+<polygon points="841,89 848,96 841,103 834,96" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="854" y="100" font-size="10.5" font-weight="700" fill="#116136" text-anchor="start">案件D 評価 1/22 ✓</text>
+
+<!-- Track 2 (y=124): Delayed milestones -->
+<!-- 案件A 1/21 (x=826) -> 1/29 (x=946) -->
+<line x1="833" y1="124" x2="934" y2="124" stroke="#DC2626" stroke-width="2.2"/>
+<polygon points="932,120 940,124 932,128" fill="#DC2626"/>
+<polygon points="826,118 832,124 826,130 820,124" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.8"/>
+<polygon points="946,117 953,124 946,131 939,124" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+<text x="814" y="128" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="end">案件A 公開 1/21→1/29 (+6営業日) ▲</text>
+
+<!-- 案件C 2/3 (x=1021) -> 2/5 (x=1051) -->
+<line x1="1028" y1="124" x2="1040" y2="124" stroke="#D97706" stroke-width="2.2"/>
+<polygon points="1038,120 1045,124 1038,128" fill="#D97706"/>
+<polygon points="1021,118 1027,124 1021,130 1015,124" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8"/>
+<polygon points="1051,117 1058,124 1051,131 1044,124" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1.2"/>
+<rect x="1062" y="114" width="182" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+<text x="1069" y="128" font-size="10" font-weight="700" fill="#1A1A1C">案件C 稼働 2/3→2/5 (+2営業日) <tspan fill="#B45309">●</tspan></text>
+
+<!-- Outer razor-sharp border for Tier 1 -->
+<rect x="24" y="58" width="1232" height="88" rx="8" fill="none" stroke="#0017C1" stroke-width="1.5"/>
+
+<!-- ================= TIER 2: DS-930 1.6.4 WIDE 3 CARDS (y=156..478, h=322) ================= -->
+<!-- Card 1: 開発リードタイム (x=24, w=432) -->
+<rect x="24" y="156" width="432" height="322" rx="8" fill="#FFFFFF" stroke="#D4D8DD" stroke-width="1"/>
+<text x="44" y="180" font-size="12.5" font-weight="700" fill="#595959">開発リードタイム（直近3週）</text>
+<rect x="44" y="189" width="96" height="40" rx="6" fill="#FEF3C7"/>
+<rect x="44" y="225" width="96" height="4" rx="2" fill="#F59E0B"/>
+<text x="92" y="218" font-size="28" font-weight="700" fill="#1A1A1C" text-anchor="middle">4.2<tspan font-size="13.5" font-weight="600" fill="#595959"> 日</tspan></text>
+<text x="152" y="206" font-size="12" font-weight="700" fill="#B91C1C">▲ 前半比 +0.6日 (+17%)</text>
+<text x="152" y="223" font-size="11" fill="#595959">導入前 5.1日</text>
+<line x1="44" y1="242" x2="436" y2="242" stroke="#ECEFF4" stroke-width="1"/>
+<text x="44" y="262" font-size="12" font-weight="700" fill="#595959">工程別内訳（日）</text>
+<rect x="44" y="273" width="10" height="10" rx="2" fill="#C5D7FB"/>
+<text x="59" y="282" font-size="11" fill="#595959">仕様・自動</text>
+<rect x="128" y="273" width="10" height="10" rx="2" fill="#3460FB"/>
+<text x="143" y="282" font-size="11" fill="#595959">実装</text>
+<rect x="180" y="273" width="10" height="10" rx="2" fill="#F59E0B"/>
+<text x="195" y="282" font-size="11" fill="#595959">検証待ち</text>
+<rect x="254" y="273" width="10" height="10" rx="2" fill="#B91C1C"/>
+<text x="269" y="282" font-size="11" fill="#595959">手戻り</text>
+
+<line x1="104" y1="296" x2="104" y2="444" stroke="#767676" stroke-width="1.2"/>
+<line x1="158" y1="296" x2="158" y2="444" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="212" y1="296" x2="212" y2="444" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="266" y1="296" x2="266" y2="444" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="320" y1="296" x2="320" y2="444" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="374" y1="296" x2="374" y2="444" stroke="#F1F5F9" stroke-width="1"/>
+<text x="104" y="462" font-size="11" font-weight="700" fill="#1A1A1C" text-anchor="middle">0</text>
+<text x="158" y="462" font-size="11" fill="#595959" text-anchor="middle">1</text>
+<text x="212" y="462" font-size="11" fill="#595959" text-anchor="middle">2</text>
+<text x="266" y="462" font-size="11" fill="#595959" text-anchor="middle">3</text>
+<text x="320" y="462" font-size="11" fill="#595959" text-anchor="middle">4</text>
+<text x="374" y="462" font-size="11" fill="#595959" text-anchor="middle">5日</text>
+
+<text x="94" y="328" font-size="12" font-weight="600" fill="#595959" text-anchor="end">導入前</text>
+<rect x="104" y="309" width="70" height="30" fill="#C5D7FB"/>
+<rect x="174" y="309" width="140" height="30" fill="#3460FB"/>
+<rect x="314" y="309" width="38" height="30" fill="#F59E0B"/>
+<rect x="352" y="309" width="27" height="30" fill="#B91C1C"/>
+<text x="139" y="328" font-size="11" font-weight="700" fill="#000060" text-anchor="middle">1.3</text>
+<text x="244" y="328" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2.6</text>
+<text x="333" y="328" font-size="10.5" font-weight="700" fill="#1A1A1C" text-anchor="middle">0.7</text>
+<text x="365.5" y="328" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">.5</text>
+<text x="387" y="328" font-size="12" font-weight="700" fill="#595959">5.1日</text>
+
+<text x="94" y="375" font-size="12" font-weight="600" fill="#595959" text-anchor="end">前半3週</text>
+<rect x="104" y="356" width="65" height="30" fill="#C5D7FB"/>
+<rect x="169" y="356" width="49" height="30" fill="#3460FB"/>
+<rect x="218" y="356" width="49" height="30" fill="#F59E0B"/>
+<rect x="267" y="356" width="32" height="30" fill="#B91C1C"/>
+<text x="136.5" y="375" font-size="11" font-weight="700" fill="#000060" text-anchor="middle">1.2</text>
+<text x="193.5" y="375" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.9</text>
+<text x="242.5" y="375" font-size="11" font-weight="700" fill="#1A1A1C" text-anchor="middle">0.9</text>
+<text x="283" y="375" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.6</text>
+<text x="307" y="375" font-size="12" font-weight="700" fill="#116136">3.6日</text>
+
+<text x="94" y="422" font-size="12" font-weight="700" fill="#B91C1C" text-anchor="end">直近3週</text>
+<rect x="104" y="403" width="54" height="30" fill="#C5D7FB"/>
+<rect x="158" y="403" width="38" height="30" fill="#3460FB"/>
+<rect x="196" y="403" width="86" height="30" fill="#F59E0B"/>
+<rect x="282" y="403" width="49" height="30" fill="#B91C1C"/>
+<text x="131" y="422" font-size="11" font-weight="700" fill="#000060" text-anchor="middle">1.0</text>
+<text x="177" y="422" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.7</text>
+<text x="239" y="422" font-size="11.5" font-weight="700" fill="#1A1A1C" text-anchor="middle">1.6</text>
+<text x="306.5" y="422" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">0.9</text>
+<text x="339" y="422" font-size="12" font-weight="700" fill="#B91C1C">4.2日 ▲</text>
+
+<!-- Card 2: 検証工数 / 手戻り / 流出不具合 + PR x 検証待ち (x=472, w=512) -->
+<rect x="472" y="156" width="512" height="322" rx="8" fill="#FFFFFF" stroke="#D4D8DD" stroke-width="1"/>
+<text x="492" y="180" font-size="12.5" font-weight="700" fill="#595959">検証工数</text>
+<rect x="492" y="188" width="94" height="35" rx="6" fill="#DCFCE7"/>
+<rect x="492" y="219" width="94" height="4" rx="2" fill="#16A34A"/>
+<text x="539" y="214" font-size="25" font-weight="700" fill="#116136" text-anchor="middle">92<tspan font-size="12.5" font-weight="600" fill="#595959"> h</tspan></text>
+<text x="492" y="236" font-size="10.5" font-weight="700" fill="#116136">✓ 導入前 -22%</text>
+<line x1="648" y1="170" x2="648" y2="235" stroke="#ECEFF4" stroke-width="1"/>
+
+<text x="664" y="180" font-size="12.5" font-weight="700" fill="#595959">手戻り</text>
+<rect x="664" y="188" width="94" height="35" rx="6" fill="#FEE2E2"/>
+<rect x="664" y="219" width="94" height="4" rx="2" fill="#DC2626"/>
+<text x="711" y="214" font-size="25" font-weight="700" fill="#B91C1C" text-anchor="middle">14<tspan font-size="12.5" font-weight="600" fill="#595959"> 件</tspan></text>
+<text x="664" y="236" font-size="10.5" font-weight="700" fill="#B91C1C">▲ 導入前 +56%</text>
+<line x1="822" y1="170" x2="822" y2="235" stroke="#ECEFF4" stroke-width="1"/>
+
+<text x="838" y="180" font-size="12.5" font-weight="700" fill="#595959">流出不具合</text>
+<rect x="838" y="188" width="82" height="35" rx="6" fill="#FEF3C7"/>
+<rect x="838" y="219" width="82" height="4" rx="2" fill="#F59E0B"/>
+<text x="879" y="214" font-size="25" font-weight="700" fill="#1A1A1C" text-anchor="middle">1<tspan font-size="12.5" font-weight="600" fill="#595959"> 件</tspan></text>
+<text x="838" y="236" font-size="10.5" font-weight="700" fill="#1A1A1C"><tspan fill="#B45309">●</tspan> 目標 0件</text>
+
+<line x1="492" y1="242" x2="964" y2="242" stroke="#ECEFF4" stroke-width="1"/>
+<text x="492" y="262" font-size="12" font-weight="700" fill="#595959">PR件数 × 検証待ち時間（週次）</text>
+<rect x="492" y="273" width="10" height="10" rx="2" fill="#C5D7FB"/>
+<text x="507" y="282" font-size="11" fill="#595959">PR件数</text>
+<line x1="560" y1="278" x2="582" y2="278" stroke="#B91C1C" stroke-width="2.5"/>
+<polygon points="571,273 576,278 571,283 566,278" fill="#B91C1C"/>
+<text x="588" y="282" font-size="11" fill="#595959">検証待ち(h)</text>
+<line x1="666" y1="278" x2="688" y2="278" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="694" y="282" font-size="11" fill="#B91C1C">上限目安 12h</text>
+
+<line x1="526" y1="298" x2="930" y2="298" stroke="#F1F5F9" stroke-width="1"/>
+<line x1="526" y1="371" x2="930" y2="371" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5,4"/>
+<line x1="526" y1="444" x2="930" y2="444" stroke="#767676" stroke-width="1.2"/>
+<text x="518" y="302" font-size="10.5" fill="#595959" text-anchor="end">60件</text>
+<text x="518" y="375" font-size="10.5" fill="#595959" text-anchor="end">30</text>
+<text x="518" y="448" font-size="10.5" font-weight="700" fill="#1A1A1C" text-anchor="end">0</text>
+<text x="938" y="302" font-size="10.5" fill="#B91C1C">24h</text>
+<text x="938" y="375" font-size="10.5" font-weight="700" fill="#B91C1C">12h</text>
+<text x="938" y="448" font-size="10.5" font-weight="700" fill="#1A1A1C">0h</text>
+
+<rect x="546" y="400" width="32" height="44" rx="3" fill="#DDE8FC"/>
+<rect x="613" y="390" width="32" height="54" rx="3" fill="#DDE8FC"/>
+<rect x="680" y="381" width="32" height="63" rx="3" fill="#DDE8FC"/>
+<rect x="747" y="361" width="32" height="83" rx="3" fill="#C5D7FB"/>
+<rect x="814" y="349" width="32" height="95" rx="3" fill="#7096F8"/>
+<rect x="881" y="337" width="32" height="107" rx="3" fill="#3460FB"/>
+<text x="562" y="436" font-size="10.5" font-weight="700" fill="#000060" text-anchor="middle">18</text>
+<text x="629" y="436" font-size="10.5" font-weight="700" fill="#000060" text-anchor="middle">22</text>
+<text x="696" y="436" font-size="10.5" font-weight="700" fill="#000060" text-anchor="middle">26</text>
+<text x="763" y="436" font-size="10.5" font-weight="700" fill="#000060" text-anchor="middle">34</text>
+<text x="830" y="436" font-size="10.5" font-weight="700" fill="#000060" text-anchor="middle">39</text>
+<text x="897" y="436" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">44</text>
+
+<polyline points="562,406 629,401 696,393 763,374 830,352 897,326" fill="none" stroke="#B91C1C" stroke-width="2.6"/>
+<polygon points="562,400 568,406 562,412 556,406" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="629,395 635,401 629,407 623,401" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="696,387 702,393 696,399 690,393" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="763,368 769,374 763,380 757,374" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="830,346 836,352 830,358 824,352" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+<polygon points="897,320 903,326 897,332 891,326" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+
+<rect x="544" y="381" width="36" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="562" y="392" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">6.2h</text>
+<rect x="611" y="375" width="36" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="629" y="386" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">7.0h</text>
+<rect x="678" y="352" width="36" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="696" y="363" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">8.4h</text>
+<rect x="743" y="340" width="40" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="763" y="351" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">11.5h</text>
+<rect x="810" y="325" width="40" height="15" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="830" y="336" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">15.2h</text>
+<rect x="877" y="299" width="40" height="16" rx="3" fill="#FEF2F2" stroke="#E58E8E" stroke-width="0.8"/>
+<text x="897" y="311" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">19.4h</text>
+
+<text x="562" y="462" font-size="10.5" fill="#595959" text-anchor="middle">11/9週</text>
+<text x="629" y="462" font-size="10.5" fill="#595959" text-anchor="middle">11/16週</text>
+<text x="696" y="462" font-size="10.5" fill="#595959" text-anchor="middle">11/23週</text>
+<text x="763" y="462" font-size="10.5" fill="#595959" text-anchor="middle">11/30週</text>
+<text x="830" y="462" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">12/7週</text>
+<text x="897" y="462" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">12/14週</text>
+
+<!-- Card 3: AI利用費用 (x=1000, w=256) -->
+<rect x="1000" y="156" width="256" height="322" rx="8" fill="#FFFFFF" stroke="#D4D8DD" stroke-width="1"/>
+<text x="1020" y="180" font-size="12.5" font-weight="700" fill="#595959">AI利用費用（6週計）</text>
+<rect x="1020" y="188" width="122" height="35" rx="6" fill="#DCFCE7"/>
+<rect x="1020" y="219" width="122" height="4" rx="2" fill="#16A34A"/>
+<text x="1081" y="214" font-size="25" font-weight="700" fill="#116136" text-anchor="middle">312<tspan font-size="12.5" font-weight="600" fill="#595959"> 千円</tspan></text>
+<text x="1020" y="236" font-size="10.5" font-weight="700" fill="#116136">✓ 上限 400千円内</text>
+<line x1="1020" y1="242" x2="1236" y2="242" stroke="#ECEFF4" stroke-width="1"/>
+
+<text x="1020" y="264" font-size="12" font-weight="700" fill="#595959">期間予算消化</text>
+<text x="1236" y="264" font-size="12" font-weight="700" fill="#116136" text-anchor="end">78% / 400千円</text>
+<rect x="1020" y="276" width="216" height="14" rx="7" fill="#ECEFF4"/>
+<rect x="1020" y="276" width="168" height="14" rx="7" fill="#3460FB"/>
+<line x1="1193" y1="272" x2="1193" y2="294" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="3,2"/>
+<text x="1193" y="307" font-size="10" font-weight="700" fill="#595959" text-anchor="middle">警戒 80%</text>
+
+<text x="1020" y="332" font-size="12" font-weight="700" fill="#595959">案件別 消化率</text>
+<text x="1020" y="358" font-size="11.5" font-weight="700" fill="#1A1A1C">案件C</text>
+<rect x="1066" y="347" width="128" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="1066" y="347" width="113" height="14" rx="3" fill="#F59E0B"/>
+<rect x="1202" y="344" width="34" height="19" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+<text x="1219" y="357" font-size="11" font-weight="700" fill="#1A1A1C" text-anchor="middle">88%</text>
+
+<text x="1020" y="388" font-size="11.5" fill="#1A1A1C">案件A</text>
+<rect x="1066" y="377" width="128" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="1066" y="377" width="95" height="14" rx="3" fill="#3460FB"/>
+<text x="1236" y="388" font-size="11.5" fill="#1A1A1C" text-anchor="end">74%</text>
+
+<text x="1020" y="418" font-size="11.5" fill="#1A1A1C">案件B</text>
+<rect x="1066" y="407" width="128" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="1066" y="407" width="78" height="14" rx="3" fill="#7096F8"/>
+<text x="1236" y="418" font-size="11.5" fill="#1A1A1C" text-anchor="end">61%</text>
+
+<text x="1020" y="448" font-size="11.5" fill="#1A1A1C">案件D</text>
+<rect x="1066" y="437" width="128" height="14" rx="3" fill="#F1F5F9"/>
+<rect x="1066" y="437" width="67" height="14" rx="3" fill="#C5D7FB"/>
+<text x="1236" y="448" font-size="11.5" fill="#1A1A1C" text-anchor="end">52%</text>
+
+<!-- ================= TIER 3: PROJECT TABLE (y=488..708, h=220) ================= -->
+<rect x="24" y="488" width="1232" height="220" rx="8" fill="#FFFFFF" stroke="#D4D8DD" stroke-width="1"/>
+<text x="44" y="511" font-size="13" font-weight="700" fill="#1A1A1C">案件別状況（過去〜現在の実績 × WBS着地予測）</text>
+<text x="1236" y="511" font-size="11" fill="#595959" text-anchor="end"><tspan fill="#DC2626" font-weight="700">▲</tspan> 赤：要介入 ／ <tspan fill="#B45309" font-weight="700">●</tspan> 黄：注意 ／ <tspan fill="#16A34A" font-weight="700">✓</tspan> 緑：良好</text>
+
+<!-- Header Row (y=520..548) -->
+<rect x="44" y="520" width="1192" height="28" rx="4" fill="#F1F5FF"/>
+<rect x="978" y="520" width="258" height="28" rx="4" fill="#E8F1FE"/>
+<rect x="978" y="520" width="8" height="28" fill="#E8F1FE"/>
+<text x="56" y="538" font-size="11.5" font-weight="700" fill="#000060">案件名</text>
+<text x="222" y="538" font-size="11.5" font-weight="700" fill="#000060">形態</text>
+<text x="286" y="538" font-size="11.5" font-weight="700" fill="#000060">状態</text>
+<text x="384" y="538" font-size="11.5" font-weight="700" fill="#000060">リードタイム</text>
+<text x="500" y="538" font-size="11.5" font-weight="700" fill="#000060">検証工数</text>
+<text x="582" y="538" font-size="11.5" font-weight="700" fill="#000060">検証待ち</text>
+<text x="698" y="538" font-size="11.5" font-weight="700" fill="#000060">手戻り</text>
+<text x="770" y="538" font-size="11.5" font-weight="700" fill="#000060">不具合</text>
+<text x="846" y="538" font-size="11.5" font-weight="700" fill="#000060">AI利用費用</text>
+<text x="994" y="538" font-size="11.5" font-weight="700" fill="#0017C1">着地予測（WBS平準化）</text>
+
+<!-- Row A (y=548..578) -->
+<rect x="44" y="548" width="1192" height="30" fill="#FEF2F2" fill-opacity="0.55"/>
+<line x1="44" y1="578" x2="1236" y2="578" stroke="#ECEFF4" stroke-width="1"/>
+<text x="56" y="567" font-size="12" font-weight="700" fill="#1A1A1C">案件A：申請Web改修</text>
+<text x="222" y="567" font-size="11.5" fill="#595959">受託(b)</text>
+<rect x="286" y="553" width="74" height="19" rx="4" fill="#FEF2F2" stroke="#E58E8E" stroke-width="1"/>
+<text x="323" y="566.5" font-size="10.5" font-weight="700" fill="#B91C1C" text-anchor="middle">▲ 要介入</text>
+<text x="384" y="567" font-size="12" font-weight="700" fill="#B91C1C">5.4日 (+6%)</text>
+<text x="500" y="567" font-size="12" fill="#1A1A1C">36h</text>
+<text x="582" y="567" font-size="12" font-weight="700" fill="#B91C1C">22.1h (9件)</text>
+<text x="698" y="567" font-size="12" font-weight="700" fill="#B91C1C">8件</text>
+<text x="770" y="567" font-size="12" font-weight="700" fill="#B91C1C">1件</text>
+<text x="846" y="567" font-size="12" fill="#1A1A1C">118千円 (74%)</text>
+<text x="994" y="567" font-size="11.5" font-weight="700" fill="#B91C1C">予定1/21 → 1/29 (+6営業日) ▲</text>
+
+<!-- Row B (y=578..608) -->
+<line x1="44" y1="608" x2="1236" y2="608" stroke="#ECEFF4" stroke-width="1"/>
+<text x="56" y="597" font-size="12" font-weight="600" fill="#1A1A1C">案件B：内部集計ツール</text>
+<text x="222" y="597" font-size="11.5" fill="#595959">内製</text>
+<rect x="286" y="583" width="74" height="19" rx="4" fill="#E9F7EF" stroke="#6BC495" stroke-width="1"/>
+<text x="323" y="596.5" font-size="10.5" font-weight="700" fill="#116136" text-anchor="middle">✓ 良好</text>
+<text x="384" y="597" font-size="12" fill="#1A1A1C">2.8日 (-35%)</text>
+<text x="500" y="597" font-size="12" fill="#1A1A1C">18h</text>
+<text x="582" y="597" font-size="12" fill="#1A1A1C">4.5h (1件)</text>
+<text x="698" y="597" font-size="12" fill="#1A1A1C">2件</text>
+<text x="770" y="597" font-size="12" fill="#1A1A1C">0件</text>
+<text x="846" y="597" font-size="12" fill="#1A1A1C">49千円 (61%)</text>
+<text x="994" y="597" font-size="12" fill="#1A1A1C">1/15（予定通り）</text>
+
+<!-- Row C (y=608..638) -->
+<rect x="44" y="608" width="1192" height="30" fill="#FEF3C7" fill-opacity="0.45"/>
+<line x1="44" y1="638" x2="1236" y2="638" stroke="#ECEFF4" stroke-width="1"/>
+<text x="56" y="627" font-size="12" font-weight="600" fill="#1A1A1C">案件C：API基盤拡張</text>
+<text x="222" y="627" font-size="11.5" fill="#595959">受託(a)</text>
+<rect x="286" y="613" width="74" height="19" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.2"/>
+<text x="323" y="626.5" font-size="10.5" font-weight="700" fill="#1A1A1C" text-anchor="middle"><tspan fill="#B45309">●</tspan> 予算注意</text>
+<text x="384" y="627" font-size="12" fill="#1A1A1C">4.1日 (-15%)</text>
+<text x="500" y="627" font-size="12" fill="#1A1A1C">26h</text>
+<text x="582" y="627" font-size="12" fill="#1A1A1C">11.2h (3件)</text>
+<text x="698" y="627" font-size="12" fill="#1A1A1C">3件</text>
+<text x="770" y="627" font-size="12" fill="#1A1A1C">0件</text>
+<rect x="840" y="613" width="104" height="19" rx="4" fill="#FEF3C7"/>
+<text x="846" y="627" font-size="12" font-weight="700" fill="#1A1A1C">114千円 (88%)</text>
+<rect x="988" y="613" width="194" height="19" rx="4" fill="#FEF3C7"/>
+<text x="994" y="627" font-size="11.5" font-weight="700" fill="#1A1A1C">予定2/03 → 2/05 (+2営業日)</text>
+
+<!-- Row D (y=638..668) -->
+<line x1="44" y1="668" x2="1236" y2="668" stroke="#D4D8DD" stroke-width="1.2"/>
+<text x="56" y="657" font-size="12" font-weight="600" fill="#1A1A1C">案件D：文書検索PoC</text>
+<text x="222" y="657" font-size="11.5" fill="#595959">内製</text>
+<rect x="286" y="643" width="74" height="19" rx="4" fill="#E9F7EF" stroke="#6BC495" stroke-width="1"/>
+<text x="323" y="656.5" font-size="10.5" font-weight="700" fill="#116136" text-anchor="middle">✓ 良好</text>
+<text x="384" y="657" font-size="12" fill="#1A1A1C">2.1日 (-40%)</text>
+<text x="500" y="657" font-size="12" fill="#1A1A1C">12h</text>
+<text x="582" y="657" font-size="12" fill="#1A1A1C">3.0h (1件)</text>
+<text x="698" y="657" font-size="12" fill="#1A1A1C">1件</text>
+<text x="770" y="657" font-size="12" fill="#1A1A1C">0件</text>
+<text x="846" y="657" font-size="12" fill="#1A1A1C">31千円 (52%)</text>
+<text x="994" y="657" font-size="12" fill="#1A1A1C">1/22（予定通り）</text>
+
+<!-- Total Row (y=668..698) -->
+<rect x="44" y="668" width="1192" height="30" rx="4" fill="#F8F8FB"/>
+<text x="56" y="687" font-size="12" font-weight="700" fill="#000060">全体</text>
+<rect x="378" y="673" width="56" height="19" rx="4" fill="#FEF3C7"/>
+<text x="384" y="687" font-size="12" font-weight="700" fill="#1A1A1C">4.2日 ▲</text>
+<text x="500" y="687" font-size="12" font-weight="700" fill="#116136">92h</text>
+<text x="582" y="687" font-size="12" font-weight="700" fill="#B91C1C">19.4h (14件)</text>
+<text x="698" y="687" font-size="12" font-weight="700" fill="#B91C1C">14件</text>
+<rect x="764" y="673" width="32" height="19" rx="4" fill="#FEF3C7"/>
+<text x="770" y="687" font-size="12" font-weight="700" fill="#1A1A1C">1件</text>
+<text x="846" y="687" font-size="12" font-weight="700" fill="#116136">312千円 (78%)</text>
+<text x="994" y="687" font-size="11.5" font-weight="700" fill="#B91C1C">遅延見込み 2/4案件（最大 +6営業日）</text>
+
+<!-- Vertical divider between Actuals & WBS Forecast -->
+<line x1="978" y1="520" x2="978" y2="698" stroke="#0017C1" stroke-width="1.5"/>
+</svg>

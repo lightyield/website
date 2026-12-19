@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" width="980" height="540" role="img" aria-labelledby="svg2-title svg2-desc">
+  <title id="svg2-title">図2：実績データの自動収集と、PMO一元管理WBSの未来予測を統合する構成</title>
+  <desc id="svg2-desc">左側に過去〜現在の実績データ（リポジトリ・CI API、チケット・工数管理、LLM基盤 課金API）と現在〜未来のWBS・ガントチャート（PMO一元管理・編集専用）を分離配置し、実線の自動収集・予測出力で中央の共通データモデルへ統合し、破線の閲覧・参照で右側の閲覧専用共有ダッシュボード（3ページ）へ展開する構成図。下部の破線ループで異常検知からPMOによるWBS再平準化・再反映の流れを示す。</desc>
+
+  <defs>
+    <style>
+      .font-base { font-family: 'BIZ UDPGothic', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', sans-serif; }
+      .main-title { font-size: 15px; font-weight: 700; fill: #1A1A1C; }
+      .col-header { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .col-sub { font-size: 10.5px; font-weight: 500; fill: #4D4D4D; }
+      .card-title { font-size: 11.5px; font-weight: 700; fill: #1A1A1C; }
+      .card-title-sm { font-size: 11.5px; font-weight: 700; fill: #FFFFFF; }
+      .item-text { font-size: 10.5px; font-weight: 500; fill: #333333; }
+      .item-text-dark { font-size: 10.5px; font-weight: 500; fill: #1A1A1C; }
+      .pill-text { font-size: 11px; font-weight: 700; fill: #00118F; }
+      .pill-amber { font-size: 10.5px; font-weight: 700; fill: #664800; }
+      .arrow-label { font-size: 10.5px; font-weight: 700; }
+      .arrow-sub { font-size: 10px; font-weight: 500; }
+      .legend-text { font-size: 10.5px; font-weight: 700; fill: #1A1A1C; }
+    </style>
+
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0017C1"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#805B00"/>
+    </marker>
+    <marker id="arrow-dark-sm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1C"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background (DADS Flat Surface) -->
+  <rect x="0" y="0" width="980" height="540" rx="12" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+
+  <!-- ================= TITLE (TOP LEFT) ================= -->
+  <text x="20" y="40" class="font-base main-title">図2：実績データの自動収集と、PMO一元管理WBSの未来予測を統合する構成</text>
+
+  <!-- ================= LEGEND (TOP RIGHT) ================= -->
+  <g>
+    <rect x="732" y="10" width="228" height="52" rx="8" fill="#F2F2F2" stroke="#CCCCCC" stroke-width="1"/>
+    <line x1="746" y1="28" x2="776" y2="28" stroke="#0017C1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="785" y="32" class="font-base legend-text">自動収集・予測出力（更新系）</text>
+    <line x1="746" y1="47" x2="776" y2="47" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-dark-sm)"/>
+    <text x="785" y="51" class="font-base legend-text">閲覧・参照（取得系）</text>
+  </g>
+
+  <!-- ================= COL 1 UPPER: PAST-PRESENT ACTUALS ================= -->
+  <g>
+    <rect x="20" y="74" width="280" height="238" rx="8" fill="#F8F9FA"/>
+    <rect x="20" y="74" width="280" height="30" rx="8" fill="#4D4D4D"/>
+    <rect x="20" y="94" width="280" height="10" fill="#4D4D4D"/>
+    <rect x="20" y="74" width="280" height="238" rx="8" fill="none" stroke="#666666" stroke-width="1.5"/>
+    <text x="160" y="94" text-anchor="middle" class="font-base col-header">過去〜現在：実績データ（自動取得）</text>
+
+    <!-- Card 1A -->
+    <rect x="32" y="116" width="256" height="56" rx="6" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="44" y="137" class="font-base card-title">リポジトリ・CI API</text>
+    <text x="44" y="157" class="font-base item-text">PR件数・検証待ち・手戻り・SAST/SBOM</text>
+
+    <!-- Card 1B -->
+    <rect x="32" y="182" width="256" height="56" rx="6" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="44" y="203" class="font-base card-title">チケット・工数管理</text>
+    <text x="44" y="223" class="font-base item-text">レビュー検証実績工数・基準値・案件属性</text>
+
+    <!-- Card 1C -->
+    <rect x="32" y="248" width="256" height="52" rx="6" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+    <text x="44" y="269" class="font-base card-title">LLM基盤 課金API</text>
+    <text x="44" y="288" class="font-base item-text">案件別トークン量・AI費用・月次上限</text>
+  </g>
+
+  <!-- ================= COL 1 LOWER: PRESENT-FUTURE WBS ================= -->
+  <g>
+    <rect x="20" y="324" width="280" height="130" rx="8" fill="#FFF8E1"/>
+    <rect x="20" y="324" width="280" height="30" rx="8" fill="#805B00"/>
+    <rect x="20" y="344" width="280" height="10" fill="#805B00"/>
+    <rect x="20" y="324" width="280" height="130" rx="8" fill="none" stroke="#805B00" stroke-width="2"/>
+    <text x="160" y="344" text-anchor="middle" class="font-base col-header">現在〜未来：WBS・ガントチャート</text>
+
+    <rect x="34" y="364" width="252" height="24" rx="12" fill="#FFFFFF" stroke="#D4B86A" stroke-width="1"/>
+    <text x="160" y="380" text-anchor="middle" class="font-base pill-amber">PMOが一元管理・自動平準化（編集専用）</text>
+
+    <text x="36" y="407" class="font-base item-text-dark">人間のレビュー帯域を平準化して未来予測</text>
+    <text x="36" y="425" class="font-base item-text-dark">着地予測日・当初計画とのズレを出力</text>
+    <text x="36" y="443" class="font-base arrow-sub" fill="#664800">※多人数同時編集を避け計画の一貫性を維持</text>
+  </g>
+
+  <!-- ================= GAP 1: UPDATE ARROWS (SOLID) ================= -->
+  <g>
+    <line x1="300" y1="193" x2="373" y2="193" stroke="#0017C1" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <text x="339" y="182" text-anchor="middle" class="font-base arrow-label" fill="#00118F">API自動収集</text>
+    <text x="339" y="210" text-anchor="middle" class="font-base arrow-sub" fill="#00118F">過去〜現在</text>
+
+    <line x1="300" y1="389" x2="373" y2="389" stroke="#805B00" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="339" y="378" text-anchor="middle" class="font-base arrow-label" fill="#664800">着地予測出力</text>
+    <text x="339" y="406" text-anchor="middle" class="font-base arrow-sub" fill="#664800">現在〜未来</text>
+  </g>
+
+  <!-- ================= COL 2: COMMON DATA MODEL ================= -->
+  <g>
+    <rect x="380" y="118" width="212" height="316" rx="10" fill="#E8F1FE"/>
+    <rect x="380" y="118" width="212" height="36" rx="10" fill="#0017C1"/>
+    <rect x="380" y="142" width="212" height="12" fill="#0017C1"/>
+    <rect x="380" y="118" width="212" height="316" rx="10" fill="none" stroke="#0017C1" stroke-width="2"/>
+    <text x="486" y="141" text-anchor="middle" class="font-base col-header">共通データモデル</text>
+
+    <text x="486" y="176" text-anchor="middle" class="font-base arrow-label" fill="#00118F">BIツールで「過去」と「未来」を統合</text>
+
+    <!-- Upper Inner Card: Past-Present -->
+    <rect x="394" y="192" width="184" height="62" rx="6" fill="#FFFFFF" stroke="#9DB7F9" stroke-width="1.5"/>
+    <text x="486" y="216" text-anchor="middle" class="font-base pill-text">過去〜現在（DS-930 1.6.4）</text>
+    <text x="486" y="238" text-anchor="middle" class="font-base item-text">5指標・検証待ち・案件別実績</text>
+
+    <!-- Plus Connector -->
+    <circle cx="486" cy="276" r="12" fill="#0017C1"/>
+    <text x="486" y="281" text-anchor="middle" class="font-base" font-size="16" font-weight="700" fill="#FFFFFF">＋</text>
+
+    <!-- Lower Inner Card: Present-Future -->
+    <rect x="394" y="298" width="184" height="62" rx="6" fill="#FFF8E1" stroke="#805B00" stroke-width="1.5"/>
+    <text x="486" y="322" text-anchor="middle" class="font-base pill-amber">現在〜未来（WBS平準化）</text>
+    <text x="486" y="344" text-anchor="middle" class="font-base item-text-dark">着地予測日・当初計画とのズレ</text>
+
+    <!-- Shared Axis Pill -->
+    <rect x="394" y="382" width="184" height="32" rx="16" fill="#FFFFFF" stroke="#9DB7F9" stroke-width="1.2"/>
+    <text x="486" y="402" text-anchor="middle" class="font-base pill-text">共通軸：案件ID・日付・工程</text>
+  </g>
+
+  <!-- ================= GAP 2: READ / VIEW BRANCHES (DASHED) ================= -->
+  <g>
+    <line x1="592" y1="276" x2="648" y2="276" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="619" y="265" text-anchor="middle" class="font-base arrow-label" fill="#1A1A1C">自動集計</text>
+    <text x="619" y="293" text-anchor="middle" class="font-base arrow-sub" fill="#1A1A1C">閲覧提供</text>
+
+    <line x1="648" y1="174" x2="648" y2="400" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="5,3"/>
+    <line x1="648" y1="174" x2="665" y2="174" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-dark-sm)"/>
+    <line x1="648" y1="312" x2="677" y2="312" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-dark-sm)"/>
+    <line x1="648" y1="400" x2="677" y2="400" stroke="#1A1A1C" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-dark-sm)"/>
+  </g>
+
+  <!-- ================= COL 3: READ-ONLY SHARED DASHBOARD ================= -->
+  <g>
+    <rect x="672" y="74" width="288" height="30" rx="6" fill="#4D4D4D"/>
+    <text x="816" y="94" text-anchor="middle" class="font-base col-header">閲覧専用の共有ダッシュボード</text>
+    <text x="816" y="120" text-anchor="middle" class="font-base col-sub">全員が過去と未来に意識を合わせる窓口</text>
+
+    <!-- Page 1 -->
+    <rect x="672" y="132" width="288" height="84" rx="8" fill="#E8F1FE"/>
+    <rect x="672" y="132" width="288" height="28" rx="8" fill="#0017C1"/>
+    <rect x="672" y="150" width="288" height="10" fill="#0017C1"/>
+    <rect x="672" y="132" width="288" height="84" rx="8" fill="none" stroke="#0017C1" stroke-width="2"/>
+    <text x="686" y="151" class="font-base card-title-sm">Page 1：PMO定例サマリー（提示型）</text>
+    <text x="686" y="181" class="font-base arrow-label" fill="#00118F">★ 図1の画面（16:9・閲覧専用）</text>
+    <text x="686" y="201" class="font-base item-text-dark">実績の異常とWBS着地予測を1画面で共有</text>
+
+    <!-- Drill-through Arrow -->
+    <line x1="816" y1="216" x2="816" y2="245" stroke="#1A1A1C" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-dark-sm)"/>
+    <text x="826" y="236" class="font-base arrow-sub" fill="#1A1A1C">行選択でドリルスルー</text>
+
+    <!-- Exploratory Sub-container -->
+    <rect x="672" y="252" width="288" height="196" rx="8" fill="#F8F9FA" stroke="#666666" stroke-width="1.2" stroke-dasharray="5,3"/>
+    <text x="686" y="269" class="font-base arrow-sub" fill="#4D4D4D">探索型詳細</text>
+
+    <!-- Page 2 -->
+    <rect x="684" y="276" width="264" height="74" rx="6" fill="#E6F5EC"/>
+    <rect x="684" y="276" width="264" height="24" rx="6" fill="#197A4B"/>
+    <rect x="684" y="290" width="264" height="10" fill="#197A4B"/>
+    <rect x="684" y="276" width="264" height="74" rx="6" fill="none" stroke="#197A4B" stroke-width="1.5"/>
+    <text x="696" y="293" class="font-base card-title-sm">Page 2：品質・セキュリティ詳細</text>
+    <text x="696" y="319" class="font-base item-text-dark">規模上限超過PR・SAST・SBOM/CBOM</text>
+    <text x="696" y="338" class="font-base item-text">検証待ち・手戻りの発生要因を深掘り</text>
+
+    <!-- Page 3 -->
+    <rect x="684" y="362" width="264" height="74" rx="6" fill="#FFF8E1"/>
+    <rect x="684" y="362" width="264" height="24" rx="6" fill="#805B00"/>
+    <rect x="684" y="376" width="264" height="10" fill="#805B00"/>
+    <rect x="684" y="362" width="264" height="74" rx="6" fill="none" stroke="#805B00" stroke-width="1.5"/>
+    <text x="696" y="379" class="font-base card-title-sm">Page 3：コスト・着地推移詳細</text>
+    <text x="696" y="405" class="font-base item-text-dark">単価予測・月次上限（スペンドリミット）</text>
+    <text x="696" y="424" class="font-base item-text">WBS着地予測日の週次ズレ推移を追跡</text>
+  </g>
+
+  <!-- ================= BOTTOM FEEDBACK LOOP ================= -->
+  <g>
+    <path d="M 816 448 L 816 502 L 160 502 L 160 462" fill="none" stroke="#805B00" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-amber)"/>
+    <rect x="242" y="487" width="496" height="28" rx="14" fill="#FFFFFF" stroke="#805B00" stroke-width="1.5"/>
+    <text x="490" y="505" text-anchor="middle" class="font-base pill-amber">異常検知 → PMOがWBSで再平準化・シミュレーション → 着地予測を再反映</text>
+  </g>
+</svg>
