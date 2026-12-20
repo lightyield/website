@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="株式会社ライトイールド"/>
 
   <link rel="stylesheet" href="../../../css/base.css?v=9">
-  <link rel="stylesheet" href="../../../css/blog.css?v=6">
+  <link rel="stylesheet" href="../../../css/blog.css?v=7">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
@@ -145,30 +145,46 @@
         </figure>
 
         <div class="article_table_wrap">
-          <table class="article_table">
-            <caption>ご提供条件の概要</caption>
+          <table class="article_table is_deliverables_table">
+            <caption>成果物ごとの内容・版権・提供段階の整理</caption>
             <thead>
               <tr>
-                <th scope="col">項目</th>
-                <th scope="col">内容</th>
+                <th scope="col">成果物</th>
+                <th scope="col">内容・役割</th>
+                <th scope="col">権利・版権の帰属</th>
+                <th scope="col">提供段階（料金枠）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">成果物</th>
-                <td>データ連携済みの単一 HTML ダッシュボード、インプット用 JSON データおよびデータ整形・出力用の Python スクリプト、ライトイールド側で管理・ダッシュボードへ統合する OmniPlan の WBS（必要に応じてガントチャート画像・PDF も併せてご提供）</td>
+                <th scope="row">単一 HTML<br>ダッシュボード</th>
+                <td>お客様のパソコンでブラウザから開くだけで現状と目標 KPI を確認できる画面（JSON 埋め込み済み）</td>
+                <td>表示テンプレート部分はライトイールド留保（自社業務内の利用許諾）、埋め込みデータはお客様帰属</td>
+                <td>① 見える化（低額の固定費）／ ②〜④で継続更新</td>
               </tr>
               <tr>
-                <th scope="row">テンプレートの版権</th>
-                <td>お客様の業務データおよび整形済み JSON データはお客様に帰属。共通 HTML テンプレートおよび汎用描画プログラムの著作権（版権）はライトイールドに留保し、お客様には自社業務内での利用許諾を付与</td>
+                <th scope="row">インプット用 JSON データ</th>
+                <td>現場の Excel・CSV や WBS から整形した数値・文字だけのデータ（修正して再出力すれば値を永続反映）</td>
+                <td>お客様に帰属</td>
+                <td>① 見える化（低額の固定費）／ ②〜④で継続更新</td>
               </tr>
               <tr>
-                <th scope="row">料金形態（2階建て）</th>
-                <td>①「現状の見える化」は低額の固定費、②〜④「目標達成への伴走支援」は実測値をもとに合意した目標 KPI の達成度合いに応じた段階的成果報酬の2階建て構成（具体的な金額は業務範囲やデータ構成に応じて個別見積り）</td>
+                <th scope="row">データ連携 Python スクリプト</th>
+                <td>既存データから JSON を生成し、共通テンプレートへ埋め込んで単一 HTML を出力する自動処理</td>
+                <td>個別データ連携部分はお客様帰属、汎用出力基盤はライトイールド留保（自社業務内の利用許諾）</td>
+                <td>① 見える化（低額の固定費）／ 必要に応じ②〜④で改修</td>
               </tr>
               <tr>
-                <th scope="row">お問い合わせ先</th>
-                <td><a href="mailto:contact@lightyield.co.jp">contact@lightyield.co.jp</a>（株式会社ライトイールド）</td>
+                <th scope="row">共通 HTML<br>テンプレート</th>
+                <td>ダッシュボードの表示レイアウトとグラフ描画を担う閲覧専用の共通画面（追加ソフト不要）</td>
+                <td>ライトイールドに版権を留保（自社業務内の利用許諾を付与／再配布・転売は対象外）</td>
+                <td>① 見える化（低額の固定費）にて利用許諾</td>
+              </tr>
+              <tr>
+                <th scope="row">工程管理 WBS（OmniPlan）</th>
+                <td>改善工程の整理と進捗管理（管理・平準化はライトイールド側で実施しダッシュボードへ統合。必要に応じ画像・PDF も提供）</td>
+                <td>お客様案件の工程・計画内容はお客様帰属（管理ツールおよび汎用型はライトイールド側管理）</td>
+                <td>① 見える化 ＋ ②〜④ 伴走支援（段階的成果報酬）</td>
               </tr>
             </tbody>
           </table>
