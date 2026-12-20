@@ -309,6 +309,10 @@ html {
   color: var(--color-primary);
 }
 
+.article_table tbody th {
+  white-space: nowrap;
+}
+
 .article_table tbody tr {
   border-bottom: 1px solid var(--color-border);
 }
