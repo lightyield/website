@@ -147,7 +147,11 @@ def check_html_files() -> list[str]:
         p.feed(text)
 
         is_article = bool(re.match(r"^blog/[^/]+/[^/]+/index\.html$", rel))
-        is_series = rel in ("blog/knowledge-column/index.html", "blog/peek-into-wbs/index.html")
+        is_series = rel in (
+            "blog/knowledge-column/index.html",
+            "blog/peek-into-wbs/index.html",
+            "blog/proposals/index.html",
+        )
 
         if p.lang != "ja":
             errors.append(f"{rel}: <html lang> is {p.lang!r}, expected 'ja'")
@@ -251,6 +255,7 @@ def check_css_files() -> list[str]:
         ("top --top-ink-muted on #ffffff", find_hex(top_css, "--top-ink-muted"), "#ffffff", 4.5),
         ("top --col-knowledge on #eaf0f8", find_hex(top_css, "--col-knowledge"), "#eaf0f8", 4.5),
         ("top --col-peek on #e6f3f5", find_hex(top_css, "--col-peek"), "#e6f3f5", 4.5),
+        ("top --col-proposals on #e8f4ee", find_hex(top_css, "--col-proposals"), "#e8f4ee", 4.5),
     ]
     for label, fg, bg, minimum in token_checks:
         if not fg:

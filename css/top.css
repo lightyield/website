@@ -15,6 +15,8 @@ body.page_series {
   --col-knowledge-soft: #eaf0f8;
   --col-peek: #0f5f6e;
   --col-peek-soft: #e6f3f5;
+  --col-proposals: #1a5c3a;
+  --col-proposals-soft: #e8f4ee;
 
   color: var(--top-ink);
   background-color: var(--color-bg-body);
@@ -54,6 +56,10 @@ body.page_series {
 
 .page_series.page_series_peek .site_header .header_nav_link[aria-current="page"]::after {
   background-color: #5eead4;
+}
+
+.page_series.page_series_proposals .site_header .header_nav_link[aria-current="page"]::after {
+  background-color: #6ee7b7;
 }
 
 .page_series .editorial_section {
@@ -304,6 +310,14 @@ body.page_series {
   background: var(--col-peek);
 }
 
+.is_proposals_section .pillar_num {
+  color: var(--col-proposals);
+}
+
+.is_proposals_section .pillar_num::before {
+  background: var(--col-proposals);
+}
+
 .pillar_title {
   font-size: 2rem;
   font-weight: 700;
@@ -359,6 +373,16 @@ body.page_series {
   color: #ffffff;
 }
 
+.is_proposals_section .pillar_btn {
+  color: var(--col-proposals);
+  border-color: var(--col-proposals);
+}
+
+.is_proposals_section .pillar_btn:hover {
+  background-color: var(--col-proposals);
+  color: #ffffff;
+}
+
 /* Right Article Column (Text-First, No Thumbnails) */
 .featured_article {
   display: block;
@@ -376,6 +400,10 @@ body.page_series {
 
 .is_peek_section .featured_article {
   border-left-color: var(--col-peek);
+}
+
+.is_proposals_section .featured_article {
+  border-left-color: var(--col-proposals);
 }
 
 .featured_article:hover {
@@ -406,6 +434,11 @@ body.page_series {
   color: var(--col-peek);
 }
 
+.is_proposals_section .tag_pill {
+  background: var(--col-proposals-soft);
+  color: var(--col-proposals);
+}
+
 .date_mono {
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -428,6 +461,10 @@ body.page_series {
   color: var(--col-peek);
 }
 
+.is_proposals_section .featured_article:hover .featured_h3 {
+  color: var(--col-proposals);
+}
+
 .featured_excerpt {
   font-size: 0.94rem;
   color: var(--top-ink-sub);
@@ -444,6 +481,10 @@ body.page_series {
 
 .is_peek_section .read_more {
   color: var(--col-peek);
+}
+
+.is_proposals_section .read_more {
+  color: var(--col-proposals);
 }
 
 /* Clean Ruled Article List */
@@ -476,6 +517,10 @@ body.page_series {
   background-color: rgba(15, 95, 110, 0.035);
 }
 
+.is_proposals_section .article_row:hover {
+  background-color: rgba(26, 92, 58, 0.035);
+}
+
 .row_title {
   display: block;
   font-size: 1.06rem;
@@ -491,6 +536,10 @@ body.page_series {
 
 .is_peek_section .article_row:hover .row_title {
   color: var(--col-peek);
+}
+
+.is_proposals_section .article_row:hover .row_title {
+  color: var(--col-proposals);
 }
 
 .row_desc {
@@ -563,7 +612,9 @@ body.page_series {
   .page_top .header_nav,
   .page_series .site_header .header_nav {
     display: flex;
-    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 14px;
   }
 
   .page_top .header_nav_link.hide_sm,

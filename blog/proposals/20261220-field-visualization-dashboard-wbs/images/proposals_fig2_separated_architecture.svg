@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">図2：データと共通HTMLテンプレートを分離した単一HTML出力の構成</title>
+  <desc id="fig2-desc">左に現場の既存データとライトイールド側で管理するOmniPlan WBS、中央にPythonによる標準JSON整形・共通HTMLテンプレート・埋め込みビルドおよびAI活用範囲の注記、右に先方PCで閲覧する単一完結HTMLダッシュボードを示した構成図。</desc>
+  <defs>
+    <marker id="arr2-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0017C1"/>
+    </marker>
+    <marker id="arr2-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#92400E"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'BIZ UDPGothic', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+      .bg-frame { fill: #FFFFFF; stroke: #D4D8DD; stroke-width: 1.5; }
+      .hdr-band { fill: #000060; }
+      .title-text { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .legend-text { font-size: 11px; fill: #334155; font-weight: 600; }
+      .col-bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1.2; }
+      .col-bg-mid { fill: #F1F5FF; stroke: #7096F8; stroke-width: 1.3; }
+      .col-bg-right { fill: #E9F7EF; stroke: #6BC495; stroke-width: 1.3; }
+      .col-title { font-size: 12.5px; font-weight: 700; fill: #000060; }
+      .col-title-green { font-size: 12.5px; font-weight: 700; fill: #116136; }
+      .box-white { fill: #FFFFFF; stroke: #475569; stroke-width: 1.4; }
+      .box-blue { fill: #FFFFFF; stroke: #0017C1; stroke-width: 1.6; }
+      .box-green { fill: #FFFFFF; stroke: #116136; stroke-width: 1.6; }
+      .box-amber { fill: #FEF3C7; stroke: #92400E; stroke-width: 1.4; stroke-dasharray: 5,3; }
+      .box-title { font-size: 13px; font-weight: 700; fill: #1A1A1C; }
+      .box-text { font-size: 11px; fill: #334155; }
+      .box-pill { fill: #E8F1FE; stroke: #7096F8; stroke-width: 1; }
+      .box-pill-green { fill: #DCFCE7; stroke: #6BC495; stroke-width: 1; }
+      .pill-text { font-size: 10px; font-weight: 700; fill: #0017C1; }
+      .pill-text-green { font-size: 10px; font-weight: 700; fill: #116136; }
+      .amber-title { font-size: 12px; font-weight: 700; fill: #92400E; }
+      .amber-text { font-size: 10.8px; fill: #1A1A1C; }
+      .arr-solid { stroke: #0017C1; stroke-width: 2.2; fill: none; marker-end: url(#arr2-solid); }
+      .arr-dashed { stroke: #92400E; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; marker-end: url(#arr2-dashed); }
+      .arr-badge { font-size: 9.5px; font-weight: 700; fill: #0017C1; }
+    </style>
+  </defs>
+
+  <rect class="bg-frame" x="1" y="1" width="958" height="454" rx="10"/>
+  <path class="hdr-band" d="M 1 11 Q 1 1 11 1 L 949 1 Q 959 1 959 11 L 959 48 L 1 48 Z"/>
+  <text class="t-sans title-text" x="24" y="30">図2：データと共通HTMLテンプレートを分離した単一HTML出力の構成</text>
+
+  <!-- Legend -->
+  <rect x="616" y="12" width="320" height="24" rx="4" fill="#FFFFFF"/>
+  <line x1="630" y1="24" x2="660" y2="24" stroke="#0017C1" stroke-width="2.2" marker-end="url(#arr2-solid)"/>
+  <text class="t-sans legend-text" x="668" y="28">データ変換・出力</text>
+  <line x1="784" y1="24" x2="814" y2="24" stroke="#92400E" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr2-dashed)"/>
+  <text class="t-sans legend-text" x="822" y="28">設計・改修反映</text>
+
+  <!-- Column 1: Inputs -->
+  <rect class="col-bg" x="24" y="68" width="224" height="278" rx="8"/>
+  <text class="t-sans col-title" x="136" y="92" text-anchor="middle">インプット（データ源）</text>
+
+  <rect class="box-white" x="38" y="110" width="196" height="98" rx="6"/>
+  <rect class="box-pill" x="50" y="121" width="84" height="19" rx="3"/>
+  <text class="t-sans pill-text" x="92" y="134" text-anchor="middle">顧客側データ</text>
+  <text class="t-sans box-title" x="50" y="160">現場の既存データ</text>
+  <text class="t-sans box-text" x="50" y="179">CSV・Excel台帳・共有ファイル</text>
+  <text class="t-sans box-text" x="50" y="196">（実績・件数・原価・状況等）</text>
+
+  <rect class="box-white" x="38" y="226" width="196" height="98" rx="6"/>
+  <rect class="box-pill-green" x="50" y="237" width="118" height="19" rx="3"/>
+  <text class="t-sans pill-text-green" x="109" y="250" text-anchor="middle">ライトイールド側管理</text>
+  <text class="t-sans box-title" x="50" y="276">工程管理WBS</text>
+  <text class="t-sans box-text" x="50" y="295">OmniPlan（Mac専用）で管理</text>
+  <text class="t-sans box-text" x="50" y="312">（マイルストーン・残工程）</text>
+
+  <!-- Column 2: Python 2-step pipeline -->
+  <rect class="col-bg-mid" x="284" y="68" width="366" height="278" rx="8"/>
+  <text class="t-sans col-title" x="467" y="92" text-anchor="middle">内部は分離（Python決定論的スクリプト）</text>
+
+  <!-- Step 1 JSON -->
+  <rect class="box-blue" x="300" y="110" width="308" height="68" rx="6"/>
+  <text class="t-sans box-title" x="316" y="134">① データ整形 → 標準JSONファイル</text>
+  <text class="t-sans box-text" x="316" y="153">HTMLを含まない構造化データ（自社例：約60KB）</text>
+  <text class="t-sans box-text" x="316" y="169">数値を修正して③を再実行すれば永続反映</text>
+
+  <!-- Step 2 Template -->
+  <rect class="box-white" x="300" y="196" width="308" height="58" rx="6"/>
+  <text class="t-sans box-title" x="316" y="220">② 共通HTMLテンプレート（閲覧専用）</text>
+  <text class="t-sans box-text" x="316" y="240">DADS準拠・外部依存ゼロ（ライトイールド管理）</text>
+
+  <!-- Step 3 Embed -->
+  <rect class="box-blue" x="300" y="272" width="308" height="58" rx="6"/>
+  <text class="t-sans box-title" x="316" y="296">③ 埋め込みビルド（単一HTML化）</text>
+  <text class="t-sans box-text" x="316" y="316">①のJSONを②へ安全に埋め込み、計算ブレなく出力</text>
+
+  <!-- Arrows: Inputs -> Step 1 -->
+  <line class="arr-solid" x1="234" y1="146" x2="294" y2="146"/>
+  <path class="arr-solid" d="M 234 275 L 266 275 L 266 160 L 294 160"/>
+
+  <!-- Arrow: Step 2 -> Step 3 -->
+  <line class="arr-solid" x1="454" y1="254" x2="454" y2="267"/>
+
+  <!-- Clean bypass arrow: Step 1 -> Step 3 on right gutter inside blue zone -->
+  <path class="arr-solid" d="M 608 144 L 632 144 L 632 292 L 614 292"/>
+  <rect x="615" y="206" width="32" height="18" rx="3" fill="#FFFFFF" stroke="#7096F8" stroke-width="0.9"/>
+  <text class="t-sans arr-badge" x="631" y="218" text-anchor="middle">JSON</text>
+
+  <!-- Column 3: Output -->
+  <rect class="col-bg-right" x="686" y="68" width="250" height="278" rx="8"/>
+  <text class="t-sans col-title-green" x="811" y="92" text-anchor="middle">納品・閲覧環境（先方PC等）</text>
+
+  <rect class="box-green" x="702" y="128" width="218" height="184" rx="6"/>
+  <rect class="box-pill-green" x="718" y="144" width="108" height="20" rx="3"/>
+  <text class="t-sans pill-text-green" x="772" y="158" text-anchor="middle">1ファイル完結</text>
+  <text class="t-sans box-title" x="718" y="188">単一HTMLダッシュボード</text>
+  <text class="t-sans box-text" x="718" y="212">・ブラウザで開くだけで表示</text>
+  <text class="t-sans box-text" x="718" y="232">・BIライセンス費用は不要</text>
+  <text class="t-sans box-text" x="718" y="252">・ローカル完結・社外送信なし</text>
+  <text class="t-sans box-text" x="718" y="272">・WBS予定と実績を同一画面で</text>
+  <text class="t-sans box-text" x="718" y="290">　俯瞰可能（CORS制約なし）</text>
+
+  <!-- Clean horizontal arrow: Step 3 -> Output -->
+  <line class="arr-solid" x1="608" y1="306" x2="696" y2="306"/>
+
+  <!-- Bottom Note: AI Role -->
+  <rect class="box-amber" x="24" y="370" width="912" height="66" rx="8"/>
+  <text class="t-sans amber-title" x="44" y="396">AIの活用箇所：初期設計・KPI追加・データ連携改修のフェーズで活用</text>
+  <text class="t-sans amber-text" x="44" y="417">日々の数値更新はPythonスクリプトが機械的に実行するため、API課金・社外への実データ送信・計算ブレを避けながら、改修時だけAIで素早く拡張できます。</text>
+
+  <!-- Dashed arrows from AI box cleanly pointing to Pipeline -->
+  <line class="arr-dashed" x1="390" y1="370" x2="390" y2="336"/>
+  <line class="arr-dashed" x1="520" y1="370" x2="520" y2="336"/>
+</svg>

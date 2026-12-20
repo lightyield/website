@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>現場の「見える化」をダッシュボードとWBSで請け負う仕組み | 株式会社ライトイールド (Light Yield Co., Ltd.)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026年12月現在、新カテゴリ「ライトイールドからのご提案」の第1回として、データ連携済みの単一HTMLダッシュボードとOmniPlanのWBSを成果物に据え、現場の見える化から改善循環を回す進め方と技術設計を整理します。">
+
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="現場の「見える化」をダッシュボードとWBSで請け負う仕組み | 株式会社ライトイールド"/>
+  <meta property="og:description" content="データ連携済みの単一HTMLダッシュボードとOmniPlanのWBSを成果物に据え、現場の見える化から改善循環を回す進め方と技術設計を整理します。" />
+  <meta property="og:url" content="https://lightyield.co.jp/blog/proposals/20261220-field-visualization-dashboard-wbs/" />
+  <meta property="og:site_name" content="株式会社ライトイールド"/>
+
+  <link rel="stylesheet" href="../../../css/base.css?v=9">
+  <link rel="stylesheet" href="../../../css/blog.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Accessibility: Skip Link (DADS / WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip_link">本文へスキップ</a>
+
+  <!-- Header / Nav -->
+  <header class="site_header">
+    <div class="header_inner">
+      <a href="../../../" class="header_brand" aria-label="トップページへ戻る">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="456.5 0 87 97" class="main_svg_logo" aria-hidden="true" focusable="false">
+          <g>
+            <path class="logo_path" d="M458.3,33.2v-33l48.3,16.5L458.3,33.2z M462.1,5.6V28l32.8-11.2L462.1,5.6z"/>
+            <path class="logo_path" d="M543.5,33.2l-48.3-16.5l48.3-16.5V33.2z M506.9,16.8l32.8,11.2V5.6L506.9,16.8z"/>
+            <g>
+              <path class="logo_path" d="M470.8,63.1h-11.5V37.6h4.1v21.6h7.4V63.1z"/>
+              <path class="logo_path" d="M478.5,63.1h-4.1V37.6h4.1V63.1z"/>
+              <path class="logo_path" d="M493.6,63.6c-3.5,0-6.6-1.3-9.2-3.9c-2.5-2.6-3.8-5.7-3.8-9.3c0-3.7,1.3-6.8,3.9-9.4s5.7-3.9,9.4-3.9c2,0,3.9,0.4,5.6,1.2c1.6,0.8,3.3,2.1,4.9,4 l0.1,0.1l-2.9,2.8l-0.1-0.1c-2-2.7-4.5-4.1-7.4-4.1c-2.6,0-4.8,0.9-6.6,2.7c-1.8,1.8-2.7,4-2.7,6.7c0,2.7,1,5,3,6.8c1.8,1.6,3.9,2.5,6,2.5c1.8,0,3.5-0.6,4.9-1.9c1.4-1.2,2.2-2.6,2.4-4.3h-6.3v-3.9h10.7v1c0,1.9-0.2,3.6-0.7,5.1c-0.4,1.4-1.2,2.7-2.2,3.8C500.3,62.2,497.3,63.6,493.6,63.6z"/>
+              <path class="logo_path" d="M526.4,63.1h-4.1V51.4h-10.5v11.7h-4.1V37.6h4.1v9.8h10.5v-9.8h4.1V63.1z"/>
+              <path class="logo_path" d="M537.7,63.1h-4.1V41.5h-5.8v-3.9h15.7v3.9h-5.8V63.1z"/>
+            </g>
+            <g>
+              <path class="logo_path" d="M469,96.8h-4.2v-11l-8.3-14.5h4.7l5.7,9.9l5.7-9.9h4.7l-8.4,14.5L469,96.8L469,96.8z"/>
+              <path class="logo_path" d="M483.8,96.8h-4.1V71.2h4.1V96.8z"/>
+              <path class="logo_path" d="M503.1,96.8h-14.2V71.2h14.2v3.9H493v5.7h9.8v3.9H493v8.1h10.1V96.8z"/>
+              <path class="logo_path" d="M518.6,96.8h-11.5V71.2h4.1v21.6h7.4V96.8z"/>
+              <path class="logo_path" d="M526.6,96.8h-5.4V71.2h5.4c2.5,0,4.6,0.3,6,0.8c1.6,0.5,3,1.3,4.3,2.5c2.6,2.4,3.9,5.6,3.9,9.5s-1.4,7.1-4.1,9.5c-1.4,1.2-2.8,2.1-4.3,2.5C531.2,96.6,529.2,96.8,526.6,96.8z M525.3,92.9h1.6c1.7,0,3.1-0.2,4.2-0.5c1.1-0.4,2.1-1,3-1.8c1.8-1.7,2.8-3.9,2.8-6.5c0-2.7-0.9-4.9-2.7-6.6c-1.6-1.5-4.1-2.3-7.2-2.3h-1.6L525.3,92.9L525.3,92.9z"/>
+            </g>
+          </g>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Breadcrumb (DADS Semantic Nav) -->
+  <nav class="breadcrumb_container" aria-label="現在位置">
+    <ol class="breadcrumb_list">
+      <li class="breadcrumb_item"><a href="../../../">ホーム</a></li>
+      <li class="breadcrumb_item"><a href="../">ライトイールドからのご提案</a></li>
+      <li class="breadcrumb_item" aria-current="page">現場の「見える化」をダッシュボードとWBSで請け負う仕組み</li>
+    </ol>
+  </nav>
+
+  <!-- Article Main -->
+  <main id="main-content" class="blog_main">
+    <article class="article_container">
+      <header class="article_header">
+        <div class="article_meta">
+          <time class="article_date" datetime="2026-12-20">2026.12.20</time>
+        </div>
+        <h1 class="article_title">現場の「見える化」をダッシュボードとWBSで請け負う仕組み</h1>
+      </header>
+
+      <!-- Table of Contents -->
+      <nav class="article_toc" aria-label="目次">
+        <div class="toc_title">
+          <span>INDEX</span> 目次
+        </div>
+        <ol class="toc_list">
+          <li><a href="#section-1">1. いきなり改善しない ── 見える化から始める改善循環</a></li>
+          <li><a href="#section-2">2. 成果物の軸：データ連携済みダッシュボードとOmniPlanのWBS</a></li>
+          <li><a href="#section-3">3. セキュリティと速度を両立する2段階の進め方</a></li>
+          <li><a href="#section-4">4. 内部は分離、出力は単一HTMLという技術設計</a></li>
+          <li><a href="#section-5">5. 今後のシリーズ展開について</a></li>
+        </ol>
+      </nav>
+
+      <!-- Article Body -->
+      <div class="article_body">
+        <p>2026年12月現在、AI を活用したビジネスモデルにおいて「ソフトウェアという道具を作って売る」だけでなく、「AI を使って仕事や成果物そのものを請け負う」という考え方が広がりつつあります。現場にツールを導入しても、日々の入力や運用を担う人が足りなければ定着しにくいという事情が背景にあります。</p>
+        <p>この考え方に私自身も強く共感したことから、これまでの「知見・コラム」「WBSで覗いてみた」に加えて、新たに「ライトイールドからのご提案」というカテゴリを設けました。これまでの記事で整理してきた現場密着型のエンジニアリングや WBS 運用、定量可視化の考え方を、実際に提供できる形へ落とし込んでいく場にしたいと考えています。第1回となる今回は、軸となる成果物と進め方、そして現実的な技術設計を整理します。</p>
+
+        <hr>
+
+        <h2 id="section-1">1. いきなり改善しない ── 見える化から始める改善循環</h2>
+        <p>現場の業務を見直そうとするとき、最初に陥りやすいのは「まず改善施策から着手してしまう」ことです。何がどれだけ滞っていて、どの工程で手戻りが起きているのかが数値で把握できていないまま手を打つと、効果が本当にあったのかも判断しにくくなります。</p>
+        <p>私たちが提案の起点に置くのは、いきなり改善活動に入るのではなく、まず現状を見える状態にすることです。図1の下段にある通り、最初にダッシュボードと WBS を通じて進捗や滞留、予実などの現状を共有します。同じ画面を見ることで改善箇所が根拠とともに浮かび上がってくるため、そこに対して小さく確実に改善を実施します。そして実施後の変化を、再び同じダッシュボード上で確認して次の判断へつなげる、という循環を無理なく回していく設計です。</p>
+
+        <figure class="article_figure figure_wide">
+          <img src="images/proposals_fig1_improvement_loop.svg" alt="図1：現場の「見える化」から始める改善循環と2段階の進め方" loading="lazy">
+          <figcaption>図1: 現場の「見える化」から始める改善循環と2段階の進め方</figcaption>
+        </figure>
+
+        <hr>
+
+        <h2 id="section-2">2. 成果物の軸：データ連携済みダッシュボードとOmniPlanのWBS</h2>
+        <p>この取り組みで明確な成果物として位置付けるのは、「データソースの連携まで終えたダッシュボード」と「現状を反映した WBS」の2つです。空のツールをお渡しして設定をお任せするのではなく、現場に入って必要な KPI を一緒に定め、バラバラに置かれている既存データの連携部分まで請け負うことで、完成品として手元に届く形を目指しています。</p>
+        <p>WBS の作成と管理には、自動平準化機能を備えた Mac 専用ツールの OmniPlan を使用します。ただし、企業や現場の PC 環境は Windows が多いのが実情です。お客様に Mac や OmniPlan を新たに導入していただく必要はなく、WBS の更新や平準化はライトイールド側で引き受け、そこから抽出したマイルストーンや残工程をダッシュボード側へ統合して納品します。必要に応じてガントチャートの画像や PDF を併せてお渡しすることで、閲覧環境に依存せず進捗と予定を確認できるようにします。</p>
+
+        <hr>
+
+        <h2 id="section-3">3. セキュリティと速度を両立する2段階の進め方</h2>
+        <p>現場に AI を活用しながら仕組みを組み立てる際、実行環境を「お客様の環境にするか、ライトイールドの環境にするか」は最初に決めておきたい論点です。セキュリティ上の配慮と、初期の立ち上げ速度を両立するため、図1の上段に示した2段階の進め方を基本とします。</p>
+
+        <h3 class="article_subheading">フェーズ1：自社PCを持ち込むモックアップ作成</h3>
+        <p>ヒアリングと初期のモックアップ作成では、AI を活用した作業のしやすさを考え、ライトイールド自身の PC を現場へ持ち込みます。この段階では先方の社内ネットワークには一切接続せず、ダミーデータや匿名化したサンプルのみを扱います。KPI の定義や画面のレイアウト、WBS の粒度を早期に形にしてすり合わせることで、本格的な環境構築に入る前に認識のずれを減らします。</p>
+
+        <h3 class="article_subheading">フェーズ2：先方環境へのデータ連携と配置</h3>
+        <p>仕様が固まった後の環境構築フェーズでは、実際にお客様の PC や共有フォルダへダッシュボードを配置し、実データと連携します。最初から基幹システムの API 連携を目指すとベンダー調整や承認手続きで時間がかかりやすいため、まずは現場から既に出力されている CSV や Excel 台帳などをデータソースとして繋ぐところから着手します。</p>
+
+        <hr>
+
+        <h2 id="section-4">4. 内部は分離、出力は単一HTMLという技術設計</h2>
+        <p>先方環境に配置するダッシュボードをどのツールで実現するかも、継続運用のしやすさを大きく左右します。既存の BI ツール（Power BI や Looker Studio など）は高機能ですが、閲覧者のライセンス費用やクラウド設定、管理者側の運用体制が障壁になることがあります。一方で、日々の数値更新まで毎回 AI に直接任せて画面を生成させると、社外への実データ送信や集計値の揺れが懸念点になります。</p>
+        <p>そこで私たちが軸として採用しているのが、図2に示す「内部は分離、出力は単一 HTML 埋め込み」という構成です。Python スクリプトが現場の CSV・Excel データと OmniPlan の WBS データを読み込み、HTML を含まない純粋な標準 JSON ファイルへ整形します。そして、その JSON を閲覧専用の共通 HTML テンプレートへ埋め込み、1ファイルで完結するダッシュボードとして出力します。</p>
+
+        <figure class="article_figure figure_wide">
+          <img src="images/proposals_fig2_separated_architecture.svg" alt="図2：データと共通HTMLテンプレートを分離した単一HTML出力の構成" loading="lazy">
+          <figcaption>図2: データと共通HTMLテンプレートを分離した単一HTML出力の構成</figcaption>
+        </figure>
+
+        <p>この方式では、先方環境でブラウザから単一の HTML ファイルを開くだけで表示が完了するため、BI ライセンスや専用サーバーは不要です。外部ファイルを通信で読み込まないためローカル環境でも問題なく動作し、実データが社外へ出ることもありません。また、AI を活用するのは初期設計や KPI の追加、データ連携部分の改修といったフェーズに限定し、日々の最新化は決定論的な Python スクリプトで機械的に実行するため、計算がぶれる心配もありません。</p>
+        <p>さらに、中間インプットである JSON ファイルは数値データだけで構成されており軽量です。ライトイールド自社用の PMO ダッシュボードでも同じ方式を実運用していますが、全44案件分のデータを含んだ JSON ファイルは約60KBに収まっています。画面側の変更を伴わない値の更新であれば、JSON ファイルを修正して Python スクリプトを再実行するだけで、単一 HTML へ永続的に反映できます。</p>
+        <p>表示層である共通 HTML テンプレートをデータ連携部分と分離しておくことには、もう一つ実務上の利点があります。お客様の業務データはお客様側に帰属する前提を守りつつ、汎用的なテンプレート自体の著作権はライトイールド側で管理できるため、継続的にデザインやアクセシビリティを改善しながら他の現場へも横展開しやすくなります。なお、先方で既に既存の BI ツールが定着している場合は、標準化したデータをそちらへ渡す形にも柔軟に対応できます。</p>
+
+        <hr>
+
+        <h2 id="section-5">5. 今後のシリーズ展開について</h2>
+        <p>今回整理したのは、あくまで業種を問わない共通の土台です。実際に価値を感じていただくためには、「自分の現場では何がどう見えるようになるのか」を具体的に思い描けることが欠かせません。</p>
+        <p>次回以降は本記事で定義した成果物と仕組みを軸として、「このような業種の現場であれば、どのデータソースを連携し、どのような KPI ダッシュボードと WBS を組み立てるのか」を現場ごとのケースとしてシリーズで展開していく予定です。</p>
+
+        <hr>
+
+        <h2 class="article_closing_title">終わりに</h2>
+        <p>新しいツールを導入することが目的になってしまうと、現場の負担だけが先に増えてしまいがちです。まずは今あるデータを繋いで現状を見える状態にし、改善した結果を同じ画面で確認できること。その小さく確かな土台を、完成した成果物として届けていきたいと考えています。</p>
+        <p>本記事の背景にある現場密着型の働き方や定量可視化・WBS 設計については、「<a href="../../knowledge-column/20261213-fde-perspective/">「FDE（Forward Deployed Engineer）」という新しいエンジニアの働き方</a>」「<a href="../../knowledge-column/20261219-digital-agency-ai-dev-guidebook/">デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化</a>」あわせて基礎解説の「<a href="../../knowledge-column/20181118-wbs-essentials/">WBSの勘所</a>」「<a href="../../knowledge-column/20181119-gantt-chart-leveling/">ガントチャートの決め手は平準化</a>」もご覧ください。</p>
+
+        <hr>
+
+        <p>最後までお読みいただきありがとうございました。</p>
+
+        <!-- Author -->
+        <div class="article_author">
+          <span class="author_label">この記事の執筆者</span>
+          <span class="author_name">中山 洋一</span>
+        </div>
+      </div>
+
+      <!-- Post Navigation -->
+      <nav class="article_pager" aria-label="前後の記事">
+        <div class="pager_item pager_prev"></div>
+        <div class="pager_item pager_next"></div>
+      </nav>
+
+      <!-- Footer Navigation -->
+      <div class="article_footer_nav">
+        <a href="../" class="btn_back_list">&larr; ライトイールドからのご提案一覧へ戻る</a>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Light Yield Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="../../../js/blog.js?v=3"></script>
+</body>
+</html>

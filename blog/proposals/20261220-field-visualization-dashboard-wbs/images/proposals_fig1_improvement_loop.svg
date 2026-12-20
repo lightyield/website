@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">図1：現場の「見える化」から始める改善循環と2段階の進め方</title>
+  <desc id="fig1-desc">上段に導入の2段階（自社PC持ち込み・先方NW非接続のモック作成と、先方PC・共有フォルダへの配置）、下段に①現状の見える化から②改善箇所の特定、③現場での改善実施、④ダッシュボードで結果把握を経て①へ戻る改善循環を示した図。</desc>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0017C1"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'BIZ UDPGothic', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+      .bg-frame { fill: #FFFFFF; stroke: #D4D8DD; stroke-width: 1.5; }
+      .hdr-band { fill: #000060; }
+      .title-text { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .sec-label { font-size: 13px; font-weight: 700; fill: #0017C1; }
+      .legend-text { font-size: 11px; fill: #334155; font-weight: 600; }
+      .card-blue { fill: #F1F5FF; stroke: #0017C1; stroke-width: 1.5; }
+      .card-green { fill: #E9F7EF; stroke: #116136; stroke-width: 1.5; }
+      .card-amber { fill: #FEF3C7; stroke: #92400E; stroke-width: 1.5; }
+      .card-white { fill: #FFFFFF; stroke: #475569; stroke-width: 1.4; }
+      .step-badge-blue { fill: #0017C1; }
+      .step-badge-green { fill: #116136; }
+      .step-badge-amber { fill: #92400E; }
+      .badge-text { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .card-title { font-size: 14px; font-weight: 700; fill: #1A1A1C; }
+      .card-body { font-size: 11.5px; fill: #334155; }
+      .card-sub { font-size: 11px; font-weight: 700; fill: #0017C1; }
+      .card-sub-green { font-size: 11px; font-weight: 700; fill: #116136; }
+      .card-sub-amber { font-size: 11px; font-weight: 700; fill: #92400E; }
+      .divider { stroke: #D4D8DD; stroke-width: 1.2; stroke-dasharray: 5,4; }
+      .arr-solid { stroke: #0017C1; stroke-width: 2.2; fill: none; marker-end: url(#arrow-solid); }
+      .arr-dashed { stroke: #475569; stroke-width: 2; stroke-dasharray: 6,4; fill: none; marker-end: url(#arrow-dashed); }
+      .arr-label { font-size: 11px; font-weight: 700; fill: #334155; }
+      .zone-bg { fill: #F8FAFC; stroke: #CBD5E1; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg-frame" x="1" y="1" width="958" height="458" rx="10"/>
+  <path class="hdr-band" d="M 1 11 Q 1 1 11 1 L 949 1 Q 959 1 959 11 L 959 48 L 1 48 Z"/>
+  <text class="t-sans title-text" x="24" y="30">図1：現場の「見える化」から始める改善循環と2段階の進め方</text>
+
+  <!-- Legend in header right -->
+  <rect x="650" y="12" width="286" height="24" rx="4" fill="#FFFFFF"/>
+  <line x1="664" y1="24" x2="694" y2="24" stroke="#0017C1" stroke-width="2.2" marker-end="url(#arrow-solid)"/>
+  <text class="t-sans legend-text" x="702" y="28">実施・反映</text>
+  <line x1="782" y1="24" x2="812" y2="24" stroke="#475569" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-dashed)"/>
+  <text class="t-sans legend-text" x="820" y="28">参照・振り返り</text>
+
+  <!-- Top Zone: 2-stage rollout -->
+  <rect class="zone-bg" x="24" y="66" width="912" height="148" rx="8"/>
+  <text class="t-sans sec-label" x="42" y="92">導入の進め方（2段階の環境分離）</text>
+
+  <!-- Phase 1 -->
+  <rect class="card-blue" x="42" y="106" width="400" height="92" rx="6"/>
+  <rect class="step-badge-blue" x="56" y="118" width="76" height="22" rx="4"/>
+  <text class="t-sans badge-text" x="94" y="133" text-anchor="middle">フェーズ 1</text>
+  <text class="t-sans card-title" x="142" y="134">ヒアリング・モックアップ作成</text>
+  <text class="t-sans card-body" x="56" y="160">・ライトイールドのPCを持ち込み、先方NWには非接続</text>
+  <text class="t-sans card-body" x="56" y="179">・ダミー／匿名化データでKPIと画面イメージを早期合意</text>
+
+  <!-- Arrow Phase 1 -> Phase 2 -->
+  <line class="arr-solid" x1="446" y1="152" x2="508" y2="152"/>
+  <text class="t-sans arr-label" x="477" y="141" text-anchor="middle">仕様合意</text>
+
+  <!-- Phase 2 -->
+  <rect class="card-green" x="516" y="106" width="400" height="92" rx="6"/>
+  <rect class="step-badge-green" x="530" y="118" width="76" height="22" rx="4"/>
+  <text class="t-sans badge-text" x="568" y="133" text-anchor="middle">フェーズ 2</text>
+  <text class="t-sans card-title" x="616" y="134">データ連携・実環境への配置</text>
+  <text class="t-sans card-body" x="530" y="160">・まずは既存のCSV・Excel台帳等をデータソースとして連携</text>
+  <text class="t-sans card-body" x="530" y="179">・先方PCや共有フォルダへ単一完結HTMLダッシュボードを配置</text>
+
+  <!-- Connector Top -> Bottom -->
+  <line class="arr-solid" x1="716" y1="198" x2="716" y2="230"/>
+  <line class="arr-solid" x1="716" y1="230" x2="144" y2="230"/>
+  <line class="arr-solid" x1="144" y1="230" x2="144" y2="274"/>
+  <rect x="284" y="218" width="292" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="t-sans arr-label" x="430" y="233" text-anchor="middle">運用スタート（まずは現状を見える状態にする）</text>
+
+  <!-- Bottom Zone: Improvement Loop -->
+  <rect class="zone-bg" x="24" y="244" width="912" height="196" rx="8"/>
+  <text class="t-sans sec-label" x="42" y="268">運用の改善循環（いきなり改善活動に入らない）</text>
+
+  <!-- Step 1 -->
+  <rect class="card-blue" x="42" y="284" width="194" height="96" rx="6"/>
+  <rect class="step-badge-blue" x="56" y="296" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="72" y="310" text-anchor="middle">①</text>
+  <text class="t-sans card-title" x="96" y="311">現状の見える化</text>
+  <text class="t-sans card-body" x="56" y="336">ダッシュボードとWBSで</text>
+  <text class="t-sans card-body" x="56" y="354">進捗・滞留・予実を把握</text>
+  <text class="t-sans card-sub" x="56" y="371">起点：同じ画面を共有</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="arr-solid" x1="238" y1="332" x2="264" y2="332"/>
+
+  <!-- Step 2 -->
+  <rect class="card-amber" x="272" y="284" width="194" height="96" rx="6"/>
+  <rect class="step-badge-amber" x="286" y="296" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="302" y="310" text-anchor="middle">②</text>
+  <text class="t-sans card-title" x="326" y="311">改善箇所の特定</text>
+  <text class="t-sans card-body" x="286" y="336">数値や工程の遅れから</text>
+  <text class="t-sans card-body" x="286" y="354">詰まり・手戻りを特定</text>
+  <text class="t-sans card-sub-amber" x="286" y="371">根拠：実データに基づく</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="arr-solid" x1="468" y1="332" x2="494" y2="332"/>
+
+  <!-- Step 3 -->
+  <rect class="card-green" x="502" y="284" width="194" height="96" rx="6"/>
+  <rect class="step-badge-green" x="516" y="296" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="532" y="310" text-anchor="middle">③</text>
+  <text class="t-sans card-title" x="556" y="311">現場での改善実施</text>
+  <text class="t-sans card-body" x="516" y="336">特定した箇所に対して</text>
+  <text class="t-sans card-body" x="516" y="354">手順見直しや手配を実行</text>
+  <text class="t-sans card-sub-green" x="516" y="371">対象：小さく確実に着手</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line class="arr-solid" x1="698" y1="332" x2="724" y2="332"/>
+
+  <!-- Step 4 -->
+  <rect class="card-blue" x="732" y="284" width="186" height="96" rx="6"/>
+  <rect class="step-badge-blue" x="746" y="296" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="762" y="310" text-anchor="middle">④</text>
+  <text class="t-sans card-title" x="786" y="311">結果の把握</text>
+  <text class="t-sans card-body" x="746" y="336">再び同じダッシュボード</text>
+  <text class="t-sans card-body" x="746" y="354">上で施策の変化を確認</text>
+  <text class="t-sans card-sub" x="746" y="371">検証：次の判断へ接続</text>
+
+  <!-- Feedback Loop Dashed Arrow 4 -> 1 -->
+  <path class="arr-dashed" d="M 825 382 L 825 416 L 139 416 L 139 386"/>
+  <rect x="330" y="403" width="300" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="t-sans arr-label" x="480" y="419" text-anchor="middle">改善結果を踏まえ、次のサイクルへ循環</text>
+</svg>
