@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="fig1-title fig1-desc">
   <title id="fig1-title">図1：現場の「見える化」から始める改善循環と2段階の進め方</title>
-  <desc id="fig1-desc">上段に導入の2段階（自社PC持ち込み・先方NW非接続のモック作成と、先方PC・共有フォルダへの配置）、下段に①現状の見える化から②改善箇所の特定、③現場での改善実施、④ダッシュボードで結果把握を経て①へ戻る改善循環を示した図。</desc>
+  <desc id="fig1-desc">上段に導入の2段階（自社PC持ち込み・先方の社内ネットワーク非接続でのモック作成と、先方PC・共有フォルダへの配置）、下段に①現状の見える化から②改善箇所の特定、③現場での改善実施、④ダッシュボードで結果把握を経て①へ戻る改善循環を示した図。</desc>
   <defs>
     <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0017C1"/>
@@ -56,20 +56,20 @@
   <rect class="step-badge-blue" x="56" y="118" width="76" height="22" rx="4"/>
   <text class="t-sans badge-text" x="94" y="133" text-anchor="middle">フェーズ 1</text>
   <text class="t-sans card-title" x="142" y="134">ヒアリング・モックアップ作成</text>
-  <text class="t-sans card-body" x="56" y="160">・ライトイールドのPCを持ち込み、先方NWには非接続</text>
-  <text class="t-sans card-body" x="56" y="179">・ダミー／匿名化データでKPIと画面イメージを早期合意</text>
+  <text class="t-sans card-body" x="56" y="160">・ライトイールドのPCを持ち込み、先方の社内ネットワークには非接続</text>
+  <text class="t-sans card-body" x="56" y="179">・ダミー／匿名化データで見るべき指標と画面イメージを早期合意</text>
 
   <!-- Arrow Phase 1 -> Phase 2 -->
   <line class="arr-solid" x1="446" y1="152" x2="508" y2="152"/>
-  <text class="t-sans arr-label" x="477" y="141" text-anchor="middle">仕様合意</text>
+  <text class="t-sans arr-label" x="477" y="141" text-anchor="middle">内容合意</text>
 
   <!-- Phase 2 -->
   <rect class="card-green" x="516" y="106" width="400" height="92" rx="6"/>
   <rect class="step-badge-green" x="530" y="118" width="76" height="22" rx="4"/>
   <text class="t-sans badge-text" x="568" y="133" text-anchor="middle">フェーズ 2</text>
   <text class="t-sans card-title" x="616" y="134">データ連携・実環境への配置</text>
-  <text class="t-sans card-body" x="530" y="160">・まずは既存のCSV・Excel台帳等をデータソースとして連携</text>
-  <text class="t-sans card-body" x="530" y="179">・先方PCや共有フォルダへ単一完結HTMLダッシュボードを配置</text>
+  <text class="t-sans card-body" x="530" y="160">・まずは既存のExcel台帳やCSVデータ等を連携</text>
+  <text class="t-sans card-body" x="530" y="179">・先方PC等へブラウザで開けるHTMLダッシュボードを配置</text>
 
   <!-- Connector Top -> Bottom -->
   <line class="arr-solid" x1="716" y1="198" x2="716" y2="230"/>

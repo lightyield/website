@@ -68,23 +68,23 @@
 
   <!-- Column 2: Python 2-step pipeline -->
   <rect class="col-bg-mid" x="284" y="68" width="366" height="278" rx="8"/>
-  <text class="t-sans col-title" x="467" y="92" text-anchor="middle">内部は分離（Python決定論的スクリプト）</text>
+  <text class="t-sans col-title" x="467" y="92" text-anchor="middle">内部は分離（Pythonの自動処理）</text>
 
   <!-- Step 1 JSON -->
   <rect class="box-blue" x="300" y="110" width="308" height="68" rx="6"/>
   <text class="t-sans box-title" x="316" y="134">① データ整形 → 標準JSONファイル</text>
-  <text class="t-sans box-text" x="316" y="153">HTMLを含まない構造化データ（自社例：約60KB）</text>
+  <text class="t-sans box-text" x="316" y="153">数値・文字だけのデータ（自社例：約60KB）</text>
   <text class="t-sans box-text" x="316" y="169">数値を修正して③を再実行すれば永続反映</text>
 
   <!-- Step 2 Template -->
   <rect class="box-white" x="300" y="196" width="308" height="58" rx="6"/>
   <text class="t-sans box-title" x="316" y="220">② 共通HTMLテンプレート（閲覧専用）</text>
-  <text class="t-sans box-text" x="316" y="240">DADS準拠・外部依存ゼロ（ライトイールド管理）</text>
+  <text class="t-sans box-text" x="316" y="240">見やすさ配慮・追加ソフト不要（ライトイールド管理）</text>
 
   <!-- Step 3 Embed -->
   <rect class="box-blue" x="300" y="272" width="308" height="58" rx="6"/>
-  <text class="t-sans box-title" x="316" y="296">③ 埋め込みビルド（単一HTML化）</text>
-  <text class="t-sans box-text" x="316" y="316">①のJSONを②へ安全に埋め込み、計算ブレなく出力</text>
+  <text class="t-sans box-title" x="316" y="296">③ 埋め込み出力（1ファイル化）</text>
+  <text class="t-sans box-text" x="316" y="316">①のデータを②へ埋め込み、計算のブレなく出力</text>
 
   <!-- Arrows: Inputs -> Step 1 -->
   <line class="arr-solid" x1="234" y1="146" x2="294" y2="146"/>
@@ -107,18 +107,18 @@
   <text class="t-sans pill-text-green" x="772" y="158" text-anchor="middle">1ファイル完結</text>
   <text class="t-sans box-title" x="718" y="188">単一HTMLダッシュボード</text>
   <text class="t-sans box-text" x="718" y="212">・ブラウザで開くだけで表示</text>
-  <text class="t-sans box-text" x="718" y="232">・BIライセンス費用は不要</text>
-  <text class="t-sans box-text" x="718" y="252">・ローカル完結・社外送信なし</text>
+  <text class="t-sans box-text" x="718" y="232">・専用ツールの利用料は不要</text>
+  <text class="t-sans box-text" x="718" y="252">・パソコン内で完結・社外送信なし</text>
   <text class="t-sans box-text" x="718" y="272">・WBS予定と実績を同一画面で</text>
-  <text class="t-sans box-text" x="718" y="290">　俯瞰可能（CORS制約なし）</text>
+  <text class="t-sans box-text" x="718" y="290">　一覧で確認可能（通信設定も不要）</text>
 
   <!-- Clean horizontal arrow: Step 3 -> Output -->
   <line class="arr-solid" x1="608" y1="306" x2="696" y2="306"/>
 
   <!-- Bottom Note: AI Role -->
   <rect class="box-amber" x="24" y="370" width="912" height="66" rx="8"/>
-  <text class="t-sans amber-title" x="44" y="396">AIの活用箇所：初期設計・KPI追加・データ連携改修のフェーズで活用</text>
-  <text class="t-sans amber-text" x="44" y="417">日々の数値更新はPythonスクリプトが機械的に実行するため、API課金・社外への実データ送信・計算ブレを避けながら、改修時だけAIで素早く拡張できます。</text>
+  <text class="t-sans amber-title" x="44" y="396">AIの活用箇所：初期設計・指標追加・データ連携の見直し時に活用</text>
+  <text class="t-sans amber-text" x="44" y="417">日々の数値更新はPythonが決まった手順で実行するため、利用料の増加や社外へのデータ送信、計算のブレを避けながら、見直し時だけAIで柔軟に拡張できます。</text>
 
   <!-- Dashed arrows from AI box cleanly pointing to Pipeline -->
   <line class="arr-dashed" x1="390" y1="370" x2="390" y2="336"/>
