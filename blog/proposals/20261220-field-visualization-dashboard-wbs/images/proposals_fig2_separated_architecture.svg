@@ -109,8 +109,8 @@
   <text class="t-sans box-text" x="718" y="212">・ブラウザで開くだけで表示</text>
   <text class="t-sans box-text" x="718" y="232">・専用ツールの利用料は不要</text>
   <text class="t-sans box-text" x="718" y="252">・パソコン内で完結・社外送信なし</text>
-  <text class="t-sans box-text" x="718" y="272">・WBS予定と実績を同一画面で</text>
-  <text class="t-sans box-text" x="718" y="290">　一覧で確認可能（通信設定も不要）</text>
+  <text class="t-sans box-text" x="718" y="272">・目標KPIの達成度も同一画面で</text>
+  <text class="t-sans box-text" x="718" y="290">　客観的に確認可能（通信設定不要）</text>
 
   <!-- Clean horizontal arrow: Step 3 -> Output -->
   <line class="arr-solid" x1="608" y1="306" x2="696" y2="306"/>

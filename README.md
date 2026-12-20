@@ -81,7 +81,7 @@
 │   │       └── images/
 │   ├── proposals/                     # 「ライトイールドからのご提案」カテゴリディレクトリ
 │   │   ├── index.html                 # 「ライトイールドからのご提案」全記事一覧ページ（LP同レイアウト）
-│   │   └── 20261220-field-visualization-dashboard-wbs/ # 「現場の「見える化」をダッシュボードとWBSで請け負う仕組み」個別記事
+│   │   └── 20261220-field-visualization-dashboard-wbs/ # 「FDEとして現場の「見える化」から目標達成までを請け負う仕組み」個別記事
 │   │       ├── index.html
 │   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
