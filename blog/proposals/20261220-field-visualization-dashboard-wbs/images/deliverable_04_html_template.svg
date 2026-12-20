@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 92" role="img" aria-labelledby="d4-t d4-d">
+  <title id="d4-t">共通 HTML テンプレートのイメージ</title>
+  <desc id="d4-d">データ未埋め込みの破線ワイヤーフレーム枠とライトイールドの版権表示を備えた共通HTMLテンプレートのミニ図解。</desc>
+  <rect x="1" y="1" width="158" height="90" rx="6" fill="#E9F7EF" stroke="#116136" stroke-width="1.6"/>
+  <rect x="9" y="8" width="142" height="58" rx="4" fill="#FFFFFF" stroke="#116136" stroke-width="1.2" stroke-dasharray="4,2.5"/>
+  <rect x="16" y="15" width="128" height="10" rx="2" fill="#E9F7EF" stroke="#6BC495" stroke-width="0.9"/>
+  <text x="80" y="23" font-family="'BIZ UDPGothic','Noto Sans JP',sans-serif" font-size="7.5" font-weight="700" fill="#116136" text-anchor="middle">共通レイアウト枠（データ未埋込）</text>
+  <rect x="16" y="30" width="38" height="16" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <rect x="61" y="30" width="38" height="16" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <rect x="106" y="30" width="38" height="16" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <rect x="16" y="51" width="128" height="9" rx="2" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/>
+  <rect x="9" y="70" width="142" height="15" rx="3" fill="#116136"/>
+  <text x="80" y="80.5" font-family="'BIZ UDPGothic','Noto Sans JP',sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">© Light Yield</text>
+</svg>
