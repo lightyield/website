@@ -55,16 +55,16 @@
   <rect class="box-white" x="38" y="110" width="196" height="98" rx="6"/>
   <rect class="box-pill" x="50" y="121" width="84" height="19" rx="3"/>
   <text class="t-sans pill-text" x="92" y="134" text-anchor="middle">顧客側データ</text>
-  <text class="t-sans box-title" x="50" y="160">現場の既存データ</text>
+  <text class="t-sans box-title" x="50" y="160">現場の既存データ（KPI源）</text>
   <text class="t-sans box-text" x="50" y="179">CSV・Excel台帳・共有ファイル</text>
-  <text class="t-sans box-text" x="50" y="196">（実績・件数・原価・状況等）</text>
+  <text class="t-sans box-text" x="50" y="196">（業務時間・件数・手戻り等）</text>
 
   <rect class="box-white" x="38" y="226" width="196" height="98" rx="6"/>
   <rect class="box-pill-green" x="50" y="237" width="118" height="19" rx="3"/>
   <text class="t-sans pill-text-green" x="109" y="250" text-anchor="middle">ライトイールド側管理</text>
-  <text class="t-sans box-title" x="50" y="276">工程管理WBS</text>
-  <text class="t-sans box-text" x="50" y="295">OmniPlan（Mac専用）で管理</text>
-  <text class="t-sans box-text" x="50" y="312">（マイルストーン・残工程）</text>
+  <text class="t-sans box-title" x="50" y="276">FDEの施策WBS</text>
+  <text class="t-sans box-text" x="50" y="295">OmniPlanで計画・実績を管理</text>
+  <text class="t-sans box-text" x="50" y="312">（改善施策・予定・残工程）</text>
 
   <!-- Column 2: Python 2-step pipeline -->
   <rect class="col-bg-mid" x="284" y="68" width="366" height="278" rx="8"/>
@@ -106,11 +106,11 @@
   <rect class="box-pill-green" x="718" y="144" width="108" height="20" rx="3"/>
   <text class="t-sans pill-text-green" x="772" y="158" text-anchor="middle">1ファイル完結</text>
   <text class="t-sans box-title" x="718" y="188">単一HTMLダッシュボード</text>
-  <text class="t-sans box-text" x="718" y="212">・ブラウザで開くだけで表示</text>
-  <text class="t-sans box-text" x="718" y="232">・専用ツールの利用料は不要</text>
-  <text class="t-sans box-text" x="718" y="252">・パソコン内で完結・社外送信なし</text>
-  <text class="t-sans box-text" x="718" y="272">・目標KPIの達成度も同一画面で</text>
-  <text class="t-sans box-text" x="718" y="290">　客観的に確認可能（通信設定不要）</text>
+  <text class="t-sans box-text" x="718" y="212">・業務KPIとFDE施策WBSを統合</text>
+  <text class="t-sans box-text" x="718" y="232">・ブラウザで開くだけで共有・閲覧</text>
+  <text class="t-sans box-text" x="718" y="252">・専用ツール利用料・社外送信なし</text>
+  <text class="t-sans box-text" x="718" y="272">・施策の進捗と目標KPIの変化を</text>
+  <text class="t-sans box-text" x="718" y="290">　同一画面で客観的に確認可能</text>
 
   <!-- Clean horizontal arrow: Step 3 -> Output -->
   <line class="arr-solid" x1="608" y1="306" x2="696" y2="306"/>

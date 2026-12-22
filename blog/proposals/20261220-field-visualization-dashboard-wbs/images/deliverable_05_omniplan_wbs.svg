@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 92" role="img" aria-labelledby="d5-t d5-d">
-  <title id="d5-t">工程管理 WBS（OmniPlan）のイメージ</title>
-  <desc id="d5-d">工程バーとマイルストーンのダイヤを組み合わせたOmniPlanガントチャートのミニ図解。</desc>
+  <title id="d5-t">FDE 施策 WBS（OmniPlan）のイメージ</title>
+  <desc id="d5-d">FDEの改善施策の計画・実績バーとマイルストーンのダイヤを組み合わせたOmniPlanガントチャートのミニ図解。</desc>
   <rect x="1" y="1" width="158" height="90" rx="6" fill="#FFFFFF" stroke="#116136" stroke-width="1.6"/>
   <path d="M 1 7 Q 1 1 7 1 L 153 1 Q 159 1 159 7 L 159 22 L 1 22 Z" fill="#F1F5FF"/>
   <line x1="1" y1="22" x2="159" y2="22" stroke="#CBD5E1" stroke-width="1"/>

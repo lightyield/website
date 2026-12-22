@@ -56,8 +56,8 @@
   <text class="t-sans badge-text" x="68" y="137" text-anchor="middle">①</text>
   <text class="t-sans card-title" x="92" y="138">現状を見える化</text>
   <text class="t-sans card-body" x="52" y="164">FDEとして現場に入り、</text>
-  <text class="t-sans card-body" x="52" y="182">対象業務の実測値をダッシュ</text>
-  <text class="t-sans card-body" x="52" y="200">ボードとWBSで見える化</text>
+  <text class="t-sans card-body" x="52" y="182">対象業務の現状KPIを</text>
+  <text class="t-sans card-body" x="52" y="200">ダッシュボードで見える化</text>
   <text class="t-sans card-sub-blue" x="52" y="219">対象：既存Excel・CSV等</text>
 
   <!-- Right Group: Steps 2-4 (Outcome-based) -->
@@ -79,10 +79,10 @@
   <rect class="step-badge-green" x="528" y="123" width="32" height="20" rx="10"/>
   <text class="t-sans badge-text" x="544" y="137" text-anchor="middle">③</text>
   <text class="t-sans card-title" x="568" y="138">改善を実行支援</text>
-  <text class="t-sans card-body" x="528" y="164">OmniPlanのWBSで</text>
-  <text class="t-sans card-body" x="528" y="182">改善工程を整理し、</text>
-  <text class="t-sans card-body" x="528" y="200">手順見直しや仕組み化を支援</text>
-  <text class="t-sans card-sub-green" x="528" y="219">推進：小さく確実に着手</text>
+  <text class="t-sans card-body" x="528" y="164">FDEの改善施策をWBSで</text>
+  <text class="t-sans card-body" x="528" y="182">計画・実績管理しながら</text>
+  <text class="t-sans card-body" x="528" y="200">手順見直しや仕組み化を推進</text>
+  <text class="t-sans card-sub-green" x="528" y="219">共有：進捗も画面へ統合</text>
 
   <!-- Step 4 -->
   <rect class="card-white-blue" x="730" y="110" width="192" height="120" rx="6"/>

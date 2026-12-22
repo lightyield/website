@@ -65,8 +65,8 @@
 
   <!-- Left panel bottom note -->
   <rect class="card-note" x="40" y="286" width="424" height="42" rx="5"/>
-  <text class="t-sans note-text" x="252" y="304" text-anchor="middle">WBS（OmniPlan）はライトイールド側で管理し、単一HTMLへ統合</text>
-  <text class="t-sans note-text" x="252" y="320" text-anchor="middle">（必要に応じてガントチャート画像・PDFも併せてご提供）</text>
+  <text class="t-sans note-text" x="252" y="304" text-anchor="middle">FDE施策WBS（計画・実績）はOmniPlanで管理し、KPIと単一HTMLへ統合</text>
+  <text class="t-sans note-text" x="252" y="320" text-anchor="middle">（共有しにくいOmniPlanを画面へ統合。必要に応じ画像・PDFもご提供）</text>
 
   <!-- Right Panel: 2-tier pricing -->
   <rect class="panel-bg" x="500" y="66" width="436" height="276" rx="8"/>
