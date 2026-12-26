@@ -79,6 +79,11 @@
 │   │   └── 20181123-incorporation-wbs/# 「株式会社を設立するWBSを作ってみた」個別記事
 │   │       ├── index.html
 │   │       └── images/
+│   ├── proposals/                     # 「ライトイールドからのご提案」カテゴリディレクトリ
+│   │   ├── index.html                 # 「ライトイールドからのご提案」全記事一覧ページ（LP同レイアウト）
+│   │   └── 20261226-field-visualization-dashboard-wbs/ # 「現場の「今」を見える化し、目標達成まで伴走する業務改善のご提案」個別記事
+│   │       ├── index.html
+│   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
 │       ├── index.html                 # 「知見・コラム」全記事一覧ページ（LP同レイアウト）
 │       ├── 20261219-digital-agency-ai-dev-guidebook/ # 「デジタル庁「AI駆動開発実践ガイドブック」から読み解くPMOの定量可視化」個別記事
@@ -141,13 +146,14 @@ npx serve .
    該当カテゴリのディレクトリ配下に `YYYYMMDD-<article-slug>` 形式で作成します。
    - WBSで覗いてみた: `blog/peek-into-wbs/YYYYMMDD-<slug>/`（例: `blog/peek-into-wbs/20261009-kindle-wbs/`）
    - 知見・コラム: `blog/knowledge-column/YYYYMMDD-<slug>/`（例: `blog/knowledge-column/20261010-digital-agency-wbs/`）
+   - ライトイールドからのご提案: `blog/proposals/YYYYMMDD-<slug>/`（例: `blog/proposals/20261226-field-visualization-dashboard-wbs/`）
 2. **画像・HTMLファイルの作成**:
    - `images/` サブディレクトリに記事内で使用する画像を配置（命名規則: `<slug>_fig1_xxx.jpg` 等のプレフィックス推奨）。
    - `index.html` を作成（既存の類似記事の `index.html` をテンプレートとして活用。CSS/JSの相対パスは `../../../css/`、`../../../js/`。関連記事への誘導リンク等は冒頭ではなく末尾の「終わりに」セクションに配置）。
    - **アクセシビリティ対応**: `<body>` 直後にスキップリンク（`.skip_link`）を配置し、`<main id="main-content">` へ遷移可能とすること。パンくずリストは `<nav aria-label="現在位置">` と `<ol class="breadcrumb_list">` を用い、現在地に `aria-current="page"` を付与すること。目次は `<nav class="article_toc" aria-label="目次">` とすること。
 3. **カテゴリ別一覧ページ・トップページへの追加**:
-   - 該当カテゴリの一覧ページ（`blog/knowledge-column/index.html` または `blog/peek-into-wbs/index.html`）に新しい記事を追加します。最新1件を `.featured_article`、残りの全記事を `.article_list` に日付降順で掲載します（件数表記は不要）。
-   - トップページ（`index.html`）の該当シリーズ（`#knowledge` / `#peek-into-wbs`）を更新します。**トップページは各シリーズとも記事の日付の直近5件（最新1件 `.featured_article` ＋ 次点4件 `.article_list`）のみを表示**します（件数表記は不要）。
+   - 該当カテゴリの一覧ページ（`blog/knowledge-column/index.html`、`blog/peek-into-wbs/index.html`、または `blog/proposals/index.html`）に新しい記事を追加します。最新1件を `.featured_article`、残りの全記事を `.article_list` に日付降順で掲載します（件数表記は不要）。
+   - トップページ（`index.html`）の該当シリーズ（`#knowledge` / `#peek-into-wbs` / `#proposals`）を更新します。**トップページは各シリーズとも記事の日付の直近5件（最新1件 `.featured_article` ＋ 次点4件 `.article_list`）のみを表示**します（件数表記は不要）。
 4. **前後の記事ナビゲーション（`article_pager`）の更新**:
    - 追加した新記事の `index.html` 内の `.article_pager` に、同カテゴリ内の直前の過去記事へのリンク（`pager_prev`）を設定します。
    - 直前の記事（これまで最新だった記事）の `index.html` を開き、新記事へのリンク（`pager_next`）を追加・更新します。
@@ -156,13 +162,13 @@ npx serve .
 
 ## 4. デザイン仕様（トップページ構成およびヒーローセクション）
 
-トップページ（`index.html` / `css/top.css`）は、ファーストビューでブランドの世界観を印象づけつつ、直下からブログの2大シリーズへ自然に誘導する構成を採用しています。
+トップページ（`index.html` / `css/top.css`）は、ファーストビューでブランドの世界観を印象づけつつ、直下からブログの3シリーズへ自然に誘導する構成を採用しています。
 
 - **ヒーローセクション**:
   - 最適化された背景キービジュアル（`images/hero-bg.jpg`）にダークネイビーのグラデーションオーバーレイを掛け、コピーの視認性（WCAG 2.1 AA以上）と静謐なブランド表現を両立。
-  - 上部ナビゲーション（`.header_nav`）から「知見・コラム」「WBSで覗いてみた」「ABOUT」へ即アクセス可能。
-- **2大シリーズ強調・非対称エディトリアル構成**:
-  - 記事サムネイルを排したテキスト主役の設計とし、「知見・コラム」→「WBSで覗いてみた」→「会社概要」の順で統一された白背景上に配置。
+  - 上部ナビゲーション（`.header_nav`）から「知見・コラム」「WBSで覗いてみた」「ライトイールドからのご提案」「ABOUT」へ即アクセス可能。
+- **3シリーズ構成・非対称エディトリアルデザイン**:
+  - 記事サムネイルを排したテキスト主役の設計とし、「知見・コラム」→「WBSで覗いてみた」→「ライトイールドからのご提案」→「会社概要」の順で統一された白背景上に配置。
   - 左カラムに見出し柱（`.pillar_aside`、PCではSticky追従）、右カラムに最新記事カード＋罫線リストを置くことで、閲覧中のカテゴリを常に明確化。
 - **レスポンシブ対応**:
   - タブレット・スマートフォン（`@media (max-width: 960px)` / `768px`）では1カラム構成へ自然に切り替わり、ヘッダーナビゲーションにもブログ導線を保持。

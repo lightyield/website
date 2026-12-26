@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">図1：FDEとして現場に入り、見える化から成果達成まで伴走する流れ</title>
+  <desc id="fig1-desc">①現状を見える化から始まり、②目標KPIを合意、③改善を実行支援、④達成度を確認を経て①へ循環する1段構成の図。</desc>
+  <defs>
+    <marker id="arrow-solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0017C1"/>
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'BIZ UDPGothic', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+      .bg-frame { fill: #FFFFFF; stroke: #D4D8DD; stroke-width: 1.5; }
+      .hdr-band { fill: #000060; }
+      .title-text { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .legend-text { font-size: 11px; fill: #334155; font-weight: 600; }
+      .group-blue { fill: #F1F5FF; stroke: #0017C1; stroke-width: 1.6; }
+      .group-green { fill: #E9F7EF; stroke: #116136; stroke-width: 1.6; }
+      .group-label-blue { font-size: 12.5px; font-weight: 700; fill: #0017C1; }
+      .group-label-green { font-size: 12.5px; font-weight: 700; fill: #116136; }
+      .card-white-blue { fill: #FFFFFF; stroke: #7096F8; stroke-width: 1.4; }
+      .card-white-amber { fill: #FFFFFF; stroke: #92400E; stroke-width: 1.4; }
+      .card-white-green { fill: #FFFFFF; stroke: #116136; stroke-width: 1.4; }
+      .step-badge-blue { fill: #0017C1; }
+      .step-badge-green { fill: #116136; }
+      .step-badge-amber { fill: #92400E; }
+      .badge-text { font-size: 11px; font-weight: 700; fill: #FFFFFF; }
+      .card-title { font-size: 13.5px; font-weight: 700; fill: #1A1A1C; }
+      .card-body { font-size: 11.2px; fill: #334155; }
+      .card-sub-blue { font-size: 10.8px; font-weight: 700; fill: #0017C1; }
+      .card-sub-green { font-size: 10.8px; font-weight: 700; fill: #116136; }
+      .card-sub-amber { font-size: 10.8px; font-weight: 700; fill: #92400E; }
+      .arr-solid { stroke: #0017C1; stroke-width: 2.2; fill: none; marker-end: url(#arrow-solid); }
+      .arr-dashed { stroke: #475569; stroke-width: 2; stroke-dasharray: 6,4; fill: none; marker-end: url(#arrow-dashed); }
+      .arr-label { font-size: 11px; font-weight: 700; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg-frame" x="1" y="1" width="958" height="324" rx="10"/>
+  <path class="hdr-band" d="M 1 11 Q 1 1 11 1 L 949 1 Q 959 1 959 11 L 959 48 L 1 48 Z"/>
+  <text class="t-sans title-text" x="24" y="30">図1：FDEとして現場に入り、見える化から成果達成まで伴走する流れ</text>
+
+  <!-- Legend -->
+  <rect x="650" y="12" width="286" height="24" rx="4" fill="#FFFFFF"/>
+  <line x1="664" y1="24" x2="694" y2="24" stroke="#0017C1" stroke-width="2.2" marker-end="url(#arrow-solid)"/>
+  <text class="t-sans legend-text" x="702" y="28">実施・反映</text>
+  <line x1="782" y1="24" x2="812" y2="24" stroke="#475569" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-dashed)"/>
+  <text class="t-sans legend-text" x="820" y="28">次の目標へ循環</text>
+
+  <!-- Left Group: Step 1 (Fixed Fee) -->
+  <rect class="group-blue" x="24" y="70" width="228" height="176" rx="8"/>
+  <text class="t-sans group-label-blue" x="138" y="96" text-anchor="middle">現状の見える化</text>
+
+  <rect class="card-white-blue" x="38" y="110" width="200" height="120" rx="6"/>
+  <rect class="step-badge-blue" x="52" y="123" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="68" y="137" text-anchor="middle">①</text>
+  <text class="t-sans card-title" x="92" y="138">現状を見える化</text>
+  <text class="t-sans card-body" x="52" y="164">FDEとして現場に入り、</text>
+  <text class="t-sans card-body" x="52" y="182">対象業務の現状KPIを</text>
+  <text class="t-sans card-body" x="52" y="200">ダッシュボードで見える化</text>
+  <text class="t-sans card-sub-blue" x="52" y="219">対象：普段お使いのExcel等</text>
+
+  <!-- Right Group: Steps 2-4 (Outcome-based) -->
+  <rect class="group-green" x="284" y="70" width="652" height="176" rx="8"/>
+  <text class="t-sans group-label-green" x="610" y="96" text-anchor="middle">目標達成への伴走支援</text>
+
+  <!-- Step 2 -->
+  <rect class="card-white-amber" x="298" y="110" width="192" height="120" rx="6"/>
+  <rect class="step-badge-amber" x="312" y="123" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="328" y="137" text-anchor="middle">②</text>
+  <text class="t-sans card-title" x="352" y="138">目標KPIを合意</text>
+  <text class="t-sans card-body" x="312" y="164">①の実測値をもとに、</text>
+  <text class="t-sans card-body" x="312" y="182">現場で改善できる指標の</text>
+  <text class="t-sans card-body" x="312" y="200">目標値と判定期間を設定</text>
+  <text class="t-sans card-sub-amber" x="312" y="219">基準：実測値に基づく</text>
+
+  <!-- Step 3 -->
+  <rect class="card-white-green" x="514" y="110" width="192" height="120" rx="6"/>
+  <rect class="step-badge-green" x="528" y="123" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="544" y="137" text-anchor="middle">③</text>
+  <text class="t-sans card-title" x="568" y="138">改善を実行支援</text>
+  <text class="t-sans card-body" x="528" y="164">改善の計画と実績を管理し、</text>
+  <text class="t-sans card-body" x="528" y="182">手順の見直しや仕組み化を</text>
+  <text class="t-sans card-body" x="528" y="200">現場と一緒に推進</text>
+  <text class="t-sans card-sub-green" x="528" y="219">共有：進捗も画面へ統合</text>
+
+  <!-- Step 4 -->
+  <rect class="card-white-blue" x="730" y="110" width="192" height="120" rx="6"/>
+  <rect class="step-badge-blue" x="744" y="123" width="32" height="20" rx="10"/>
+  <text class="t-sans badge-text" x="760" y="137" text-anchor="middle">④</text>
+  <text class="t-sans card-title" x="784" y="138">達成度を確認</text>
+  <text class="t-sans card-body" x="744" y="164">①と同じダッシュボード上で</text>
+  <text class="t-sans card-body" x="744" y="182">開始前後の数値を比較し、</text>
+  <text class="t-sans card-body" x="744" y="200">目標の達成度合いを確認</text>
+  <text class="t-sans card-sub-blue" x="744" y="219">判定：同じ画面で比較</text>
+
+  <!-- Arrows 1 -> 2 -> 3 -> 4 -->
+  <line class="arr-solid" x1="238" y1="170" x2="292" y2="170"/>
+  <line class="arr-solid" x1="490" y1="170" x2="508" y2="170"/>
+  <line class="arr-solid" x1="706" y1="170" x2="724" y2="170"/>
+
+  <!-- Feedback Loop Dashed Arrow 4 -> 1 -->
+  <path class="arr-dashed" d="M 826 230 L 826 286 L 138 286 L 138 236"/>
+  <rect x="330" y="274" width="300" height="24" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="t-sans arr-label" x="480" y="290" text-anchor="middle">達成結果を踏まえ、次の目標へ循環</text>
+</svg>
