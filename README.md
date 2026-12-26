@@ -81,7 +81,7 @@
 │   │       └── images/
 │   ├── proposals/                     # 「ライトイールドからのご提案」カテゴリディレクトリ
 │   │   ├── index.html                 # 「ライトイールドからのご提案」全記事一覧ページ（LP同レイアウト）
-│   │   └── 20261220-field-visualization-dashboard-wbs/ # 「現場の「今」を見える化し、目標達成まで伴走する業務改善のご提案」個別記事
+│   │   └── 20261226-field-visualization-dashboard-wbs/ # 「現場の「今」を見える化し、目標達成まで伴走する業務改善のご提案」個別記事
 │   │       ├── index.html
 │   │       └── images/
 │   └── knowledge-column/              # 「知見・コラム」カテゴリディレクトリ
@@ -146,7 +146,7 @@ npx serve .
    該当カテゴリのディレクトリ配下に `YYYYMMDD-<article-slug>` 形式で作成します。
    - WBSで覗いてみた: `blog/peek-into-wbs/YYYYMMDD-<slug>/`（例: `blog/peek-into-wbs/20261009-kindle-wbs/`）
    - 知見・コラム: `blog/knowledge-column/YYYYMMDD-<slug>/`（例: `blog/knowledge-column/20261010-digital-agency-wbs/`）
-   - ライトイールドからのご提案: `blog/proposals/YYYYMMDD-<slug>/`（例: `blog/proposals/20261220-field-visualization-dashboard-wbs/`）
+   - ライトイールドからのご提案: `blog/proposals/YYYYMMDD-<slug>/`（例: `blog/proposals/20261226-field-visualization-dashboard-wbs/`）
 2. **画像・HTMLファイルの作成**:
    - `images/` サブディレクトリに記事内で使用する画像を配置（命名規則: `<slug>_fig1_xxx.jpg` 等のプレフィックス推奨）。
    - `index.html` を作成（既存の類似記事の `index.html` をテンプレートとして活用。CSS/JSの相対パスは `../../../css/`、`../../../js/`。関連記事への誘導リンク等は冒頭ではなく末尾の「終わりに」セクションに配置）。
