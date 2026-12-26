@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">図2：ダッシュボードの構成イメージ（サンプル）</title>
+  <desc id="fig2-desc">ブラウザで開く1つの画面に、①重要指標（KPI）の現在値・目標値・開始前実測値、②原点0の棒グラフで示した改善前後の週次推移（平均作業時間が4週間で55分から34分へ改善、目標35分）、③ライトイールドの改善施策の工程表（4週間・予定と実績）と工程別の詳細内訳（受付・転記25分から14分、確認・承認18分から11分、集計・報告12分から9分）の3領域をまとめた構成イメージ図。</desc>
+  <defs>
+    <marker id="arr2-ptr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0017C1"/>
+    </marker>
+    <style>
+      .t-sans { font-family: 'BIZ UDPGothic', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+      .bg-frame { fill: #FFFFFF; stroke: #D4D8DD; stroke-width: 1.5; }
+      .hdr-band { fill: #000060; }
+      .title-text { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
+      .hdr-pill { fill: #FFFFFF; }
+      .hdr-pill-text { font-size: 11px; font-weight: 700; fill: #000060; }
+      .browser-frame { fill: #F1F5F9; stroke: #475569; stroke-width: 1.5; }
+      .browser-bar { fill: #E2E8F0; stroke: #CBD5E1; stroke-width: 1; }
+      .browser-title { font-size: 10.5px; font-weight: 700; fill: #1A1A1C; }
+      .area-box { fill: #FFFFFF; stroke: #CBD5E1; stroke-width: 1.2; }
+      .area-title { font-size: 10.8px; font-weight: 700; fill: #1A1A1C; }
+      .badge-num { font-size: 10px; font-weight: 700; fill: #FFFFFF; }
+      .kpi-label { font-size: 9.6px; font-weight: 700; fill: #334155; }
+      .kpi-val-blue { font-size: 17px; font-weight: 700; fill: #0017C1; }
+      .kpi-val-green { font-size: 17px; font-weight: 700; fill: #116136; }
+      .kpi-val-amber { font-size: 17px; font-weight: 700; fill: #92400E; }
+      .kpi-sub { font-size: 8.8px; fill: #334155; }
+      .axis-text { font-size: 9px; fill: #334155; }
+      .bar-val { font-size: 9.4px; font-weight: 700; fill: #1A1A1C; }
+      .bar-lbl { font-size: 9.2px; fill: #334155; }
+      .target-text { font-size: 9px; font-weight: 700; fill: #116136; }
+      .mini-title { font-size: 9.2px; font-weight: 700; fill: #000060; }
+      .mini-text { font-size: 8.8px; fill: #1A1A1C; }
+      .mini-hdr { font-size: 8.4px; font-weight: 700; fill: #334155; }
+      .mini-num { font-size: 8.8px; fill: #1A1A1C; }
+      .mini-diff-good { font-size: 8.6px; font-weight: 700; fill: #116136; }
+      .pill-text-sm { font-size: 7.8px; font-weight: 700; }
+      .ptr-line { stroke: #0017C1; stroke-width: 1.8; fill: none; marker-end: url(#arr2-ptr); }
+      .call-title-blue { font-size: 11.4px; font-weight: 700; fill: #0017C1; }
+      .call-title-green { font-size: 11.4px; font-weight: 700; fill: #116136; }
+      .call-title-navy { font-size: 11.4px; font-weight: 700; fill: #000060; }
+      .call-body { font-size: 10.2px; fill: #1A1A1C; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame & Header -->
+  <rect class="bg-frame" x="1" y="1" width="958" height="438" rx="10"/>
+  <path class="hdr-band" d="M 1 11 Q 1 1 11 1 L 949 1 Q 959 1 959 11 L 959 48 L 1 48 Z"/>
+  <text class="t-sans title-text" x="24" y="30">図2：ダッシュボードの構成イメージ（サンプル）</text>
+  <rect class="hdr-pill" x="728" y="12" width="208" height="24" rx="12"/>
+  <text class="t-sans hdr-pill-text" x="832" y="28" text-anchor="middle">ブラウザで開くだけの1画面</text>
+
+  <!-- Browser Window Mockup (Left/Center) -->
+  <rect class="browser-frame" x="24" y="64" width="622" height="358" rx="8"/>
+  <path class="browser-bar" d="M 24 72 Q 24 64 32 64 L 638 64 Q 646 64 646 72 L 646 92 L 24 92 Z"/>
+  <circle cx="40" cy="78" r="4" fill="#64748B"/>
+  <circle cx="53" cy="78" r="4" fill="#64748B"/>
+  <circle cx="66" cy="78" r="4" fill="#64748B"/>
+  <rect x="82" y="70" width="268" height="16" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text class="t-sans browser-title" x="92" y="82">業務改善ダッシュボード（サンプル表示）</text>
+
+  <!-- Area 1: KPI Summary -->
+  <rect class="area-box" x="36" y="102" width="598" height="88" rx="6"/>
+  <rect x="46" y="108" width="20" height="16" rx="8" fill="#0017C1"/>
+  <text class="t-sans badge-num" x="56" y="120" text-anchor="middle">①</text>
+  <text class="t-sans area-title" x="72" y="120">重要指標（KPI）</text>
+
+  <!-- KPI Card 1 -->
+  <rect x="46" y="130" width="186" height="52" rx="5" fill="#F1F5FF" stroke="#0017C1" stroke-width="1.3"/>
+  <text class="t-sans kpi-label" x="56" y="144">平均作業時間</text>
+  <text class="t-sans kpi-val-blue" x="56" y="164">34分</text>
+  <text class="t-sans kpi-sub" x="56" y="177">目標 35分 / 開始前 55分</text>
+
+  <!-- KPI Card 2 -->
+  <rect x="242" y="130" width="186" height="52" rx="5" fill="#E9F7EF" stroke="#116136" stroke-width="1.3"/>
+  <text class="t-sans kpi-label" x="252" y="144">週間の手戻り件数</text>
+  <text class="t-sans kpi-val-green" x="252" y="164">2件</text>
+  <text class="t-sans kpi-sub" x="252" y="177">目標 2件以下 / 開始前 7件</text>
+
+  <!-- KPI Card 3 -->
+  <rect x="438" y="130" width="186" height="52" rx="5" fill="#FEF3C7" stroke="#92400E" stroke-width="1.3"/>
+  <text class="t-sans kpi-label" x="448" y="144">滞留案件数</text>
+  <text class="t-sans kpi-val-amber" x="448" y="164">2件</text>
+  <text class="t-sans kpi-sub" x="448" y="177">目標 3件以下 / 開始前 9件</text>
+
+  <!-- Area 2: Before/After Trend Chart (0-origin) -->
+  <rect class="area-box" x="36" y="199" width="598" height="104" rx="6"/>
+  <rect x="46" y="205" width="20" height="16" rx="8" fill="#116136"/>
+  <text class="t-sans badge-num" x="56" y="217" text-anchor="middle">②</text>
+  <text class="t-sans area-title" x="72" y="217">改善前後の推移グラフ（平均作業時間・週次・原点0）</text>
+
+  <!-- Y-axis labels & ticks (scale: 0分 at y=282, 60分 at y=234 => 0.8px/分) -->
+  <line x1="86" y1="230" x2="86" y2="282" stroke="#475569" stroke-width="1.2"/>
+  <line x1="82" y1="234" x2="86" y2="234" stroke="#475569" stroke-width="1"/>
+  <text class="t-sans axis-text" x="79" y="237" text-anchor="end">60分</text>
+  <line x1="82" y1="258" x2="86" y2="258" stroke="#475569" stroke-width="1"/>
+  <text class="t-sans axis-text" x="79" y="261" text-anchor="end">30分</text>
+  <line x1="82" y1="282" x2="86" y2="282" stroke="#475569" stroke-width="1"/>
+  <text class="t-sans axis-text" x="79" y="285" text-anchor="end">0分</text>
+
+  <!-- Subtle baseline -->
+  <line x1="86" y1="282" x2="538" y2="282" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- Target Line (drawn behind bars for crisp legibility): 35分 => y = 282 - 28 = 254 -->
+  <line x1="86" y1="254" x2="538" y2="254" stroke="#116136" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <rect x="544" y="245" width="80" height="18" rx="4" fill="#E9F7EF" stroke="#116136" stroke-width="1"/>
+  <text class="t-sans target-text" x="584" y="257" text-anchor="middle">目標：35分</text>
+
+  <!-- Bars (0-origin, 5 weekly bars: 55->44px, 49->39.2px, 44->35.2px, 39->31.2px, 34->27.2px) -->
+  <!-- Bar 1: 開始前 55分 -->
+  <rect x="108" y="238" width="46" height="44" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="1"/>
+  <text class="t-sans bar-val" x="131" y="233" text-anchor="middle">55分</text>
+  <text class="t-sans bar-lbl" x="131" y="295" text-anchor="middle">開始前</text>
+
+  <!-- Bar 2: 1週目 49分 -->
+  <rect x="192" y="242.8" width="46" height="39.2" rx="2" fill="#BFDBFE" stroke="#0017C1" stroke-width="1"/>
+  <text class="t-sans bar-val" x="215" y="238" text-anchor="middle">49分</text>
+  <text class="t-sans bar-lbl" x="215" y="295" text-anchor="middle">1週目</text>
+
+  <!-- Bar 3: 2週目 44分 -->
+  <rect x="276" y="246.8" width="46" height="35.2" rx="2" fill="#93C5FD" stroke="#0017C1" stroke-width="1"/>
+  <text class="t-sans bar-val" x="299" y="242" text-anchor="middle">44分</text>
+  <text class="t-sans bar-lbl" x="299" y="295" text-anchor="middle">2週目</text>
+
+  <!-- Bar 4: 3週目 39分 -->
+  <rect x="360" y="250.8" width="46" height="31.2" rx="2" fill="#60A5FA" stroke="#0017C1" stroke-width="1"/>
+  <text class="t-sans bar-val" x="383" y="246" text-anchor="middle">39分</text>
+  <text class="t-sans bar-lbl" x="383" y="295" text-anchor="middle">3週目</text>
+
+  <!-- Bar 5: 4週目 34分 -->
+  <rect x="444" y="254.8" width="46" height="27.2" rx="2" fill="#0017C1" stroke="#000060" stroke-width="1"/>
+  <text class="t-sans bar-val" x="467" y="249" text-anchor="middle">34分</text>
+  <text class="t-sans bar-lbl" x="467" y="295" text-anchor="middle">4週目</text>
+
+  <!-- Area 3: Schedule + Detail Breakdown -->
+  <rect class="area-box" x="36" y="312" width="598" height="100" rx="6"/>
+  <rect x="46" y="318" width="20" height="16" rx="8" fill="#000060"/>
+  <text class="t-sans badge-num" x="56" y="330" text-anchor="middle">③</text>
+  <text class="t-sans area-title" x="72" y="330">改善の工程表と詳細内訳</text>
+
+  <!-- Left Mini Panel: Schedule -->
+  <rect x="46" y="339" width="326" height="65" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="t-sans mini-title" x="54" y="352">改善施策の工程表（4週間・予定と実績）</text>
+  <line x1="54" y1="357" x2="364" y2="357" stroke="#CBD5E1" stroke-width="0.8"/>
+
+  <text class="t-sans mini-text" x="54" y="369">現状整理・指標定義</text>
+  <rect x="164" y="360" width="36" height="12" rx="6" fill="#DCFCE7" stroke="#116136" stroke-width="0.8"/>
+  <text class="t-sans pill-text-sm" x="182" y="369" text-anchor="middle" fill="#116136">完了</text>
+  <rect x="210" y="363" width="150" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="210" y="363" width="38" height="6" rx="3" fill="#116136"/>
+
+  <text class="t-sans mini-text" x="54" y="384">入力手順の見直し</text>
+  <rect x="164" y="375" width="36" height="12" rx="6" fill="#DCFCE7" stroke="#116136" stroke-width="0.8"/>
+  <text class="t-sans pill-text-sm" x="182" y="384" text-anchor="middle" fill="#116136">完了</text>
+  <rect x="210" y="378" width="150" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="244" y="378" width="74" height="6" rx="3" fill="#116136"/>
+
+  <text class="t-sans mini-text" x="54" y="399">効果確認・次施策選定</text>
+  <rect x="164" y="390" width="36" height="12" rx="6" fill="#E8F1FE" stroke="#0017C1" stroke-width="0.8"/>
+  <text class="t-sans pill-text-sm" x="182" y="399" text-anchor="middle" fill="#0017C1">進行中</text>
+  <rect x="210" y="393" width="150" height="6" rx="3" fill="#E2E8F0"/>
+  <rect x="314" y="393" width="46" height="6" rx="3" fill="#0017C1"/>
+
+  <!-- Right Mini Panel: Detail Breakdown Table -->
+  <rect x="384" y="339" width="240" height="65" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text class="t-sans mini-title" x="392" y="352">工程別の詳細内訳</text>
+  <line x1="392" y1="357" x2="616" y2="357" stroke="#CBD5E1" stroke-width="0.8"/>
+
+  <text class="t-sans mini-hdr" x="392" y="368">工程</text>
+  <text class="t-sans mini-hdr" x="518" y="368" text-anchor="end">開始前</text>
+  <text class="t-sans mini-hdr" x="568" y="368" text-anchor="end">4週目</text>
+  <text class="t-sans mini-hdr" x="614" y="368" text-anchor="end">差</text>
+
+  <text class="t-sans mini-num" x="392" y="380">受付・転記</text>
+  <text class="t-sans mini-num" x="518" y="380" text-anchor="end">25分</text>
+  <text class="t-sans mini-num" x="568" y="380" text-anchor="end">14分</text>
+  <text class="t-sans mini-diff-good" x="614" y="380" text-anchor="end">-11分</text>
+
+  <text class="t-sans mini-num" x="392" y="391">確認・承認</text>
+  <text class="t-sans mini-num" x="518" y="391" text-anchor="end">18分</text>
+  <text class="t-sans mini-num" x="568" y="391" text-anchor="end">11分</text>
+  <text class="t-sans mini-diff-good" x="614" y="391" text-anchor="end">-7分</text>
+
+  <text class="t-sans mini-num" x="392" y="402">集計・報告</text>
+  <text class="t-sans mini-num" x="518" y="402" text-anchor="end">12分</text>
+  <text class="t-sans mini-num" x="568" y="402" text-anchor="end">9分</text>
+  <text class="t-sans mini-diff-good" x="614" y="402" text-anchor="end">-3分</text>
+
+  <!-- Right Column Callout Cards -->
+  <!-- Callout 1 -->
+  <line class="ptr-line" x1="634" y1="146" x2="672" y2="146"/>
+  <rect x="676" y="102" width="260" height="88" rx="6" fill="#F1F5FF" stroke="#7096F8" stroke-width="1.3"/>
+  <rect x="676" y="102" width="6" height="88" rx="3" fill="#0017C1"/>
+  <text class="t-sans call-title-blue" x="692" y="126">① 重要指標（KPI）の現在値</text>
+  <text class="t-sans call-body" x="692" y="147">開始前の実測値・現在値・</text>
+  <text class="t-sans call-body" x="692" y="163">目標値を並べて表示し、</text>
+  <text class="t-sans call-body" x="692" y="179">今の達成度合いをひと目で把握</text>
+
+  <!-- Callout 2 -->
+  <line class="ptr-line" x1="634" y1="251" x2="672" y2="251"/>
+  <rect x="676" y="199" width="260" height="104" rx="6" fill="#E9F7EF" stroke="#6BC495" stroke-width="1.3"/>
+  <rect x="676" y="199" width="6" height="104" rx="3" fill="#116136"/>
+  <text class="t-sans call-title-green" x="692" y="226">② 改善前後の変化・推移</text>
+  <text class="t-sans call-body" x="692" y="249">週ごとの動きをグラフで可視化し、</text>
+  <text class="t-sans call-body" x="692" y="266">約1か月での改善効果や</text>
+  <text class="t-sans call-body" x="692" y="283">目標までの距離を直感的に確認</text>
+
+  <!-- Callout 3 -->
+  <line class="ptr-line" x1="634" y1="362" x2="672" y2="362"/>
+  <rect x="676" y="312" width="260" height="100" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.3"/>
+  <rect x="676" y="312" width="6" height="100" rx="3" fill="#000060"/>
+  <text class="t-sans call-title-navy" x="692" y="338">③ 改善の工程表と詳細内訳</text>
+  <text class="t-sans call-body" x="692" y="360">ライトイールドの作業予定・実績と</text>
+  <text class="t-sans call-body" x="692" y="377">項目別の内訳を併設し、</text>
+  <text class="t-sans call-body" x="692" y="394">動きと数値のつながりを共有</text>
+</svg>
