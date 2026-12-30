@@ -81,6 +81,9 @@
 │   │       └── images/
 │   ├── proposals/                     # 「ライトイールドからのご提案」カテゴリディレクトリ
 │   │   ├── index.html                 # 「ライトイールドからのご提案」全記事一覧ページ（LP同レイアウト）
+│   │   ├── 20261230-self-practice-receipt-workflow-dashboard/ # 「自社の領収書整理・会計仕訳を見える化して改善した実践事例」個別記事
+│   │   │   ├── index.html
+│   │   │   └── dashboard.html         # 記事内に埋め込み・別タブ表示可能な単一完結ダッシュボード
 │   │   └── 20261226-field-visualization-dashboard-wbs/ # 「現場の「今」を見える化し、目標達成まで伴走する業務改善のご提案」個別記事
 │   │       ├── index.html
 │   │       └── images/
