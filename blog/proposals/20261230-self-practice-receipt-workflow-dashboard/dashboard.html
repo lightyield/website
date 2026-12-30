@@ -1,0 +1,2539 @@
+<!DOCTYPE html>
+<!--
+  Copyright (c) Light Yield Co., Ltd. All rights reserved.
+  単一ファイル構成・外部通信なし
+-->
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>証憑整理・会計仕訳 業務改善ダッシュボード（自社実践事例） | 株式会社ライトイールド</title>
+  <style>
+    :root {
+      --navy: #000060;
+      --blue: #0017C1;
+      --blue-mid: #3460FB;
+      --blue-light: #7096F8;
+      --blue-pale: #E8F1FE;
+      --blue-tint: #F1F5FF;
+      --bg: #F8F8FB;
+      --surface: #FFFFFF;
+      --surface-sub: #F8FAFC;
+      --border: #D4D8DD;
+      --border-strong: #94A3B8;
+      --border-soft: #ECEFF4;
+      --text: #1A1A1C;
+      --muted: #595959;
+      --green: #116136;
+      --green-bg: #E9F7EF;
+      --green-border: #6BC495;
+      --slate: #475569;
+      --slate-bar: #CBD5E1;
+      --radius: 8px;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --font: 'BIZ UDPGothic', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skip_link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 8px 16px;
+      z-index: 100;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .skip_link:focus { left: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    :focus-visible {
+      outline: 4px solid #000000;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px #FFD43D;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-2) var(--space-2) var(--space-4);
+    }
+
+    /* Header */
+    .dash-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 10px 10px 0 0;
+      padding: var(--space-2) var(--space-3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .dash-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .dash-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #C5D7FB;
+    }
+    .dash-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+    }
+
+    /* Main Container */
+    .dash-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-2);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1);
+      margin-bottom: var(--space-2);
+    }
+    .panel-heading {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    .panel-subnote {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Area 1: KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+    .kpi-card {
+      border-radius: var(--radius);
+      padding: var(--space-2);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-slate { background: #F8FAFC; border-color: #64748B; }
+    .kpi-blue { background: var(--blue-tint); border-color: var(--blue); }
+    .kpi-green { background: var(--green-bg); border-color: var(--green); }
+    .kpi-navy { background: #F4F6FB; border-color: var(--navy); }
+
+    .kpi-label {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1A1A1C;
+    }
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-1);
+    }
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .kpi-slate .kpi-value { color: #1E293B; }
+    .kpi-blue .kpi-value { color: var(--blue); }
+    .kpi-green .kpi-value { color: var(--green); }
+    .kpi-navy .kpi-value { color: var(--navy); }
+
+    .kpi-delta {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: #FFFFFF;
+      border: 1px solid currentColor;
+    }
+    .kpi-slate .kpi-delta { color: #334155; }
+    .kpi-blue .kpi-delta { color: var(--blue); }
+    .kpi-green .kpi-delta { color: var(--green); }
+    .kpi-navy .kpi-delta { color: var(--navy); }
+
+    .kpi-meta {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    /* Area 2: Charts + Breakdown Table */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-2);
+    }
+    .chart-box {
+      min-width: 0;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .chart-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 12px;
+      border-radius: 2px;
+      border: 1px solid var(--slate);
+    }
+    .swatch-before { background: var(--slate-bar); border-color: var(--slate); }
+    .swatch-after { background: var(--blue); border-color: var(--navy); }
+    .swatch-ai {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E0E7FF,
+        #E0E7FF 3px,
+        #60A5FA 3px,
+        #60A5FA 5px
+      );
+      border-color: var(--blue-mid);
+    }
+    .chart-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #total-chart-wrap svg { min-width: 380px; }
+    #step-chart-wrap svg { min-width: 500px; }
+
+    .sub-panel {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-2);
+      margin-top: var(--space-2);
+    }
+    .sub-heading {
+      margin: 0 0 var(--space-1);
+      padding-bottom: var(--space-1);
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* Data Table (Shared) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #FFFFFF;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    thead th {
+      background: #EEF2F7;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tbody th {
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: normal;
+      text-align: left;
+    }
+    .wbs-table tbody th.col-title {
+      font-weight: 400;
+    }
+    td.num, th.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .diff-good {
+      color: var(--green);
+      font-weight: 700;
+    }
+    .diff-flat {
+      color: var(--muted);
+      font-weight: 700;
+    }
+    tfoot th,
+    tfoot td {
+      font-weight: 700;
+      background: var(--blue-tint);
+      border-top: 2px solid var(--blue);
+      border-bottom: none;
+    }
+    tfoot th {
+      font-size: 13px;
+      white-space: normal;
+      text-align: left;
+    }
+
+    /* Mission Banner (Challenge & Goal) */
+    .mission-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .mission-card {
+      border-radius: 6px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+    .mission-challenge {
+      background: #F8FAFC;
+      border-left: 4px solid #475569;
+    }
+    .mission-goal {
+      background: var(--blue-tint);
+      border-color: var(--blue-light);
+      border-left: 4px solid var(--blue);
+    }
+    .mission-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mission-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mission-challenge .mission-tag {
+      background: #E2E8F0;
+      color: #1E293B;
+    }
+    .mission-goal .mission-tag {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+    .mission-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .mission-body {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    /* Before / After Workflow Comparison */
+    .flow-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .flow-lane {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .flow-lane-after {
+      background: #FAFBFD;
+      border-color: var(--blue-light);
+    }
+    .flow-lane-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      border-right: 1px solid var(--border-soft);
+      padding-right: 10px;
+    }
+    .flow-lane-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .flow-lane-after .flow-lane-name {
+      color: var(--blue);
+    }
+    .flow-lane-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .flow-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .flow-step {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .flow-step-target {
+      background: var(--blue-tint);
+      border: 1.5px solid var(--blue-mid);
+    }
+    .flow-step-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .flow-step-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .flow-step-target .flow-step-title {
+      color: var(--navy);
+    }
+    .flow-step-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .flow-arrow {
+      position: absolute;
+      left: -19px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748B;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .target-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .target-badge-active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    /* Breakdown Table 6-col enhancements */
+    .breakdown-table .col-step-name { min-width: 220px; }
+    .breakdown-table .col-basis { min-width: 240px; color: var(--muted); font-size: 12px; }
+    .step-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    td.col-basis {
+      color: var(--muted);
+      font-size: 12px;
+    }
+    tr.is-target-row th:first-child {
+      border-left: 3px solid var(--blue);
+    }
+
+    /* Area 3: Milestone Timeline */
+    .tier1-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+    }
+    .t1-summary {
+      background: var(--blue-pale);
+      border-right: 1.5px solid var(--blue-light);
+      padding: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .t1-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .t1-label {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #00118F;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .t1-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .t1-kpi-wrap {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .t1-kpi-box {
+      min-width: 78px;
+      padding: 8px 10px 6px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+      border-bottom: 3.5px solid var(--green);
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.15;
+      flex-shrink: 0;
+    }
+    .t1-kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .t1-kpi-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .t1-foot {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #334155;
+      border-top: 1px solid rgba(112, 150, 248, 0.45);
+      padding-top: 8px;
+    }
+
+    .tl-board {
+      --tl-label-w: 292px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: #FFFFFF;
+    }
+    .tl-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tl-filter-btn {
+      appearance: none;
+      padding: 3px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      color: #334155;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tl-filter-btn:hover {
+      background: var(--blue-tint);
+      border-color: var(--blue);
+    }
+    .tl-filter-btn.is-active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .tl-scroll-x {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .tl-inner {
+      min-width: 660px;
+    }
+    .tl-header {
+      display: grid;
+      grid-template-columns: var(--tl-label-w) 1fr;
+      background: var(--blue-tint);
+      border-bottom: 1px solid #CBD5E1;
+    }
+    .tl-header-label {
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      border-right: 1px solid #CBD5E1;
+    }
+    .tl-header-plot {
+      position: relative;
+      height: 36px;
+      min-width: 0;
+    }
+    .tl-plot-inner {
+      position: relative;
+      margin: 0 18px;
+      height: 100%;
+    }
+    .tl-month-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+    .tl-month-band-alt {
+      background: #F4F7FC;
+    }
+    .tl-month-sep {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1px dashed #94A3B8;
+    }
+    .tl-month-label {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .tl-rows-wrap {
+      position: relative;
+    }
+    .tl-grid-bg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--tl-label-w);
+      right: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .tl-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: var(--tl-label-w) 1fr;
+      align-items: center;
+      min-height: 34px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .tl-row:hover {
+      background: rgba(232, 241, 254, 0.55);
+    }
+    .tl-row.is-filtered-out {
+      display: none;
+    }
+    .tl-row-label {
+      padding: 4px 10px;
+      border-right: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      font-size: 12px;
+    }
+    .tl-row-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+    .tl-row-link:hover .tl-row-name,
+    .tl-row-link:focus-visible .tl-row-name {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+    .tl-row-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tl-row-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tl-row-ref {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .tl-row-name {
+      color: var(--text);
+      font-weight: 700;
+    }
+    .tl-row-plot {
+      position: relative;
+      height: 34px;
+      min-width: 0;
+    }
+    .tl-track-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1px;
+      background: #E2E8F0;
+    }
+    .tl-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      text-decoration: none;
+    }
+    .tl-marker:hover,
+    .tl-marker:focus-visible {
+      transform: translate(-50%, -50%) scale(1.15);
+      z-index: 5;
+    }
+    .tl-date-tag {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      left: 100%;
+      margin-left: 6px;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 0 4px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .tl-date-tag-left {
+      left: auto;
+      right: 100%;
+      margin-left: 0;
+      margin-right: 6px;
+    }
+    .tl-legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #FAFBFD;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: #334155;
+    }
+    .tl-legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .tl-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .tl-count-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Area 4: Task List */
+    .tier3-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tier3-sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .wbs-table .col-title { min-width: 280px; }
+    .wbs-table .col-cat { width: 108px; white-space: nowrap; }
+    .wbs-table .col-status { width: 116px; white-space: nowrap; }
+    .wbs-table .col-stage { width: 162px; white-space: nowrap; }
+    .wbs-table .col-done { width: 152px; white-space: nowrap; }
+
+    .proj-ref {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .proj-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .proj-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid;
+      white-space: nowrap;
+    }
+    .cat-discovery { color: #0017C1; background: #E8F1FE; border-color: #7096F8; }
+    .cat-build { color: #116136; background: #E9F7EF; border-color: #6BC495; }
+    .cat-rollout { color: #92400E; background: #FEF3C7; border-color: #D97706; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green);
+      white-space: nowrap;
+    }
+    .done-dt {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .wbs-row.is-filtered-out {
+      display: none;
+    }
+    .wbs-row.is-highlighted th,
+    .wbs-row.is-highlighted td {
+      background: #FEF9C3 !important;
+      box-shadow: inset 0 2px 0 #D97706, inset 0 -2px 0 #D97706;
+    }
+    .wbs-row.is-highlighted th:first-child {
+      box-shadow: inset 2px 2px 0 #D97706, inset 0 -2px 0 #D97706;
+    }
+    .wbs-row.is-highlighted td:last-child {
+      box-shadow: inset -2px 2px 0 #D97706, inset 0 -2px 0 #D97706;
+    }
+    .tier3-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .dash-tabbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dash-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dash-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #334155;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .dash-tab:hover {
+      background: var(--blue-tint);
+      color: var(--blue);
+      border-color: var(--blue-light);
+    }
+    .dash-tab.is-active,
+    .dash-tab[aria-selected="true"] {
+      background: var(--blue);
+      color: #FFFFFF;
+      border-color: var(--blue);
+    }
+    .dash-tab-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tab-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .tab-panel[hidden] {
+      display: none;
+    }
+
+    .dash-footer {
+      margin-top: var(--space-2);
+      padding: 0 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-1);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 960px) {
+      .mission-grid,
+      .charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .flow-lane {
+        grid-template-columns: 1fr;
+      }
+      .flow-lane-label {
+        border-right: none;
+        border-bottom: 1px solid var(--border-soft);
+        padding-right: 0;
+        padding-bottom: 6px;
+      }
+      .flow-steps {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .flow-arrow {
+        left: 50%;
+        top: -18px;
+        transform: translateX(-50%) rotate(90deg);
+      }
+      .tier1-card {
+        grid-template-columns: 1fr;
+      }
+      .t1-summary {
+        border-right: none;
+        border-bottom: 1.5px solid var(--blue-light);
+      }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .dash-header {
+        padding: var(--space-2);
+      }
+      .kpi-value {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip_link">本文へスキップ</a>
+
+  <div class="shell">
+    <header class="dash-header">
+      <div class="dash-title-group">
+        <span class="dash-kicker">LIGHT YIELD / 自社実践事例ダッシュボード</span>
+        <h1 class="dash-title" id="doc-title">証憑整理・会計仕訳 業務改善ダッシュボード</h1>
+      </div>
+    </header>
+
+    <main id="main-content" class="dash-body">
+      <section class="mission-panel" aria-labelledby="mission-heading">
+        <h2 class="sr-only" id="mission-heading">向き合う課題と施策のねらい</h2>
+        <div class="mission-grid" id="mission-grid"></div>
+      </section>
+
+      <div class="dash-tabbar">
+        <div class="dash-tabs" role="tablist" aria-label="表示切替">
+          <button type="button" role="tab" id="tab-kpi" class="dash-tab is-active" data-tab="kpi" aria-selected="true" aria-controls="panel-kpi" tabindex="0">KPI・効果比較</button>
+          <button type="button" role="tab" id="tab-wbs" class="dash-tab" data-tab="wbs" aria-selected="false" aria-controls="panel-wbs" tabindex="-1">マイルストーン・WBS</button>
+        </div>
+        <span class="dash-tab-hint">上のボタンで表示を切り替えられます</span>
+      </div>
+
+      <div id="panel-kpi" class="tab-panel" role="tabpanel" aria-labelledby="tab-kpi" tabindex="0">
+        <!-- Area 1: KPI -->
+      <section class="panel" aria-labelledby="area1-heading">
+        <div class="panel-header">
+          <h2 class="panel-heading" id="area1-heading">重要指標（KPI）</h2>
+          <span class="panel-subnote">毎月給料日前に1か月分を一括処理</span>
+        </div>
+        <div class="kpi-grid" id="kpi-grid"></div>
+      </section>
+
+      <!-- Area 2: Charts + Step Breakdown Table -->
+      <section class="panel" aria-labelledby="area2-heading">
+        <div class="panel-header">
+          <h2 class="panel-heading" id="area2-heading">改善前後の比較グラフと工程別の詳細内訳（月次）</h2>
+        </div>
+        <div class="charts-grid">
+          <div class="chart-box">
+            <h3 class="chart-title">月次合計時間の比較（人の稼働 vs AI処理）</h3>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch swatch-before"></span>改善前（人の稼働）</span>
+              <span class="legend-item"><span class="legend-swatch swatch-after"></span>改善後（人の稼働）</span>
+              <span class="legend-item"><span class="legend-swatch swatch-ai"></span>AI処理（人は待機不要）</span>
+            </div>
+            <div class="chart-svg-wrap" id="total-chart-wrap" role="region" aria-label="月次合計時間の比較グラフ（横スクロール可）" tabindex="0"></div>
+          </div>
+
+          <div class="chart-box">
+            <h3 class="chart-title">工程別の人の稼働時間（改善前 vs 改善後）</h3>
+            <div class="chart-legend" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch swatch-before"></span>改善前（人）</span>
+              <span class="legend-item"><span class="legend-swatch swatch-after"></span>改善後（人）</span>
+              <span class="legend-item"><span class="legend-swatch swatch-ai"></span>AIへ移行</span>
+            </div>
+            <div class="chart-svg-wrap" id="step-chart-wrap" role="region" aria-label="工程別の人の稼働時間グラフ（横スクロール可）" tabindex="0"></div>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h3 class="sub-heading" id="table-heading">工程別の詳細内訳と新旧作業フロー（月50件）</h3>
+          <div class="flow-compare" id="flow-compare" role="group" aria-label="改善前と改善後の作業フロー対比"></div>
+          <div class="table-wrap" role="region" aria-label="工程別の詳細内訳表（横スクロール可）" tabindex="0">
+            <table class="breakdown-table">
+              <caption class="sr-only">工程別の所要時間および人の稼働差の内訳</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="col-step-name">工程</th>
+                  <th scope="col" class="col-basis">所要時間の算定目安</th>
+                  <th scope="col" class="num">改善前（人）</th>
+                  <th scope="col" class="num">改善後（人）</th>
+                  <th scope="col" class="num">AI処理</th>
+                  <th scope="col" class="num">人の稼働差</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+              <tfoot id="breakdown-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <div id="panel-wbs" class="tab-panel" role="tabpanel" aria-labelledby="tab-wbs" tabindex="0" hidden>
+        <!-- Area 3: Milestones Timeline -->
+      <section class="tier1-card" aria-labelledby="area3-heading">
+        <div class="t1-summary">
+          <div>
+            <div class="t1-head">
+              <h2 class="t1-label" id="area3-heading">マイルストーン（標準導入イメージ）</h2>
+              <span class="t1-pill">自社実践済み</span>
+            </div>
+            <div class="t1-kpi-wrap">
+              <div class="t1-kpi-box" id="ms-latest-date">約1か月</div>
+              <div>
+                <div class="t1-kpi-title" id="ms-total-title">全6タスク</div>
+                <div class="t1-kpi-sub" id="ms-summary-sub">2週間で開始・約1か月で測定</div>
+              </div>
+            </div>
+          </div>
+          <div class="t1-foot">
+            お客様案件として進める場合の標準進行イメージ（約1か月）をタイムラインで整理しました。<br>
+            各タスクや <strong>◆ マーカー</strong> をクリックすると、下の作業リスト該当行へ移動します。
+          </div>
+        </div>
+
+        <div class="tl-board" role="region" aria-label="標準導入イメージのタイムライン（開始〜約1か月間）">
+          <div class="tl-toolbar">
+            <div class="tl-filter-bar" id="tl-filter-bar" role="group" aria-label="種別フィルタ（タイムライン・作業リスト連動）"></div>
+            <span class="tl-count-label" id="tl-count-label" aria-live="polite">表示中: 6/6件</span>
+          </div>
+          <div class="tl-scroll-x">
+            <div class="tl-inner" id="tl-inner"></div>
+          </div>
+          <div class="tl-legend-bar">
+            <div class="tl-legend-items" id="tl-legend-items"></div>
+            <span class="panel-subnote">縦破線・帯は週単位の区切り（約2週間で開始・約1か月で初回測定）</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Area 4: WBS Task List -->
+      <section class="panel" id="wbs-list-section" aria-labelledby="area4-heading">
+        <div class="tier3-head">
+          <div>
+            <h2 class="panel-heading" id="area4-heading">作業リスト（標準導入イメージ）</h2>
+            <p class="tier3-sub">現場ヒアリングから約2週間でツール使用開始、約1か月で初回効果測定を行う6つのマイルストーン</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" role="region" aria-label="標準導入イメージの作業リスト表（横スクロール可）" tabindex="0">
+          <table class="wbs-table">
+            <caption class="sr-only">標準導入イメージの作業リスト（全6タスク）</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-title">作業項目</th>
+                <th scope="col" class="col-cat">種別</th>
+                <th scope="col" class="col-status">自社実績</th>
+                <th scope="col" class="col-stage">対象工程</th>
+                <th scope="col" class="col-done">実施時期（目安）</th>
+              </tr>
+            </thead>
+            <tbody id="wbs-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="tier3-foot">
+          <span id="list-legend-text">自社実践をもとに再構成した約1か月の標準導入イメージです。上のタイムラインから該当行へ直接移動できます。</span>
+          <span id="list-count-label">表示中: 6/6件</span>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <footer class="dash-footer">
+      <span>© 2026 Light Yield Co., Ltd.</span>
+      <span>外部への通信を行わない資料です</span>
+    </footer>
+  </div>
+
+  <script id="ly-dashboard-data" type="application/json">
+  {
+    "schemaVersion": "1.5",
+    "title": "証憑整理・会計仕訳 業務改善ダッシュボード",
+    "defaultVolume": 50,
+    "doubleEntryBeforePct": 100,
+    "doubleEntryAfterPct": 0,
+    "mission": {
+      "challengeTag": "課題",
+      "challengeTitle": "向き合う課題（改善前の悩み）",
+      "challengeBody": "毎月の領収書・証憑整理で、ファイル名と会計ソフトの双方に同じ内容を1件ずつ手入力する「二重入力」が発生し、毎月の事務作業に多くの時間がかかっていた。",
+      "goalTag": "施策のねらい",
+      "goalTitle": "目指す姿（今回の改善ゴール）",
+      "goalBody": "証憑リネームのAI化と仕訳登録のツール化（②③工程）を先行して実施し、二重入力をゼロにして月次の人の稼働時間を大幅に減らす。"
+    },
+    "steps": [
+      {
+        "id": "collect",
+        "label": "① 収集・ダウンロード",
+        "shortLabel": "① 収集・DL",
+        "targetType": "none",
+        "targetLabel": "",
+        "flowBefore": "紙を撮影し、Web明細を各画面から個別ダウンロード",
+        "flowAfter": "従来どおり（毎月給料日前にまとめて収集）",
+        "basis": "新旧とも 30秒/件",
+        "beforeSecPerItem": 30,
+        "afterHumanSecPerItem": 30,
+        "afterHumanSecPerMonth": 0,
+        "afterAiSecPerItem": 0,
+        "afterAiSecPerMonth": 0
+      },
+      {
+        "id": "rename",
+        "label": "② 証憑リネーム",
+        "shortLabel": "② リネーム",
+        "targetType": "target",
+        "targetLabel": "改善対象（AI化）",
+        "flowBefore": "1枚ずつ目視し、日付・科目・取引先・金額をファイル名へ手入力",
+        "flowAfter": "AIが一括で読み取り、統一ルールで自動リネーム（手入力ゼロ）",
+        "basis": "改善前 30秒/件 → 改善後 人0分・AI約5分/月",
+        "beforeSecPerItem": 30,
+        "afterHumanSecPerItem": 0,
+        "afterHumanSecPerMonth": 0,
+        "afterAiSecPerItem": 0,
+        "afterAiSecPerMonth": 300
+      },
+      {
+        "id": "register",
+        "label": "③ 台帳・会計への仕訳登録",
+        "shortLabel": "③ 仕訳登録",
+        "targetType": "target",
+        "targetLabel": "改善対象（ツール化）",
+        "flowBefore": "ファイル名と同じ内容を会計ソフトへ1件ずつ手動再入力",
+        "flowAfter": "補助ツールの1操作で台帳取込し、定例経費も含め会計ソフト取込用データを一括出力",
+        "basis": "改善前 30秒/件 → 改善後 一括出力 1分/月",
+        "beforeSecPerItem": 30,
+        "afterHumanSecPerItem": 0,
+        "afterHumanSecPerMonth": 60,
+        "afterAiSecPerItem": 0,
+        "afterAiSecPerMonth": 0
+      }
+    ],
+    "timelineRange": {
+      "unit": "day",
+      "startDay": 0,
+      "endDay": 31,
+      "summaryBox": "約1か月",
+      "summarySub": "2週間で開始・約1か月で測定",
+      "bands": [
+        { "key": "w1", "label": "第1週", "startDay": 0, "endDay": 7 },
+        { "key": "w2", "label": "第2週", "startDay": 7, "endDay": 14 },
+        { "key": "w3", "label": "第3週", "startDay": 14, "endDay": 21 },
+        { "key": "w4", "label": "第4週〜1か月", "startDay": 21, "endDay": 31 }
+      ]
+    },
+    "wbsCategories": [
+      {
+        "key": "discovery",
+        "label": "現状把握",
+        "markerColor": "#0017C1"
+      },
+      {
+        "key": "build",
+        "label": "設計・構築",
+        "markerColor": "#116136"
+      },
+      {
+        "key": "rollout",
+        "label": "導入・検証",
+        "markerColor": "#92400E"
+      }
+    ],
+    "wbsTasks": [
+      {
+        "id": "WBS-01",
+        "title": "現場ヒアリング・課題設定",
+        "summary": "現行の証憑整理〜会計登録の手順と詰まり箇所（二重入力・手作業リネーム）を整理",
+        "category": "discovery",
+        "stage": "全体・現状把握",
+        "day": 3,
+        "shortTiming": "3日目",
+        "timingLabel": "3日目（第1週）"
+      },
+      {
+        "id": "WBS-02",
+        "title": "KPI設定・現状ベースラインの合意",
+        "summary": "月次の人の稼働時間・二重入力率を評価指標に定め、改善前の基準値と目標を合意",
+        "category": "discovery",
+        "stage": "全体・KPI設計",
+        "day": 5,
+        "shortTiming": "5日目",
+        "timingLabel": "5日目（第1週）"
+      },
+      {
+        "id": "WBS-03",
+        "title": "対応方針検討・新業務フロー確定",
+        "summary": "フォルダ運用ルール・AI一括リネーム・会計ソフト取込用データ出力の役割分担を確定",
+        "category": "build",
+        "stage": "② リネーム・③ 仕訳登録",
+        "day": 8,
+        "shortTiming": "8日目",
+        "timingLabel": "8日目（第2週）"
+      },
+      {
+        "id": "WBS-04",
+        "title": "補助ツール作成・AI処理手順の整備",
+        "summary": "AIリネーム手順・台帳取込および会計ソフトのインポート用データ出力ツールを構築",
+        "category": "build",
+        "stage": "② リネーム・③ 仕訳登録",
+        "day": 12,
+        "shortTiming": "12日目",
+        "timingLabel": "12日目（第2週）"
+      },
+      {
+        "id": "WBS-05",
+        "title": "補助ツールの使用開始（現場適用）",
+        "summary": "実業務へ新フローと補助ツールを適用し、普段の証憑データで運用上の詰まりを確認",
+        "category": "rollout",
+        "stage": "全工程（運用確認）",
+        "day": 14,
+        "shortTiming": "14日目（約2週間）",
+        "timingLabel": "14日目（約2週間）"
+      },
+      {
+        "id": "WBS-06",
+        "title": "初回効果測定・振り返り",
+        "summary": "使用開始後の最初の月次処理で実測値を集計し、KPIの達成状況と運用上の気づきを確認",
+        "category": "rollout",
+        "stage": "全体・効果測定",
+        "day": 30,
+        "shortTiming": "30日目（約1か月）",
+        "timingLabel": "30日目（約1か月）"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const dataEl = document.getElementById('ly-dashboard-data');
+      const data = JSON.parse(dataEl.textContent);
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      const catMap = {};
+      data.wbsCategories.forEach(function (c) {
+        catMap[c.key] = c;
+      });
+
+      function fmtMin(val) {
+        return Math.round(val) + '分';
+      }
+
+      function fmtDiff(val) {
+        const rounded = Math.round(val);
+        if (rounded === 0) return '±0分';
+        return (rounded > 0 ? '+' : '') + rounded + '分';
+      }
+
+      function makeSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.keys(attrs).forEach(function (k) {
+          el.setAttribute(k, String(attrs[k]));
+        });
+        return el;
+      }
+
+      function makeDiamondSvg(color, size) {
+        const svg = makeSvgEl('svg', {
+          viewBox: '0 0 12 12',
+          width: size,
+          height: size,
+          'aria-hidden': 'true'
+        });
+        svg.appendChild(makeSvgEl('polygon', {
+          points: '6,1 11,6 6,11 1,6',
+          fill: color,
+          stroke: '#FFFFFF',
+          'stroke-width': 1
+        }));
+        return svg;
+      }
+
+      function computeMetrics(volume) {
+        let beforeHumanTotal = 0;
+        let afterHumanTotal = 0;
+        let afterAiTotal = 0;
+
+        const rows = data.steps.map(function (s) {
+          const beforeMin = (s.beforeSecPerItem * volume) / 60;
+          const afterHumanMin = (s.afterHumanSecPerItem * volume + (s.afterHumanSecPerMonth || 0)) / 60;
+          const afterAiMin = (s.afterAiSecPerItem * volume + (s.afterAiSecPerMonth || 0)) / 60;
+          const diffHumanMin = afterHumanMin - beforeMin;
+
+          beforeHumanTotal += beforeMin;
+          afterHumanTotal += afterHumanMin;
+          afterAiTotal += afterAiMin;
+
+          return {
+            id: s.id,
+            label: s.label,
+            shortLabel: s.shortLabel,
+            targetType: s.targetType,
+            basis: s.basis,
+            beforeMin: beforeMin,
+            afterHumanMin: afterHumanMin,
+            afterAiMin: afterAiMin,
+            diffHumanMin: diffHumanMin
+          };
+        });
+
+        const diffTotal = afterHumanTotal - beforeHumanTotal;
+        const cutPct = beforeHumanTotal > 0 ? (-diffTotal / beforeHumanTotal) * 100 : 0;
+        const monthlySavedMin = Math.max(0, Math.round(-diffTotal));
+        const annualSavedMin = monthlySavedMin * 12;
+        const annualSavedHoursApprox = Math.round(annualSavedMin / 60);
+        const annualSavedH = Math.floor(annualSavedMin / 60);
+        const annualSavedM = annualSavedMin % 60;
+        const annualVolume = volume * 12;
+
+        return {
+          volume: volume,
+          rows: rows,
+          beforeHumanTotal: beforeHumanTotal,
+          afterHumanTotal: afterHumanTotal,
+          afterAiTotal: afterAiTotal,
+          diffTotal: diffTotal,
+          cutPct: cutPct,
+          monthlySavedMin: monthlySavedMin,
+          annualSavedMin: annualSavedMin,
+          annualSavedHoursApprox: annualSavedHoursApprox,
+          annualSavedH: annualSavedH,
+          annualSavedM: annualSavedM,
+          annualVolume: annualVolume
+        };
+      }
+
+      function renderKpis(m) {
+        const grid = document.getElementById('kpi-grid');
+        grid.innerHTML = '';
+
+        const cards = [
+          {
+            cls: 'kpi-slate',
+            label: '月間の対象証憑件数',
+            value: m.volume + '件',
+            delta: '',
+            meta: '直近の月平均（約51件）をもとに、月' + m.volume + '件で試算（年間 ' + m.annualVolume + '件目安）'
+          },
+          {
+            cls: 'kpi-blue',
+            label: '月次の人の稼働時間',
+            value: fmtMin(m.afterHumanTotal),
+            delta: m.cutPct.toFixed(1) + '% 削減',
+            meta: '改善前 ' + fmtMin(m.beforeHumanTotal) + ' ／ 差 ' + fmtDiff(m.diffTotal) + '（別途 AI処理 ' + fmtMin(m.afterAiTotal) + '）'
+          },
+          {
+            cls: 'kpi-green',
+            label: '二重入力の発生率',
+            value: data.doubleEntryAfterPct + '%',
+            delta: '目標 ' + data.doubleEntryAfterPct + '% 達成',
+            meta: '改善前 ' + data.doubleEntryBeforePct + '%（ファイル名と会計仕訳への重複手入力を解消）'
+          },
+          {
+            cls: 'kpi-navy',
+            label: '年間削減時間（目安）',
+            value: '約' + m.annualSavedHoursApprox + '時間',
+            delta: '月' + m.monthlySavedMin + '分 × 12か月',
+            meta: '年間 ' + m.annualSavedH + '時間' + (m.annualSavedM > 0 ? m.annualSavedM + '分' : '') + '（' + m.annualSavedMin + '分）の人の稼働を削減'
+          }
+        ];
+
+        cards.forEach(function (c) {
+          const card = document.createElement('article');
+          card.className = 'kpi-card ' + c.cls;
+
+          const label = document.createElement('h3');
+          label.className = 'kpi-label';
+          label.textContent = c.label;
+
+          const valRow = document.createElement('div');
+          valRow.className = 'kpi-value-row';
+
+          const val = document.createElement('span');
+          val.className = 'kpi-value';
+          val.textContent = c.value;
+          valRow.appendChild(val);
+
+          if (c.delta) {
+            const delta = document.createElement('span');
+            delta.className = 'kpi-delta';
+            delta.textContent = c.delta;
+            valRow.appendChild(delta);
+          }
+
+          const meta = document.createElement('p');
+          meta.className = 'kpi-meta';
+          meta.textContent = c.meta;
+
+          card.appendChild(label);
+          card.appendChild(valRow);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        });
+      }
+
+      function addHatchPattern(svg, id) {
+        const defs = makeSvgEl('defs', {});
+        const pat = makeSvgEl('pattern', {
+          id: id,
+          width: 8,
+          height: 8,
+          patternUnits: 'userSpaceOnUse',
+          patternTransform: 'rotate(45)'
+        });
+        pat.appendChild(makeSvgEl('rect', { width: 8, height: 8, fill: '#E0E7FF' }));
+        pat.appendChild(makeSvgEl('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#60A5FA', 'stroke-width': 3 }));
+        defs.appendChild(pat);
+        svg.appendChild(defs);
+      }
+
+      function niceMax(val) {
+        if (val <= 30) return 30;
+        if (val <= 50) return 50;
+        if (val <= 60) return 60;
+        if (val <= 80) return 80;
+        if (val <= 100) return 100;
+        if (val <= 120) return 120;
+        return Math.ceil(val / 20) * 20;
+      }
+
+      function renderTotalChart(m) {
+        const wrap = document.getElementById('total-chart-wrap');
+        wrap.innerHTML = '';
+
+        const W = 380;
+        const H = 232;
+        const padL = 52;
+        const padR = 20;
+        const padT = 30;
+        const padB = 44;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const baseY = padT + plotH;
+
+        const maxVal = niceMax(Math.max(m.beforeHumanTotal, m.afterHumanTotal + m.afterAiTotal));
+        const yOf = function (v) { return baseY - (v / maxVal) * plotH; };
+
+        const svg = makeSvgEl('svg', {
+          viewBox: '0 0 ' + W + ' ' + H,
+          role: 'img',
+          'aria-label': '月次合計時間の比較グラフ。改善前の人の稼働は' + fmtMin(m.beforeHumanTotal) + '、改善後は人の稼働が' + fmtMin(m.afterHumanTotal) + '、AI処理が' + fmtMin(m.afterAiTotal) + '。'
+        });
+        addHatchPattern(svg, 'ai-hatch-total');
+
+        [0, maxVal / 2, maxVal].forEach(function (tick) {
+          const y = yOf(tick);
+          svg.appendChild(makeSvgEl('line', {
+            x1: padL, y1: y, x2: W - padR, y2: y,
+            stroke: tick === 0 ? '#475569' : '#CBD5E1',
+            'stroke-width': tick === 0 ? 1.4 : 1,
+            'stroke-dasharray': tick === 0 ? '' : '3,3'
+          }));
+          const t = makeSvgEl('text', {
+            x: padL - 8, y: y + 4,
+            'text-anchor': 'end',
+            'font-size': 11,
+            fill: '#334155',
+            'font-family': 'inherit'
+          });
+          t.textContent = Math.round(tick) + '分';
+          svg.appendChild(t);
+        });
+
+        svg.appendChild(makeSvgEl('line', {
+          x1: padL, y1: padT - 4, x2: padL, y2: baseY,
+          stroke: '#475569', 'stroke-width': 1.4
+        }));
+
+        const barW = 72;
+        const x1 = padL + plotW * 0.28 - barW / 2;
+        const x2 = padL + plotW * 0.72 - barW / 2;
+
+        const hBefore = baseY - yOf(m.beforeHumanTotal);
+        svg.appendChild(makeSvgEl('rect', {
+          x: x1, y: yOf(m.beforeHumanTotal), width: barW, height: hBefore,
+          rx: 3, fill: '#CBD5E1', stroke: '#475569', 'stroke-width': 1.2
+        }));
+        const lblBefore = makeSvgEl('text', {
+          x: x1 + barW / 2, y: yOf(m.beforeHumanTotal) - 7,
+          'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1A1A1C'
+        });
+        lblBefore.textContent = fmtMin(m.beforeHumanTotal);
+        svg.appendChild(lblBefore);
+
+        const capBefore = makeSvgEl('text', {
+          x: x1 + barW / 2, y: baseY + 20,
+          'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1A1A1C'
+        });
+        capBefore.textContent = '改善前';
+        svg.appendChild(capBefore);
+
+        const subBefore = makeSvgEl('text', {
+          x: x1 + barW / 2, y: baseY + 36,
+          'text-anchor': 'middle', 'font-size': 11, fill: '#595959'
+        });
+        subBefore.textContent = 'すべて手作業';
+        svg.appendChild(subBefore);
+
+        const hAfterHuman = baseY - yOf(m.afterHumanTotal);
+        const hAfterAi = yOf(m.afterHumanTotal) - yOf(m.afterHumanTotal + m.afterAiTotal);
+
+        svg.appendChild(makeSvgEl('rect', {
+          x: x2, y: yOf(m.afterHumanTotal), width: barW, height: hAfterHuman,
+          rx: 2, fill: '#0017C1', stroke: '#000060', 'stroke-width': 1.2
+        }));
+        svg.appendChild(makeSvgEl('rect', {
+          x: x2, y: yOf(m.afterHumanTotal + m.afterAiTotal), width: barW, height: hAfterAi,
+          rx: 2, fill: 'url(#ai-hatch-total)', stroke: '#3460FB', 'stroke-width': 1.2
+        }));
+
+        const lblAfterTop = makeSvgEl('text', {
+          x: x2 + barW / 2, y: yOf(m.afterHumanTotal + m.afterAiTotal) - 7,
+          'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#334155'
+        });
+        lblAfterTop.textContent = 'AI ' + fmtMin(m.afterAiTotal);
+        svg.appendChild(lblAfterTop);
+
+        if (hAfterHuman >= 18) {
+          const lblAfterHuman = makeSvgEl('text', {
+            x: x2 + barW / 2, y: yOf(m.afterHumanTotal) + hAfterHuman / 2 + 4,
+            'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#FFFFFF'
+          });
+          lblAfterHuman.textContent = '人 ' + fmtMin(m.afterHumanTotal);
+          svg.appendChild(lblAfterHuman);
+        }
+
+        const capAfter = makeSvgEl('text', {
+          x: x2 + barW / 2, y: baseY + 20,
+          'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0017C1'
+        });
+        capAfter.textContent = '改善後';
+        svg.appendChild(capAfter);
+
+        const subAfter = makeSvgEl('text', {
+          x: x2 + barW / 2, y: baseY + 36,
+          'text-anchor': 'middle', 'font-size': 11, fill: '#595959'
+        });
+        subAfter.textContent = '一部AI化';
+        svg.appendChild(subAfter);
+
+        wrap.appendChild(svg);
+      }
+
+      function renderStepChart(m) {
+        const wrap = document.getElementById('step-chart-wrap');
+        wrap.innerHTML = '';
+
+        const W = 500;
+        const H = 232;
+        const padL = 52;
+        const padR = 16;
+        const padT = 32;
+        const padB = 44;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const baseY = padT + plotH;
+
+        const maxStep = Math.max.apply(null, m.rows.map(function (r) {
+          return Math.max(r.beforeMin, r.afterHumanMin, r.afterAiMin);
+        }));
+        const maxVal = niceMax(maxStep);
+        const yOf = function (v) { return baseY - (v / maxVal) * plotH; };
+
+        const svg = makeSvgEl('svg', {
+          viewBox: '0 0 ' + W + ' ' + H,
+          role: 'img',
+          'aria-label': '工程別の人の稼働時間比較グラフ。' + m.rows.map(function (r) {
+            return r.shortLabel + 'は改善前' + fmtMin(r.beforeMin) + 'から改善後' + fmtMin(r.afterHumanMin) + (r.afterAiMin > 0 ? '（AI処理 ' + fmtMin(r.afterAiMin) + '）' : '');
+          }).join('、') + '。'
+        });
+        addHatchPattern(svg, 'ai-hatch-step');
+
+        [0, maxVal / 2, maxVal].forEach(function (tick) {
+          const y = yOf(tick);
+          svg.appendChild(makeSvgEl('line', {
+            x1: padL, y1: y, x2: W - padR, y2: y,
+            stroke: tick === 0 ? '#475569' : '#CBD5E1',
+            'stroke-width': tick === 0 ? 1.4 : 1,
+            'stroke-dasharray': tick === 0 ? '' : '3,3'
+          }));
+          const t = makeSvgEl('text', {
+            x: padL - 8, y: y + 4,
+            'text-anchor': 'end',
+            'font-size': 11,
+            fill: '#334155'
+          });
+          t.textContent = Math.round(tick) + '分';
+          svg.appendChild(t);
+        });
+
+        svg.appendChild(makeSvgEl('line', {
+          x1: padL, y1: padT - 4, x2: padL, y2: baseY,
+          stroke: '#475569', 'stroke-width': 1.4
+        }));
+
+        const groupW = plotW / m.rows.length;
+        const barW = 38;
+        const gap = 8;
+
+        m.rows.forEach(function (r, idx) {
+          const cx = padL + groupW * (idx + 0.5);
+          const xBefore = cx - barW - gap / 2;
+          const xAfter = cx + gap / 2;
+
+          const hb = baseY - yOf(r.beforeMin);
+          svg.appendChild(makeSvgEl('rect', {
+            x: xBefore, y: yOf(r.beforeMin), width: barW, height: hb,
+            rx: 2, fill: '#CBD5E1', stroke: '#475569', 'stroke-width': 1.2
+          }));
+          const tb = makeSvgEl('text', {
+            x: xBefore + barW / 2, y: yOf(r.beforeMin) - 6,
+            'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#1A1A1C'
+          });
+          tb.textContent = fmtMin(r.beforeMin);
+          svg.appendChild(tb);
+
+          if (r.afterHumanMin <= 0.01 && r.afterAiMin > 0) {
+            const hai = Math.max(4, baseY - yOf(r.afterAiMin));
+            svg.appendChild(makeSvgEl('rect', {
+              x: xAfter, y: baseY - hai, width: barW, height: hai,
+              rx: 2, fill: 'url(#ai-hatch-step)', stroke: '#3460FB', 'stroke-width': 1.2,
+              'stroke-dasharray': '4,2'
+            }));
+            const ta = makeSvgEl('text', {
+              x: xAfter + barW / 2, y: baseY - hai - 20,
+              'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0017C1'
+            });
+            ta.textContent = '人 0分';
+            svg.appendChild(ta);
+
+            const taiTop = makeSvgEl('text', {
+              x: xAfter + barW / 2, y: baseY - hai - 6,
+              'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#334155'
+            });
+            taiTop.textContent = 'AI ' + fmtMin(r.afterAiMin);
+            svg.appendChild(taiTop);
+
+            if (hai >= 18) {
+              const tai = makeSvgEl('text', {
+                x: xAfter + barW / 2, y: baseY - hai / 2 + 4,
+                'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#000060'
+              });
+              tai.textContent = 'AI';
+              svg.appendChild(tai);
+            }
+          } else {
+            const ha = Math.max(3, baseY - yOf(r.afterHumanMin));
+            svg.appendChild(makeSvgEl('rect', {
+              x: xAfter, y: baseY - ha, width: barW, height: ha,
+              rx: 2, fill: '#0017C1', stroke: '#000060', 'stroke-width': 1.2
+            }));
+            const ta = makeSvgEl('text', {
+              x: xAfter + barW / 2, y: baseY - ha - 6,
+              'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0017C1'
+            });
+            ta.textContent = fmtMin(r.afterHumanMin);
+            svg.appendChild(ta);
+          }
+
+          const gl = makeSvgEl('text', {
+            x: cx, y: baseY + 20,
+            'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1A1A1C'
+          });
+          gl.textContent = r.shortLabel;
+          svg.appendChild(gl);
+
+          const gsub = makeSvgEl('text', {
+            x: cx, y: baseY + 36,
+            'text-anchor': 'middle', 'font-size': 11,
+            fill: r.diffHumanMin < -0.05 ? '#116136' : '#595959',
+            'font-weight': r.diffHumanMin < -0.05 ? 700 : 400
+          });
+          gsub.textContent = r.diffHumanMin < -0.05 ? fmtDiff(r.diffHumanMin) : '変化なし';
+          svg.appendChild(gsub);
+        });
+
+        wrap.appendChild(svg);
+      }
+
+      function renderMission() {
+        const grid = document.getElementById('mission-grid');
+        grid.innerHTML = '';
+
+        const items = [
+          {
+            cls: 'mission-challenge',
+            tag: data.mission.challengeTag,
+            title: data.mission.challengeTitle,
+            body: data.mission.challengeBody
+          },
+          {
+            cls: 'mission-goal',
+            tag: data.mission.goalTag,
+            title: data.mission.goalTitle,
+            body: data.mission.goalBody
+          }
+        ];
+
+        items.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'mission-card ' + item.cls;
+
+          const head = document.createElement('div');
+          head.className = 'mission-head';
+
+          const tag = document.createElement('span');
+          tag.className = 'mission-tag';
+          tag.textContent = item.tag;
+
+          const title = document.createElement('h3');
+          title.className = 'mission-title';
+          title.textContent = item.title;
+
+          const body = document.createElement('p');
+          body.className = 'mission-body';
+          body.textContent = item.body;
+
+          head.appendChild(tag);
+          head.appendChild(title);
+          card.appendChild(head);
+          card.appendChild(body);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderFlowCompare() {
+        const wrap = document.getElementById('flow-compare');
+        wrap.innerHTML = '';
+
+        const lanes = [
+          {
+            cls: 'flow-lane',
+            name: '改善前のフロー',
+            sub: 'すべて手作業・二重入力',
+            isAfter: false
+          },
+          {
+            cls: 'flow-lane flow-lane-after',
+            name: '改善後のフロー',
+            sub: '②③を改善・二重入力0%',
+            isAfter: true
+          }
+        ];
+
+        lanes.forEach(function (laneDef) {
+          const lane = document.createElement('div');
+          lane.className = laneDef.cls;
+
+          const label = document.createElement('div');
+          label.className = 'flow-lane-label';
+          const lname = document.createElement('div');
+          lname.className = 'flow-lane-name';
+          lname.textContent = laneDef.name;
+          const lsub = document.createElement('div');
+          lsub.className = 'flow-lane-sub';
+          lsub.textContent = laneDef.sub;
+          label.appendChild(lname);
+          label.appendChild(lsub);
+
+          const stepsWrap = document.createElement('ol');
+          stepsWrap.className = 'flow-steps';
+
+          data.steps.forEach(function (s, idx) {
+            const box = document.createElement('li');
+            let boxCls = 'flow-step';
+            if (laneDef.isAfter && s.targetType === 'target') {
+              boxCls += ' flow-step-target';
+            }
+            box.className = boxCls;
+
+            if (idx > 0) {
+              const arr = document.createElement('span');
+              arr.className = 'flow-arrow';
+              arr.setAttribute('aria-hidden', 'true');
+              arr.textContent = '→';
+              box.appendChild(arr);
+            }
+
+            const top = document.createElement('div');
+            top.className = 'flow-step-top';
+
+            const stitle = document.createElement('span');
+            stitle.className = 'flow-step-title';
+            stitle.textContent = s.shortLabel;
+            top.appendChild(stitle);
+
+            if (laneDef.isAfter && s.targetType === 'target') {
+              const badge = document.createElement('span');
+              badge.className = 'target-badge target-badge-active';
+              badge.textContent = s.targetLabel;
+              top.appendChild(badge);
+            }
+
+            const desc = document.createElement('div');
+            desc.className = 'flow-step-desc';
+            desc.textContent = laneDef.isAfter ? s.flowAfter : s.flowBefore;
+
+            box.appendChild(top);
+            box.appendChild(desc);
+            stepsWrap.appendChild(box);
+          });
+
+          lane.appendChild(label);
+          lane.appendChild(stepsWrap);
+          wrap.appendChild(lane);
+        });
+      }
+
+      function renderTable(m) {
+        const heading = document.getElementById('table-heading');
+        heading.textContent = '工程別の詳細内訳と新旧作業フロー（月' + m.volume + '件）';
+
+        const tbody = document.getElementById('breakdown-tbody');
+        const tfoot = document.getElementById('breakdown-tfoot');
+        tbody.innerHTML = '';
+        tfoot.innerHTML = '';
+
+        m.rows.forEach(function (r) {
+          const tr = document.createElement('tr');
+          if (r.targetType === 'target') {
+            tr.className = 'is-target-row';
+          }
+
+          const tdName = document.createElement('th');
+          tdName.setAttribute('scope', 'row');
+          const nameRow = document.createElement('div');
+          nameRow.className = 'step-name-row';
+          const nameText = document.createElement('span');
+          nameText.textContent = r.label;
+          nameRow.appendChild(nameText);
+
+          if (r.targetType === 'target') {
+            const badge = document.createElement('span');
+            badge.className = 'target-badge target-badge-active';
+            badge.textContent = '改善対象';
+            nameRow.appendChild(badge);
+          }
+          tdName.appendChild(nameRow);
+
+          const tdBasis = document.createElement('td');
+          tdBasis.className = 'col-basis';
+          tdBasis.textContent = r.basis;
+
+          const tdBefore = document.createElement('td');
+          tdBefore.className = 'num';
+          tdBefore.textContent = fmtMin(r.beforeMin);
+
+          const tdAfter = document.createElement('td');
+          tdAfter.className = 'num';
+          tdAfter.textContent = fmtMin(r.afterHumanMin);
+
+          const tdAi = document.createElement('td');
+          tdAi.className = 'num';
+          tdAi.textContent = r.afterAiMin > 0 ? fmtMin(r.afterAiMin) : '—';
+
+          const tdDiff = document.createElement('td');
+          tdDiff.className = 'num ' + (r.diffHumanMin < -0.05 ? 'diff-good' : 'diff-flat');
+          tdDiff.textContent = fmtDiff(r.diffHumanMin);
+
+          tr.appendChild(tdName);
+          tr.appendChild(tdBasis);
+          tr.appendChild(tdBefore);
+          tr.appendChild(tdAfter);
+          tr.appendChild(tdAi);
+          tr.appendChild(tdDiff);
+          tbody.appendChild(tr);
+        });
+
+        const totalTr = document.createElement('tr');
+        const tdTLabel = document.createElement('th');
+        tdTLabel.colSpan = 2;
+        tdTLabel.setAttribute('scope', 'row');
+        tdTLabel.textContent = '合計';
+
+        const tdTBefore = document.createElement('td');
+        tdTBefore.className = 'num';
+        tdTBefore.textContent = fmtMin(m.beforeHumanTotal);
+
+        const tdTAfter = document.createElement('td');
+        tdTAfter.className = 'num';
+        tdTAfter.textContent = fmtMin(m.afterHumanTotal);
+
+        const tdTAi = document.createElement('td');
+        tdTAi.className = 'num';
+        tdTAi.textContent = fmtMin(m.afterAiTotal);
+
+        const tdTDiff = document.createElement('td');
+        tdTDiff.className = 'num diff-good';
+        tdTDiff.textContent = fmtDiff(m.diffTotal) + '（-' + m.cutPct.toFixed(1) + '%）';
+
+        totalTr.appendChild(tdTLabel);
+        totalTr.appendChild(tdTBefore);
+        totalTr.appendChild(tdTAfter);
+        totalTr.appendChild(tdTAi);
+        totalTr.appendChild(tdTDiff);
+        tfoot.appendChild(totalTr);
+      }
+
+      /* Area 3: Milestone Timeline */
+      let highlightTimer = null;
+
+      function notifyParentHeight() {
+        if (!window.parent || window.parent === window) return;
+        requestAnimationFrame(function () {
+          try {
+            window.parent.postMessage({
+              type: 'ly-dashboard-height',
+              lyHeight: document.documentElement.scrollHeight
+            }, '*');
+          } catch (e) {
+            /* ignore postMessage restrictions */
+          }
+        });
+      }
+
+      function countByCat() {
+        const counts = {};
+        data.wbsCategories.forEach(function (c) { counts[c.key] = 0; });
+        data.wbsTasks.forEach(function (t) {
+          counts[t.category] = (counts[t.category] || 0) + 1;
+        });
+        return counts;
+      }
+
+      function jumpToTask(taskId) {
+        const target = document.getElementById('task-row-' + taskId);
+        if (!target) return;
+
+        // Ensure visible if filtered out
+        if (target.classList.contains('is-filtered-out')) {
+          applyWbsFilter('all');
+        }
+
+        document.querySelectorAll('.wbs-row.is-highlighted').forEach(function (r) {
+          r.classList.remove('is-highlighted');
+        });
+        target.classList.add('is-highlighted');
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const rect = target.getBoundingClientRect();
+        const isEmbedded = Boolean(window.parent && window.parent !== window);
+        if (isEmbedded && document.documentElement.scrollHeight <= window.innerHeight + 2) {
+          try {
+            window.parent.postMessage({
+              type: 'ly-dashboard-scroll',
+              top: Math.max(0, Math.round(rect.top + window.scrollY)),
+              behavior: reduceMotion ? 'auto' : 'smooth'
+            }, '*');
+          } catch (e) {
+            /* ignore postMessage restrictions */
+          }
+        } else {
+          const targetTop = Math.max(0, rect.top + window.scrollY - (window.innerHeight / 2) + (rect.height / 2));
+          window.scrollTo({ top: targetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        target.focus({ preventScroll: true });
+
+        if (highlightTimer) clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(function () {
+          target.classList.remove('is-highlighted');
+        }, 2800);
+      }
+
+      function buildFilterButtons(container, activeCls, onClick) {
+        const counts = countByCat();
+        container.innerHTML = '';
+
+        const defs = [{ key: 'all', label: 'すべて (' + data.wbsTasks.length + ')' }];
+        data.wbsCategories.forEach(function (c) {
+          defs.push({ key: c.key, label: c.label + ' (' + (counts[c.key] || 0) + ')' });
+        });
+
+        defs.forEach(function (d) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = activeCls + (d.key === 'all' ? ' is-active' : '');
+          btn.setAttribute('data-filter', d.key);
+          btn.setAttribute('aria-pressed', d.key === 'all' ? 'true' : 'false');
+          btn.textContent = d.label;
+          btn.addEventListener('click', function () {
+            onClick(d.key);
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function applyWbsFilter(filterKey) {
+        document.querySelectorAll('#tl-filter-bar .tl-filter-btn').forEach(function (btn) {
+          const isActive = btn.getAttribute('data-filter') === filterKey;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+
+        let shown = 0;
+        document.querySelectorAll('#tl-inner .tl-row').forEach(function (row) {
+          const match = filterKey === 'all' || row.getAttribute('data-cat') === filterKey;
+          row.classList.toggle('is-filtered-out', !match);
+          if (match) shown += 1;
+        });
+
+        document.querySelectorAll('#wbs-tbody .wbs-row').forEach(function (row) {
+          const match = filterKey === 'all' || row.getAttribute('data-cat') === filterKey;
+          row.classList.toggle('is-filtered-out', !match);
+        });
+
+        const countText = '表示中: ' + shown + '/' + data.wbsTasks.length + '件';
+        document.getElementById('tl-count-label').textContent = countText;
+        document.getElementById('list-count-label').textContent = countText;
+        notifyParentHeight();
+      }
+
+      function renderTimeline() {
+        const startDay = data.timelineRange.startDay;
+        const endDay = data.timelineRange.endDay;
+        const span = Math.max(1, endDay - startDay);
+        const pctOf = function (day) {
+          return Math.max(0, Math.min(100, ((day - startDay) / span) * 100));
+        };
+
+        document.getElementById('ms-latest-date').textContent = data.timelineRange.summaryBox;
+        document.getElementById('ms-total-title').textContent = '全' + data.wbsTasks.length + 'タスク';
+        document.getElementById('ms-summary-sub').textContent = data.timelineRange.summarySub;
+
+        buildFilterButtons(document.getElementById('tl-filter-bar'), 'tl-filter-btn', applyWbsFilter);
+
+        const inner = document.getElementById('tl-inner');
+        inner.innerHTML = '';
+
+        // Header
+        const hdr = document.createElement('div');
+        hdr.className = 'tl-header';
+
+        const hdrLabel = document.createElement('div');
+        hdrLabel.className = 'tl-header-label';
+        hdrLabel.textContent = 'マイルストーン / タスク名';
+
+        const hdrPlot = document.createElement('div');
+        hdrPlot.className = 'tl-header-plot';
+        const hdrPlotInner = document.createElement('div');
+        hdrPlotInner.className = 'tl-plot-inner';
+
+        data.timelineRange.bands.forEach(function (b, idx) {
+          const left = pctOf(b.startDay);
+          const right = pctOf(b.endDay);
+          const width = right - left;
+
+          const band = document.createElement('div');
+          band.className = 'tl-month-band' + (idx % 2 === 1 ? ' tl-month-band-alt' : '');
+          band.style.left = left.toFixed(3) + '%';
+          band.style.width = width.toFixed(3) + '%';
+          hdrPlotInner.appendChild(band);
+
+          if (idx > 0) {
+            const sep = document.createElement('div');
+            sep.className = 'tl-month-sep';
+            sep.style.left = left.toFixed(3) + '%';
+            hdrPlotInner.appendChild(sep);
+          }
+
+          const lbl = document.createElement('span');
+          lbl.className = 'tl-month-label';
+          lbl.style.left = (left + width / 2).toFixed(3) + '%';
+          lbl.textContent = b.label;
+          hdrPlotInner.appendChild(lbl);
+        });
+
+        hdrPlot.appendChild(hdrPlotInner);
+        hdr.appendChild(hdrLabel);
+        hdr.appendChild(hdrPlot);
+        inner.appendChild(hdr);
+
+        // Rows Wrap + Background Grid
+        const rowsWrap = document.createElement('div');
+        rowsWrap.className = 'tl-rows-wrap';
+
+        const gridBg = document.createElement('div');
+        gridBg.className = 'tl-grid-bg';
+        const gridBgInner = document.createElement('div');
+        gridBgInner.className = 'tl-plot-inner';
+
+        data.timelineRange.bands.forEach(function (b, idx) {
+          const left = pctOf(b.startDay);
+          const right = pctOf(b.endDay);
+          const band = document.createElement('div');
+          band.className = 'tl-month-band' + (idx % 2 === 1 ? ' tl-month-band-alt' : '');
+          band.style.left = left.toFixed(3) + '%';
+          band.style.width = (right - left).toFixed(3) + '%';
+          gridBgInner.appendChild(band);
+
+          if (idx > 0) {
+            const sep = document.createElement('div');
+            sep.className = 'tl-month-sep';
+            sep.style.left = left.toFixed(3) + '%';
+            gridBgInner.appendChild(sep);
+          }
+        });
+        gridBg.appendChild(gridBgInner);
+        rowsWrap.appendChild(gridBg);
+
+        // Task Rows (WBS-01..WBS-06)
+        data.wbsTasks.forEach(function (t) {
+          const cat = catMap[t.category] || { markerColor: '#0017C1', label: t.category };
+          const pct = pctOf(t.day);
+          const placeLeft = pct > 75;
+
+          const row = document.createElement('div');
+          row.className = 'tl-row';
+          row.setAttribute('data-cat', t.category);
+
+          const labelCell = document.createElement('div');
+          labelCell.className = 'tl-row-label';
+
+          const rowLink = document.createElement('a');
+          rowLink.className = 'tl-row-link';
+          rowLink.href = '#task-row-' + t.id;
+          rowLink.title = t.id + ' ' + t.title + '（目安: ' + t.timingLabel + '）';
+          rowLink.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            jumpToTask(t.id);
+          });
+
+          const icon = document.createElement('span');
+          icon.className = 'tl-row-icon';
+          icon.appendChild(makeDiamondSvg(cat.markerColor, 11));
+
+          const txt = document.createElement('span');
+          txt.className = 'tl-row-text';
+
+          const ref = document.createElement('span');
+          ref.className = 'tl-row-ref';
+          ref.textContent = t.id;
+
+          const nm = document.createElement('span');
+          nm.className = 'tl-row-name';
+          nm.textContent = t.title;
+
+          txt.appendChild(ref);
+          txt.appendChild(nm);
+          rowLink.appendChild(icon);
+          rowLink.appendChild(txt);
+          labelCell.appendChild(rowLink);
+
+          const plotCell = document.createElement('div');
+          plotCell.className = 'tl-row-plot';
+          const plotInner = document.createElement('div');
+          plotInner.className = 'tl-plot-inner';
+
+          const track = document.createElement('div');
+          track.className = 'tl-track-line';
+          plotInner.appendChild(track);
+
+          const marker = document.createElement('a');
+          marker.className = 'tl-marker';
+          marker.href = '#task-row-' + t.id;
+          marker.style.left = pct.toFixed(3) + '%';
+          marker.setAttribute('tabindex', '-1');
+          marker.setAttribute('aria-hidden', 'true');
+          marker.appendChild(makeDiamondSvg(cat.markerColor, 13));
+          marker.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            jumpToTask(t.id);
+          });
+
+          const dateTag = document.createElement('span');
+          dateTag.className = 'tl-date-tag' + (placeLeft ? ' tl-date-tag-left' : '');
+          dateTag.textContent = t.shortTiming;
+          marker.appendChild(dateTag);
+
+          plotInner.appendChild(marker);
+          plotCell.appendChild(plotInner);
+
+          row.appendChild(labelCell);
+          row.appendChild(plotCell);
+          rowsWrap.appendChild(row);
+        });
+
+        inner.appendChild(rowsWrap);
+
+        // Legend Bar
+        const legend = document.getElementById('tl-legend-items');
+        legend.innerHTML = '';
+        data.wbsCategories.forEach(function (c) {
+          const item = document.createElement('span');
+          item.className = 'tl-legend-item';
+          item.appendChild(makeDiamondSvg(c.markerColor, 11));
+          const span = document.createElement('span');
+          span.textContent = c.label + '（標準マイルストーン）';
+          item.appendChild(span);
+          legend.appendChild(item);
+        });
+      }
+
+      /* Area 4: WBS Task List */
+      function renderWbsList() {
+        const tbody = document.getElementById('wbs-tbody');
+        tbody.innerHTML = '';
+
+        data.wbsTasks.forEach(function (t) {
+          const cat = catMap[t.category] || { label: t.category };
+
+          const tr = document.createElement('tr');
+          tr.id = 'task-row-' + t.id;
+          tr.className = 'wbs-row';
+          tr.setAttribute('data-cat', t.category);
+          tr.setAttribute('tabindex', '-1');
+
+          const tdTitle = document.createElement('th');
+          tdTitle.setAttribute('scope', 'row');
+          tdTitle.className = 'col-title';
+          const ref = document.createElement('div');
+          ref.className = 'proj-ref';
+          ref.textContent = t.id;
+          const nm = document.createElement('div');
+          nm.className = 'proj-name';
+          nm.textContent = t.title;
+          const desc = document.createElement('div');
+          desc.className = 'proj-desc';
+          desc.textContent = t.summary;
+          tdTitle.appendChild(ref);
+          tdTitle.appendChild(nm);
+          tdTitle.appendChild(desc);
+
+          const tdCat = document.createElement('td');
+          tdCat.className = 'col-cat';
+          const pill = document.createElement('span');
+          pill.className = 'cat-pill cat-' + t.category;
+          pill.textContent = cat.label;
+          tdCat.appendChild(pill);
+
+          const tdStatus = document.createElement('td');
+          tdStatus.className = 'col-status';
+          const st = document.createElement('span');
+          st.className = 'status-pill';
+          st.textContent = '自社実施済み';
+          tdStatus.appendChild(st);
+
+          const tdStage = document.createElement('td');
+          tdStage.className = 'col-stage';
+          tdStage.textContent = t.stage;
+
+          const tdDone = document.createElement('td');
+          tdDone.className = 'col-done';
+          const dt = document.createElement('span');
+          dt.className = 'done-dt';
+          dt.textContent = t.timingLabel;
+          tdDone.appendChild(dt);
+
+          tr.appendChild(tdTitle);
+          tr.appendChild(tdCat);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdStage);
+          tr.appendChild(tdDone);
+          tbody.appendChild(tr);
+        });
+      }
+
+      const tabButtons = Array.prototype.slice.call(document.querySelectorAll('.dash-tab'));
+      const tabPanels = {
+        kpi: document.getElementById('panel-kpi'),
+        wbs: document.getElementById('panel-wbs')
+      };
+
+      function activateTab(tabKey, moveFocus, updateHash) {
+        const targetKey = Object.prototype.hasOwnProperty.call(tabPanels, tabKey) ? tabKey : 'kpi';
+        tabButtons.forEach(function (btn) {
+          const isActive = btn.getAttribute('data-tab') === targetKey;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.setAttribute('tabindex', isActive ? '0' : '-1');
+          if (isActive && moveFocus) {
+            btn.focus();
+          }
+        });
+        Object.keys(tabPanels).forEach(function (k) {
+          tabPanels[k].hidden = (k !== targetKey);
+        });
+        if (updateHash) {
+          try {
+            window.history.replaceState(null, '', targetKey === 'wbs' ? '#wbs' : '#kpi');
+          } catch (e) {
+            /* ignore history API restrictions */
+          }
+        }
+        notifyParentHeight();
+      }
+
+      function syncFromHash() {
+        const hash = window.location.hash || '';
+        if (hash === '#wbs') {
+          activateTab('wbs', false, false);
+        } else if (hash.indexOf('#task-row-') === 0) {
+          const taskId = hash.slice('#task-row-'.length);
+          activateTab('wbs', false, false);
+          requestAnimationFrame(function () {
+            jumpToTask(taskId);
+          });
+        } else if (hash === '#kpi' || hash === '') {
+          activateTab('kpi', false, false);
+        }
+      }
+
+      tabButtons.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          activateTab(btn.getAttribute('data-tab'), false, true);
+        });
+        btn.addEventListener('keydown', function (ev) {
+          let nextIdx = null;
+          if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+          else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (ev.key === 'Home') nextIdx = 0;
+          else if (ev.key === 'End') nextIdx = tabButtons.length - 1;
+          if (nextIdx !== null) {
+            ev.preventDefault();
+            activateTab(tabButtons[nextIdx].getAttribute('data-tab'), true, true);
+          }
+        });
+      });
+
+      const metrics = computeMetrics(data.defaultVolume);
+      renderMission();
+      renderFlowCompare();
+      renderTimeline();
+      renderWbsList();
+      applyWbsFilter('all');
+      renderKpis(metrics);
+      renderTotalChart(metrics);
+      renderStepChart(metrics);
+      renderTable(metrics);
+      syncFromHash();
+      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('resize', notifyParentHeight);
+    })();
+  </script>
+</body>
+</html>
