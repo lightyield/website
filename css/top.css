@@ -585,6 +585,13 @@ body.page_series {
   font-style: normal;
 }
 
+.top_info_note {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--top-ink-sub);
+}
+
 /* --- Responsive Adjustments --- */
 @media (max-width: 960px) {
   .page_top .site_header_hero .header_inner,
