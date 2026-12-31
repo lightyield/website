@@ -257,77 +257,9 @@
     });
   };
 
-  // --- 3. Embedded Dashboard Height & Scroll Sync ---
-  const initDashboardEmbeds = () => {
-    const dashboardFrames = Array.from(document.querySelectorAll('.dashboard_iframe'));
-    if (dashboardFrames.length === 0) return;
-
-    // Note: Same-origin frames measure .shell directly to avoid viewport-height feedback loops;
-    // cross-origin / file:// senders should also report content container height (not scrollHeight).
-    const applyFrameHeight = (frame, rawHeight) => {
-      let measured = Number(rawHeight);
-      try {
-        const doc = frame.contentDocument;
-        const shell = doc && doc.querySelector('.shell');
-        if (shell) {
-          measured = shell.getBoundingClientRect().height;
-        }
-      } catch (e) {
-        /* cross-origin or file:// fallback to postMessage height */
-      }
-      if (!Number.isFinite(measured)) return;
-      const clamped = Math.min(3200, Math.max(520, Math.ceil(measured)));
-      const next = `${clamped}px`;
-      if (frame.style.height !== next) {
-        frame.style.height = next;
-      }
-    };
-
-    dashboardFrames.forEach((frame) => {
-      frame.addEventListener('load', () => {
-        applyFrameHeight(frame, NaN);
-      });
-      // Handle already-loaded same-origin frames when blog.js executes late
-      try {
-        if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
-          applyFrameHeight(frame, NaN);
-        }
-      } catch (e) {
-        /* ignore cross-origin / file:// access errors */
-      }
-    });
-
-    window.addEventListener('message', (ev) => {
-      const targetFrame = dashboardFrames.find((frame) => ev.source === frame.contentWindow);
-      if (!targetFrame) return;
-
-      if (window.location.origin !== 'null' && ev.origin !== window.location.origin) {
-        return;
-      }
-
-      if (!ev.data || typeof ev.data !== 'object') return;
-
-      if (ev.data.type === 'ly-dashboard-height') {
-        applyFrameHeight(targetFrame, ev.data.lyHeight);
-      } else if (ev.data.type === 'ly-dashboard-scroll') {
-        const offsetTop = Number(ev.data.top);
-        if (Number.isFinite(offsetTop)) {
-          const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          const behavior = reduceMotion ? 'auto' : (ev.data.behavior === 'auto' ? 'auto' : 'smooth');
-          const targetTop = Math.max(
-            0,
-            targetFrame.getBoundingClientRect().top + window.scrollY + offsetTop - (window.innerHeight / 2)
-          );
-          window.scrollTo({ top: targetTop, behavior });
-        }
-      }
-    });
-  };
-
   const init = () => {
     initImageModal();
     initCategoryTabs();
-    initDashboardEmbeds();
   };
 
   if (document.readyState === 'loading') {
